@@ -1,416 +1,261 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Bot,
-  Zap,
-  Users,
-  Calendar,
-  MessageSquare,
-  TrendingUp,
-  CheckCircle2,
-  ChevronRight,
-  Clock,
-  Sparkles,
-} from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { TessimoIcon } from "@/components/brand/TessimoIcon";
 
-type GrowthFilter = "all" | "leads" | "time";
+interface Ripple {
+  x: number;
+  y: number;
+  r: number;
+  maxR: number;
+  alpha: number;
+  color: string;
+}
 
 export function HeroSection() {
-  const [activeFilter, setActiveFilter] = useState<GrowthFilter>("all");
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const heroTextRef = useRef<HTMLDivElement>(null);
 
-  const businessPills = [
-    { name: "High-Converting Websites", icon: Zap },
-    { name: "24/7 AI Customer Support", icon: Bot },
-    { name: "Instant WhatsApp Replies", icon: MessageSquare },
-    { name: "Automatic Appointment Booking", icon: Calendar },
-    { name: "Lead CRM Synchronization", icon: Users },
-  ];
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (heroTextRef.current) {
+        gsap.from(heroTextRef.current.children, {
+          y: 36,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power3.out",
+          delay: 0.1,
+        });
+      }
+    });
+    return () => ctx.revert();
+  }, []);
 
-  const growthData: Record<
-    GrowthFilter,
-    {
-      stat1: { val: string; label: string; sub: string };
-      stat2: { val: string; label: string; sub: string };
-      stat3: { val: string; label: string; sub: string };
-      trend: string;
-      log: string;
-      logTime: string;
-    }
-  > = {
-    all: {
-      stat1: { val: "+142%", label: "New inbound customers", sub: "Captured 24/7 day & night" },
-      stat2: { val: "< 60s", label: "Instant reply speed", sub: "Zero missed inquiries" },
-      stat3: { val: "25+ hrs", label: "Time saved every week", sub: "No manual follow-up work" },
-      trend: "Operational growth & telemetry console",
-      log: "New client inquiry qualified • Auto-routed to calendar",
-      logTime: "Just now",
-    },
-    leads: {
-      stat1: { val: "3.4x", label: "Conversion multiplier", sub: "Visitors to qualified meetings" },
-      stat2: { val: "100%", label: "Inquiry capture rate", sub: "Zero unanswered inbound leads" },
-      stat3: { val: "$48,000+", label: "Pipeline value routed", sub: "Attributed to autonomous workflows" },
-      trend: "Customer acquisition & conversion mode",
-      log: "High-intent inquiry qualified by AI • Added to customer pipeline",
-      logTime: "4s ago",
-    },
-    time: {
-      stat1: { val: "85%", label: "Manual work reduced", sub: "Focus team on high-leverage execution" },
-      stat2: { val: "0 hrs", label: "Scheduling friction", sub: "Autonomous calendar management" },
-      stat3: { val: "$0", label: "Additional overhead", sub: "Scale operations without headcount bloat" },
-      trend: "Operational efficiency & systems mode",
-      log: "Calendar & CRM records synced without human intervention",
-      logTime: "12s ago",
-    },
-  };
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  const currentStats = growthData[activeFilter];
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const ripples: Ripple[] = [];
+    let pointerX = width * 0.5;
+    let pointerY = height * 0.45;
+    let lastRippleTime = 0;
+
+    const onResize = () => {
+      if (!canvas) return;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    const spawnRipple = (x: number, y: number, strong = false) => {
+      ripples.push({
+        x,
+        y,
+        r: strong ? 12 : 4,
+        maxR: strong ? 340 : 210,
+        alpha: strong ? 0.55 : 0.3,
+        color: strong ? "#E8900C" : "#D9B878",
+      });
+      if (ripples.length > 24) ripples.shift();
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      const now = performance.now();
+      if (now - lastRippleTime > 120) {
+        spawnRipple(pointerX, pointerY, false);
+        lastRippleTime = now;
+      }
+    };
+
+    const onClick = (e: MouseEvent) => {
+      spawnRipple(e.clientX, e.clientY, true);
+    };
+
+    window.addEventListener("resize", onResize);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    canvas.addEventListener("click", onClick);
+
+    let rafId = 0;
+    let t = 0;
+
+    const render = () => {
+      t += prefersReduced ? 0 : 0.008;
+
+      // Deep ocean-slate gradient atmospheric canvas
+      const bg = ctx.createLinearGradient(0, 0, 0, height);
+      bg.addColorStop(0, "#0E2330");
+      bg.addColorStop(0.5, "#0B1A24");
+      bg.addColorStop(1, "#071219");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+
+      // Ambient warm golden dawn glow following cursor subtly
+      const halo = ctx.createRadialGradient(
+        pointerX * 0.3 + width * 0.35,
+        pointerY * 0.3 + height * 0.22,
+        20,
+        width * 0.5,
+        height * 0.45,
+        Math.max(width, height) * 0.65
+      );
+      halo.addColorStop(0, "rgba(232, 144, 12, 0.14)");
+      halo.addColorStop(0.35, "rgba(18, 96, 156, 0.18)");
+      halo.addColorStop(1, "rgba(11, 26, 36, 0)");
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, width, height);
+
+      // Architectural wave contour lines (mangrove water ripples)
+      const waveCount = 14;
+      for (let i = 0; i < waveCount; i++) {
+        const yBase = height * 0.2 + (i / waveCount) * (height * 0.65);
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 28) {
+          const distToMouse = Math.hypot(x - pointerX, yBase - pointerY);
+          const mouseLift = Math.max(0, 1 - distToMouse / 320) * 18;
+          const waveY =
+            yBase +
+            Math.sin(x * 0.004 + t * 1.4 + i * 0.5) * 14 +
+            Math.cos(x * 0.008 - t + i) * 6 -
+            mouseLift;
+          if (x === 0) ctx.moveTo(x, waveY);
+          else ctx.lineTo(x, waveY);
+        }
+        ctx.strokeStyle =
+          i % 4 === 0
+            ? "rgba(217, 184, 120, 0.13)"
+            : "rgba(243, 238, 228, 0.045)";
+        ctx.lineWidth = i % 4 === 0 ? 1.4 : 1;
+        ctx.stroke();
+      }
+
+      // Draw interactive ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 2.6;
+        rp.alpha *= 0.968;
+        if (rp.alpha < 0.01 || rp.r >= rp.maxR) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = rp.color;
+        ctx.globalAlpha = rp.alpha;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      if (!prefersReduced) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    render();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("mousemove", onMouseMove);
+      canvas.removeEventListener("click", onClick);
+    };
+  }, []);
 
   return (
-    <section className="relative min-h-[92vh] flex flex-col items-center justify-start overflow-hidden bg-[#FAF9F5] pt-14 sm:pt-20 lg:pt-28 pb-24 sm:pb-32 lg:pb-36">
-      
-      {/* 1. Subtle Ambient Backlight on Warm Canvas with Living Breath Motion */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Soft centered jade atmospheric halo with slow living pulse */}
-        <motion.div
-          animate={{
-            scale: [1, 1.08, 0.98, 1],
-            opacity: [0.28, 0.44, 0.28],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -top-[10%] left-1/2 -translate-x-1/2 w-[720px] lg:w-[1040px] h-[520px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 50% at 50% 0%, rgba(13, 148, 136, 0.16) 0%, rgba(13, 148, 136, 0.03) 50%, transparent 75%)",
-          }}
-        />
+    <header
+      id="hero"
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B1A24] text-[#F3EEE4]"
+    >
+      {/* Interactive Water / Topographic Ripple Canvas */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full block"
+        aria-hidden="true"
+      />
 
-        {/* Sculpted Monogram in Background with gentle float */}
-        <motion.div
-          animate={{
-            rotate: [0, 2, -2, 0],
-            y: [0, -6, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute left-1/2 -translate-x-1/2 top-[10%] lg:top-[6%] opacity-[0.03] pointer-events-none select-none text-[#191919]"
-        >
-          <TessimoIcon size={750} variant="solid" />
-        </motion.div>
-      </div>
-
-      {/* 2. Editorial Headline & Value Proposition (Calm, Academic, Confident) */}
-      <div className="relative z-10 w-full max-w-[980px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 pt-4 sm:pt-6">
-        
-        {/* Small Top Tag */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2"
-        >
-          <span className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-[#F3F1EB] border border-[#E2DFD7] text-[11px] font-mono font-medium text-[#191919] tracking-wider uppercase shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0D9488] opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0D9488]"></span>
-            </span>
-            <span>Digital Architecture & Systems</span>
-            <span className="text-[#66635E]/40">•</span>
-            <span className="text-[#66635E] font-normal lowercase">v2.4 production</span>
+      {/* Center Editorial Focal Monument */}
+      <div
+        ref={heroTextRef}
+        className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-6 text-center pointer-events-none pt-24 sm:pt-28 pb-6 sm:pb-8"
+      >
+        <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 border border-[#D9B878]/35 bg-[#0B1A24]/60 backdrop-blur-md">
+          <span className="w-2 h-2 rounded-full bg-[#E8900C]" />
+          <span className="caps text-[#D9B878] text-[10px] sm:text-[11.5px]">
+            Digital Architecture &amp; Systems
           </span>
-        </motion.div>
-
-        {/* Main Headline (Newsreader Serif, Literary, Staggered Line Animation) */}
-        <div className="max-w-4xl mx-auto pt-2 pb-1">
-          <h1 className="text-apple-hero text-center select-none">
-            <div className="overflow-hidden pb-1">
-              <motion.span
-                initial={{ y: "110%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-serif text-[#191919] font-normal"
-              >
-                Premium web interfaces
-              </motion.span>
-            </div>
-            <div className="overflow-hidden pb-1">
-              <motion.span
-                initial={{ y: "110%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-serif text-[#191919]/90 font-normal"
-              >
-                engineered alongside
-              </motion.span>
-            </div>
-            <div className="overflow-hidden pb-2">
-              <motion.span
-                initial={{ y: "110%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-serif italic text-[#191919] font-normal"
-              >
-                intelligent business automation.
-              </motion.span>
-            </div>
-          </h1>
         </div>
 
-        {/* Calm Confident Editorial Paragraph */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
-          className="text-apple-subhead max-w-2xl mx-auto leading-relaxed text-[#66635E] text-base sm:text-lg font-sans"
-        >
-          We replace repetitive manual work and fragmented digital experiences with clear, high-performance platforms. Our systems work quietly in the background to capture, qualify, and route your customer operations seamlessly.
-        </motion.p>
+        <h2 className="d text-[clamp(36px,7.8vw,116px)] text-[#F3EEE4] leading-[0.94] tracking-[-0.025em] max-w-[14ch]">
+          Premium web <em className="text-[#E8900C]">interfaces.</em>{" "}
+          Autonomous <em className="text-[#D9B878]">systems.</em>
+        </h2>
 
-        {/* Action Buttons: Minimalist Solid Matte Ink Pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.58, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-3 w-full max-w-md mx-auto sm:max-w-none"
-        >
-          <Link
-            href="#contact"
-            className="btn-apple-primary w-full sm:w-auto !py-3.5 !px-8 text-sm font-medium transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
-          >
+        <p className="mt-5 sm:mt-6 max-w-[56ch] text-[14px] sm:text-[18px] text-[#CFC8BB] leading-relaxed font-normal pointer-events-auto">
+          We replace repetitive manual work and slow generic themes with bespoke Next.js, Shopify, and WordPress platforms paired with 24/7 AI automation that qualify and route your customers silently.
+        </p>
+
+        {/* Pointer interactive CTAs */}
+        <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pointer-events-auto w-full max-w-xs sm:max-w-none">
+          <a href="#contact" className="btn-ed btn-ivory caps w-full sm:w-auto justify-center">
             <span>Start a project</span>
-            <ArrowUpRight className="w-4 h-4 opacity-70" />
-          </Link>
-
-          <Link
-            href="#contact"
-            className="btn-apple-secondary w-full sm:w-auto !py-3.5 !px-8 text-sm font-medium flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            <span className="ar">→</span>
+          </a>
+          <a
+            href="#why-different"
+            className="caps ul-link text-[#D9B878] px-3 py-2"
           >
-            <Calendar className="w-4 h-4 text-[#191919]" />
-            <span>Schedule consultation</span>
-          </Link>
-        </motion.div>
-
-        {/* Capability Badges with Gentle Levitating Zero-Gravity Motion */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-6 flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto"
-        >
-          {businessPills.map((pill, idx) => {
-            const IconComp = pill.icon;
-            return (
-              <motion.div
-                key={pill.name}
-                animate={{
-                  y: [0, -3.5, 0],
-                }}
-                transition={{
-                  duration: 3.5 + (idx % 3) * 0.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: idx * 0.25,
-                }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF9F5] border border-[#E2DFD7] text-xs font-mono font-medium text-[#191919] shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-[#191919]/40 transition-all cursor-default"
-              >
-                <span className="p-0.5 rounded-full bg-[#F3F1EB] group-hover:bg-[#EAE7DF] transition-colors">
-                  <IconComp className="w-3.5 h-3.5 text-[#191919]" />
-                </span>
-                <span>{pill.name}</span>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
+            Why Tessimo
+          </a>
+        </div>
       </div>
 
-      {/* 3. Ultra-Clean MacBook Pro Hardware Centerpiece (Off-White & Crisp Black) */}
-      <motion.div
-        initial={{ opacity: 0, y: 32, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12"
+      {/* Subtle Floating Emblem Top-Center Background Accent */}
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none"
+        aria-hidden="true"
       >
-        {/* Soft floor shadow */}
-        <div
-          className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[85%] h-24 rounded-full opacity-15 blur-2xl pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.4), transparent 70%)",
-          }}
-        />
+        <TessimoIcon size={640} variant="solid" />
+      </div>
 
-        {/* Space Gray / Silver Unibody Chassis */}
-        <div className="relative rounded-[20px] sm:rounded-[32px] border border-[#E2DFD7] bg-[#ECEAE2] p-2 sm:p-3.5 shadow-[0_20px_60px_rgba(25,25,25,0.08)]">
-          
-          {/* Inner Display Screen Frame */}
-          <div className="rounded-[14px] sm:rounded-[22px] border border-[#E2DFD7] bg-[#FAF9F5] overflow-hidden">
-            
-            {/* Display Header */}
-            <div className="px-3 sm:px-5 py-2.5 sm:py-3 bg-[#F3F1EB] border-b border-[#E2DFD7] flex flex-wrap items-center justify-between gap-2.5 relative">
-              {/* Traffic Lights */}
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                <span className="ml-2 text-[10px] sm:text-[11px] font-mono text-[#191919] font-semibold tracking-wider uppercase hidden sm:inline-block">
-                  Tessimo Growth Console
-                </span>
-              </div>
-
-              {/* Centered Camera Notch Detail */}
-              <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-0 w-24 h-3 bg-black/80 rounded-b-lg items-center justify-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#333336]" />
-              </div>
-
-              {/* View Filter Switcher for Business Owners */}
-              <div className="flex items-center gap-1 bg-[#FAF9F5] p-0.5 sm:p-1 rounded-full border border-[#E2DFD7] shadow-xs">
-                <button
-                  onClick={() => setActiveFilter("all")}
-                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium transition-all ${
-                    activeFilter === "all"
-                      ? "bg-[#191919] text-[#FAF9F5] font-semibold shadow-xs"
-                      : "text-[#66635E] hover:text-[#191919]"
-                  }`}
-                >
-                  Overview
-                </button>
-                <button
-                  onClick={() => setActiveFilter("leads")}
-                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium transition-all ${
-                    activeFilter === "leads"
-                      ? "bg-[#191919] text-[#FAF9F5] font-semibold shadow-xs"
-                      : "text-[#66635E] hover:text-[#191919]"
-                  }`}
-                >
-                  Leads
-                </button>
-                <button
-                  onClick={() => setActiveFilter("time")}
-                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium transition-all ${
-                    activeFilter === "time"
-                      ? "bg-[#191919] text-[#FAF9F5] font-semibold shadow-xs"
-                      : "text-[#66635E] hover:text-[#191919]"
-                  }`}
-                >
-                  Time Saved
-                </button>
-              </div>
-            </div>
-
-            {/* Display Canvas Content (Ultra-Clean, Spacious) */}
-            <div className="p-5 sm:p-9 space-y-6 bg-[#FAF9F5]">
-              
-              {/* 3 Clear Business Metrics */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F3F1EB] border border-[#E2DFD7] space-y-1">
-                  <span className="text-[10px] font-mono text-[#66635E] block uppercase tracking-wider font-semibold">
-                    {currentStats.stat1.label}
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-semibold text-[#191919] block tracking-tight">
-                    {currentStats.stat1.val}
-                  </span>
-                  <span className="text-xs text-[#0D9488] font-medium block pt-0.5">
-                    {currentStats.stat1.sub}
-                  </span>
-                </div>
-
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F3F1EB] border border-[#E2DFD7] space-y-1">
-                  <span className="text-[10px] font-mono text-[#66635E] block uppercase tracking-wider font-semibold">
-                    {currentStats.stat2.label}
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-semibold text-[#191919] block tracking-tight">
-                    {currentStats.stat2.val}
-                  </span>
-                  <span className="text-xs text-[#0D9488] font-medium block pt-0.5">
-                    {currentStats.stat2.sub}
-                  </span>
-                </div>
-
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F3F1EB] border border-[#E2DFD7] space-y-1">
-                  <span className="text-[10px] font-mono text-[#66635E] block uppercase tracking-wider font-semibold">
-                    {currentStats.stat3.label}
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-semibold text-[#191919] block tracking-tight">
-                    {currentStats.stat3.val}
-                  </span>
-                  <span className="text-xs text-[#0D9488] font-medium block pt-0.5">
-                    {currentStats.stat3.sub}
-                  </span>
-                </div>
-              </div>
-
-              {/* Real-time Growth Spline Curve */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#F3F1EB] border border-[#E2DFD7] space-y-3">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#191919] flex items-center gap-2 font-semibold">
-                    <TrendingUp className="w-4 h-4 text-[#0D9488]" />
-                    {currentStats.trend}
-                  </span>
-                  <span className="text-[#0D9488] bg-[#0D9488]/10 px-2.5 py-0.5 rounded-full border border-[#0D9488]/20 font-semibold text-[10px]">
-                    24/7 ACTIVE
-                  </span>
-                </div>
-
-                <div className="h-24 sm:h-32 w-full relative pt-1">
-                  <svg className="w-full h-full overflow-visible" viewBox="0 0 500 100" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="appleGrowthSpline" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0D9488" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#0D9488" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M 0 85 Q 80 65 150 70 T 300 35 T 420 42 T 500 14 L 500 100 L 0 100 Z"
-                      fill="url(#appleGrowthSpline)"
-                    />
-                    <path
-                      d="M 0 85 Q 80 65 150 70 T 300 35 T 420 42 T 500 14"
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="500" cy="14" r="5" fill="#0D9488" className="animate-ping" />
-                    <circle cx="500" cy="14" r="3.5" fill="#0D9488" />
-                  </svg>
-                </div>
-              </div>
-
-              {/* Clean Bottom Activity Line */}
-              <div className="p-3.5 px-4 rounded-xl bg-[#F3F1EB] border border-[#E2DFD7] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-                <div className="flex items-center gap-2.5 text-[#191919] font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
-                  <span>{currentStats.log}</span>
-                </div>
-                <div className="flex items-center gap-3 text-[#66635E] text-[11px]">
-                  <span>RESPONSE: &lt;60S</span>
-                  <span>•</span>
-                  <span className="text-[#0D9488] font-semibold">{currentStats.logTime}</span>
-                </div>
-              </div>
-
-            </div>
+      {/* =================================================================
+          HERO BOTTOM ARCHITECTURAL FOOTER BAR (No overlap on any height)
+         ================================================================= */}
+      <div className="relative z-20 px-0 pt-6 pb-7 sm:pb-10 bg-gradient-to-t from-[#071219]/90 via-[#071219]/45 to-transparent pointer-events-none">
+        <div className="wrap grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr] items-end gap-6">
+          <div>
+            <h1 className="caps text-[#D9B878] mb-2">
+              Tessimo Technology · Web &amp; AI
+            </h1>
+            <p className="d italic text-[clamp(24px,2.4vw,38px)] text-[#F3EEE4] leading-[1.06]">
+              Less manual. More momentum.
+            </p>
           </div>
 
-          {/* Opening Notch Lip */}
-          <div className="w-28 h-1 rounded-b-sm bg-black/20 mx-auto mt-1" />
+          <a
+            href="#architecture"
+            className="hidden md:flex flex-col items-center gap-3 justify-self-center caps text-[#F3EEE4] pointer-events-auto"
+          >
+            <i className="hero-drip block" aria-hidden="true" />
+            <span>Scroll</span>
+          </a>
+
+          <div className="hidden md:flex flex-col gap-1.5 justify-self-end text-right caps text-[#F3EEE4]">
+            <span>NEXT.JS 16 · AUTONOMOUS WORKFLOWS</span>
+            <small className="text-[11px] tracking-[0.06em] opacity-80 font-medium normal-case">
+              hello@tessimo.in · @tessimo.ai · +91 74329 34247
+            </small>
+          </div>
         </div>
-
-      </motion.div>
-
-    </section>
+      </div>
+    </header>
   );
 }

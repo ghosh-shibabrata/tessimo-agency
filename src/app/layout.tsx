@@ -1,24 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TessimoAIWidget } from "@/components/ai/TessimoAIWidget";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const geistSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-mono",
@@ -27,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FAF9F5",
+  themeColor: "#0B1A24",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -35,31 +22,28 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Tessimo — Creative Technology & AI Automation Agency",
-    template: "%s | Tessimo Agency",
+    default: "Tessimo — Digital Architecture & Autonomous AI Systems",
+    template: "%s | Tessimo Technology",
   },
   description:
-    "Tessimo is a premier creative technology and AI automation agency engineering bespoke digital experiences, autonomous AI agents, and workflow integrations for forward-thinking enterprises.",
-  metadataBase: new URL("https://tessimo.agency"),
+    "Tessimo Technology engineers bespoke Next.js web platforms, autonomous AI workflows, and WhatsApp/CRM automation. Less manual. More momentum.",
+  metadataBase: new URL("https://tessimo.in"),
   alternates: {
-    canonical: "https://tessimo.agency",
+    canonical: "https://tessimo.in",
   },
   keywords: [
     "Tessimo",
-    "Tessimo Agency",
+    "Tessimo Technology",
     "AI automation agency",
-    "Creative technology company",
     "Next.js web development",
     "Autonomous AI agents",
-    "Workflow automation systems",
+    "WhatsApp business automation",
     "CRM integrations",
-    "Enterprise digital platforms",
-    "Voice AI agents",
-    "B2B workflow orchestration",
+    "Custom web architecture",
   ],
-  authors: [{ name: "Tessimo Agency", url: "https://tessimo.agency" }],
-  creator: "Tessimo",
-  publisher: "Tessimo Agency Inc.",
+  authors: [{ name: "Shibabrata Ghosh", url: "https://tessimo.in" }],
+  creator: "Tessimo Technology",
+  publisher: "Tessimo Technology",
   icons: {
     icon: [
       { url: "/favicon.svg?v=3", type: "image/svg+xml" },
@@ -69,45 +53,25 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180" }],
     shortcut: ["/favicon.ico?v=3"],
   },
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
   openGraph: {
-    title: "Tessimo — Creative Technology & AI Automation Agency",
+    title: "Tessimo — Digital Architecture & Autonomous AI Systems",
     description:
-      "Digital experiences and intelligent systems for a smarter way forward. Less manual. More momentum.",
-    url: "https://tessimo.agency",
+      "Bespoke web interfaces engineered alongside 24/7 autonomous business automation. Less manual. More momentum.",
+    url: "https://tessimo.in",
     siteName: "Tessimo",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tessimo — Creative Technology & AI Automation Agency",
+    title: "Tessimo — Digital Architecture & Autonomous AI Systems",
     description:
-      "Digital experiences and intelligent systems for a smarter way forward. Less manual. More momentum.",
-    creator: "@tessimoagency",
+      "Bespoke web interfaces engineered alongside 24/7 autonomous business automation.",
+    creator: "@tessimotechnology",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  other: {
-    "geo.region": "US-CA, GB, AE, IN",
-    "geo.placename": "Global Technology Headquarters",
-    "ICBM": "37.7749, -122.4194",
-    "DC.title": "Tessimo — Creative Technology & AI Automation Agency",
-    "DC.creator": "Tessimo Technology",
-    "DC.description": "Bespoke digital experiences and autonomous AI systems.",
   },
 };
 
@@ -117,19 +81,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable} antialiased scroll-smooth`}
-    >
+    <html lang="en" className={`${geistMono.variable} antialiased`}>
       <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap"
+          rel="stylesheet"
+        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
         <link rel="alternate icon" href="/favicon.ico?v=3" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
         <JsonLd />
       </head>
-      <body className="min-h-screen bg-[#FAF9F5] text-[#191919] font-sans selection:bg-[#0D9488]/20 selection:text-[#191919] relative flex flex-col">
+      <body id="top" className="min-h-screen bg-[#F3EEE4] text-[#0B1A24] relative flex flex-col">
+        <SmoothScroll />
         <Navbar />
-        <div className="flex-1 pt-12">{children}</div>
+        <div className="flex-1">{children}</div>
         <Footer />
         <TessimoAIWidget />
       </body>

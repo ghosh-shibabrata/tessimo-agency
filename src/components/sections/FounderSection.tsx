@@ -115,12 +115,12 @@ export function FounderSection() {
                 </a>
 
                 <a
-                  href="mailto:shibabrata@tessimo.in"
+                  href="mailto:shibabrataghosh@tessimo.in"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#F3F1EB] text-[#191919] hover:bg-[#EAE7DF] border border-[#E2DFD7] text-xs font-mono font-semibold transition-all shadow-2xs"
                   aria-label="Email Shibabrata Ghosh directly"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#0D9488]" />
-                  <span>shibabrata@tessimo.in</span>
+                  <span>shibabrataghosh@tessimo.in</span>
                 </a>
 
                 <a

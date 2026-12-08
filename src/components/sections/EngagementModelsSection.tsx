@@ -1,28 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import {
   CheckCircle2,
   ArrowUpRight,
   Sparkles,
   ShieldCheck,
-  Bot,
-  Zap,
-  Globe,
-  SlidersHorizontal,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
-type Currency = "USD" | "INR";
-
-interface InvestmentTier {
+interface EngagementTier {
   id: string;
   tag: string;
   title: string;
-  priceUSD: string;
-  priceINR: string;
-  cadenceUSD: string;
-  cadenceINR: string;
+  scopeLabel: string;
   timeline: string;
   featured?: boolean;
   idealFor: string;
@@ -30,107 +20,79 @@ interface InvestmentTier {
   ctaLabel: string;
 }
 
-const INVESTMENT_TIERS: InvestmentTier[] = [
+const ENGAGEMENT_TIERS: EngagementTier[] = [
   {
     id: "starter",
     tag: "01 // ESSENTIAL",
     title: "Essential Architecture",
-    priceUSD: "$499",
-    priceINR: "₹4,999",
-    cadenceUSD: "Fixed investment",
-    cadenceINR: "Fixed investment",
+    scopeLabel: "Custom Quote • Scope-Based",
     timeline: "3–5 Days Delivery",
     idealFor: "Emerging practices and boutique operations requiring an editorial, conversion-engineered digital flagship.",
     deliverables: [
       "1-Page high-converting editorial landing architecture",
       "Mobile-first responsive typographic system (sub-second load)",
-      "Direct consultation routing & calendar integration",
-      "Client intake pipeline with authenticated notification dispatch",
+      "Direct consultation routing & WhatsApp / calendar integration",
+      "Client intake pipeline with instant notification dispatch",
       "Structured SEO metadata & search indexation",
       "7 Days post-launch verification hypercare",
     ],
-    ctaLabel: "Commission Essential Architecture",
+    ctaLabel: "Discuss Essential Scope",
   },
   {
     id: "signature",
     tag: "02 // BESPOKE",
     title: "Bespoke Digital Flagship",
-    priceUSD: "$799",
-    priceINR: "₹9,999",
-    cadenceUSD: "Fixed investment",
-    cadenceINR: "Fixed investment",
+    scopeLabel: "Custom Quote • Scope-Based",
     timeline: "7–10 Days Delivery",
     featured: true,
     idealFor: "Growing enterprises seeking an authoritative multi-page presence with automated qualification.",
     deliverables: [
-      "Up to 5 bespoke pages (Overview, Practice, Systems, Portfolio, Inquiries)",
+      "Up to 5 bespoke pages (Overview, Practice, Systems, Insights, Contact)",
       "Next.js fluid compute with sub-second navigation transitions",
       "Automated lead qualification & intelligent routing",
-      "Interactive consultation intake & contextual scope estimation",
+      "Interactive consultation intake & contextual scope capture",
       "Schema.org rich snippets & global search indexing",
       "14 Days dedicated production hypercare",
     ],
-    ctaLabel: "Commission Bespoke Flagship",
+    ctaLabel: "Discuss Flagship Scope",
   },
   {
     id: "flagship",
     tag: "03 // ENTERPRISE",
     title: "Enterprise Infrastructure",
-    priceUSD: "$999",
-    priceINR: "₹16,999",
-    cadenceUSD: "Fixed investment",
-    cadenceINR: "Fixed investment",
+    scopeLabel: "Custom Quote • Scope-Based",
     timeline: "2–3 Weeks Delivery",
     idealFor: "Established organizations requiring integrated transaction rails, dynamic content, and automated operations.",
     deliverables: [
       "Up to 10 bespoke platform pages or dynamic CMS architecture",
       "Automated calendar & multi-party video scheduling rails",
       "Enterprise payment processing rails (Stripe / Razorpay)",
-      "Editorial micro-interactions & telemetry analytics",
+      "Editorial micro-interactions & clean analytics",
       "Comprehensive AI search optimization (AEO) & schema modeling",
       "30 Days dedicated priority hypercare",
     ],
-    ctaLabel: "Commission Enterprise Infrastructure",
+    ctaLabel: "Discuss Enterprise Scope",
   },
   {
     id: "enterprise",
     tag: "04 // AUTONOMOUS",
     title: "Custom AI & Systems",
-    priceUSD: "Custom Quote",
-    priceINR: "Custom Quote",
-    cadenceUSD: "Systems architecture from $1,499",
-    cadenceINR: "Systems architecture from ₹19,999",
+    scopeLabel: "Tailored Architecture Proposal",
     timeline: "Milestone-based",
     idealFor: "Organizations deploying 24/7 autonomous agents, operational pipelines, or bespoke web infrastructure.",
     deliverables: [
       "Bespoke scope architecture & technical blueprint",
-      "24/7 AI conversational agent for WhatsApp & web (<60s reply)",
+      "24/7 AI conversational agent for WhatsApp & web",
       "Bi-directional CRM & calendar synchronization (HubSpot / Sheets)",
       "Private encrypted vector store & deterministic execution",
-      "Dedicated senior engineering squad & priority SLA support",
-      "Flexible monthly optimization retainer tailored to your model",
+      "Dedicated senior engineering oversight & priority SLA support",
+      "Flexible ongoing optimization aligned to your operational model",
     ],
-    ctaLabel: "Discuss Custom Scope",
+    ctaLabel: "Request Custom Proposal",
   },
 ];
 
 export function EngagementModelsSection() {
-  const [currency, setCurrency] = useState<Currency>("USD");
-
-  // Subtle auto-detection based on user's timezone locale
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz && (tz.includes("Calcutta") || tz.includes("Kolkata") || tz.includes("India"))) {
-        setCurrency("INR");
-      } else {
-        setCurrency("USD");
-      }
-    } catch {
-      setCurrency("USD");
-    }
-  }, []);
-
   return (
     <section
       id="pricing"
@@ -142,78 +104,31 @@ export function EngagementModelsSection() {
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
         
         {/* ==============================================================
-            ACADEMIC SECTION HEADER + REFINED CURRENCY SELECTOR
+            ACADEMIC SECTION HEADER
            ============================================================== */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-2">
           <div className="space-y-5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3F1EB] border border-[#E2DFD7] text-xs font-mono font-medium text-[#66635E]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#191919]" />
-              <span>Investment Architecture</span>
+              <span>Engagement Architecture</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#191919] leading-[1.12] tracking-tight">
-              Predictable models. <br />
-              <span className="text-[#66635E] italic">Engineered for enduring momentum.</span>
+              Tailored packages. <br />
+              <span className="text-[#66635E] italic">Scoped around your objectives.</span>
             </h2>
 
             <p className="text-base text-[#66635E] font-sans leading-relaxed max-w-xl">
-              Transparent, milestone-based investment frameworks tailored to deliver high conversion, sub-second speed, and autonomous business operations.
+              Milestone-based engagement frameworks tailored to deliver high conversion, sub-second speed, and autonomous business operations. Every commission is quoted transparently after reviewing your scope.
             </p>
-          </div>
-
-          {/* Minimalist Currency Selector */}
-          <div className="shrink-0 flex flex-col sm:items-end gap-2">
-            <span className="text-[11px] font-mono text-[#66635E] uppercase tracking-wider flex items-center gap-1.5 font-medium">
-              <Globe className="w-3.5 h-3.5 text-[#191919]" />
-              <span>Display currency</span>
-            </span>
-
-            <div className="inline-flex items-center p-1 rounded-full bg-[#F3F1EB] border border-[#E2DFD7] relative">
-              <button
-                type="button"
-                onClick={() => setCurrency("USD")}
-                className={`relative z-10 px-4 py-1.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer ${
-                  currency === "USD" ? "text-[#FAF9F5]" : "text-[#66635E] hover:text-[#191919]"
-                }`}
-                aria-pressed={currency === "USD"}
-              >
-                USD ($)
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setCurrency("INR")}
-                className={`relative z-10 px-4 py-1.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer ${
-                  currency === "INR" ? "text-[#FAF9F5]" : "text-[#66635E] hover:text-[#191919]"
-                }`}
-                aria-pressed={currency === "INR"}
-              >
-                INR (₹)
-              </button>
-
-              {/* Animated Sliding Pill */}
-              <motion.div
-                className="absolute inset-y-1 rounded-full bg-[#191919] pointer-events-none"
-                initial={false}
-                animate={{
-                  left: currency === "USD" ? "4px" : "50%",
-                  width: "calc(50% - 4px)",
-                }}
-                transition={{ type: "spring", stiffness: 450, damping: 35 }}
-              />
-            </div>
           </div>
         </div>
 
         {/* ==============================================================
-            ACADEMIC 4-COLUMN INVESTMENT CARDS
+            ACADEMIC 4-COLUMN ENGAGEMENT CARDS (NO PRICES)
            ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 items-stretch">
-          {INVESTMENT_TIERS.map((tier) => {
-            const currentPrice = currency === "USD" ? tier.priceUSD : tier.priceINR;
-            const currentCadence = currency === "USD" ? tier.cadenceUSD : tier.cadenceINR;
-            const isCustom = tier.id === "enterprise";
-
+          {ENGAGEMENT_TIERS.map((tier) => {
             return (
               <div
                 key={tier.id}
@@ -244,43 +159,9 @@ export function EngagementModelsSection() {
                       {tier.title}
                     </h3>
 
-                    {/* Animated Price */}
-                    <div className="pt-1">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={`${tier.id}-${currency}`}
-                          initial={{ opacity: 0, y: 4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          transition={{ duration: 0.15 }}
-                        >
-                          {isCustom ? (
-                            <div>
-                              <span className="text-2xl sm:text-3xl font-serif font-semibold text-[#191919] tracking-tight block">
-                                {currentPrice}
-                              </span>
-                              <span className="text-[11px] font-mono text-[#66635E] block mt-0.5">
-                                {currentCadence}
-                              </span>
-                            </div>
-                          ) : (
-                            <div>
-                              <div className="flex items-baseline gap-1">
-                                <span className="text-2xl sm:text-3xl font-serif font-semibold text-[#191919] tracking-tight">
-                                  {currentPrice}
-                                </span>
-                                {currency === "INR" && (
-                                  <span className="text-xs text-[#66635E] font-sans">/-</span>
-                                )}
-                              </div>
-                              <span className="text-[11px] font-mono text-[#66635E] block mt-0.5">
-                                {currentCadence}
-                              </span>
-                            </div>
-                          )}
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
+                    <span className="text-[11px] font-mono text-[#0D9488] font-medium block pt-1">
+                      {tier.scopeLabel}
+                    </span>
                   </div>
 
                   {/* Ideal For */}
@@ -327,7 +208,7 @@ export function EngagementModelsSection() {
         <div className="p-4 px-5 sm:px-6 rounded-2xl bg-[#F3F1EB] border border-[#E2DFD7] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#66635E]">
           <div className="flex items-center gap-2 text-[#191919] font-medium">
             <ShieldCheck className="w-4 h-4 text-[#191919]" />
-            <span>100% intellectual property & source code ownership • Zero vendor lock-in</span>
+            <span>100% intellectual property &amp; source code ownership • Zero vendor lock-in</span>
           </div>
           <span className="text-[11px] text-[#66635E]">
             All commissions include structured delivery milestones and post-launch verification hypercare.

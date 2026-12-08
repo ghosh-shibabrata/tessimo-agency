@@ -40,27 +40,27 @@ export function ServicesSection() {
 
   const terminalLogs: Record<number, { step: string; lines: string[] }> = {
     1: {
-      step: "STAGE 01 // INBOUND CLIENT INQUIRY",
+      step: "STAGE 01 // INBOUND CLIENT INQUIRY (EXAMPLE FLOW)",
       lines: [
-        "[01:42:18] Inquiry captured across digital interface",
-        "[01:42:18] Client: Marcus Vance • Inquiry: Autonomous logistics systems",
-        "[01:42:18] Instant contextual verification dispatched",
+        "[step 1] Inquiry captured across digital interface or WhatsApp",
+        "[step 1] Context: Business requests web & workflow automation",
+        "[step 1] Instant contextual acknowledgment dispatched",
       ],
     },
     2: {
-      step: "STAGE 02 // INTELLIGENT QUALIFICATION",
+      step: "STAGE 02 // INTELLIGENT QUALIFICATION (EXAMPLE FLOW)",
       lines: [
-        "[01:42:18] Intent and capability evaluated in 0.4 seconds",
-        "[01:42:18] Classification: Enterprise Architecture fit confirmed",
-        "[01:42:18] Dynamic consultation options prepared",
+        "[step 2] Project requirements and scope structured automatically",
+        "[step 2] Priority routing criteria evaluated against your rules",
+        "[step 2] Direct consultation calendar options prepared",
       ],
     },
     3: {
-      step: "STAGE 03 // CALENDAR ROUTING & SYSTEM SYNC",
+      step: "STAGE 03 // CALENDAR ROUTING & SYSTEM SYNC (EXAMPLE FLOW)",
       lines: [
-        "[01:42:19] Enterprise record synchronized with central database",
-        "[01:42:19] Private consultation scheduled for Thursday 14:00",
-        "[01:42:19] Briefing documents delivered • Zero manual friction",
+        "[step 3] Lead details synchronized cleanly with your CRM/Sheet",
+        "[step 3] Discovery call scheduled with automated reminders",
+        "[step 3] Notification dispatched to your team • Zero manual effort",
       ],
     },
   };
@@ -158,7 +158,7 @@ export function ServicesSection() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#191919]/20" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#191919]/20" />
                     <span className="ml-2 px-3 py-0.5 rounded-full bg-[#FAF9F5] text-[11px] font-mono text-[#66635E] border border-[#E2DFD7]">
-                      {activeDevice === "desktop" ? "tessimotechnology.com" : "m.tessimotechnology.com"}
+                      {activeDevice === "desktop" ? "tessimo.in" : "m.tessimo.in"}
                     </span>
                   </div>
 
@@ -222,16 +222,16 @@ export function ServicesSection() {
 
                     <div className="grid grid-cols-3 gap-2.5 pt-2">
                       <div className="rounded-xl bg-[#F3F1EB] border border-[#E2DFD7] p-3.5 flex flex-col justify-between">
-                        <span className="text-[10px] font-mono text-[#66635E]">PERFORMANCE</span>
-                        <span className="text-sm font-serif font-semibold text-[#191919]">100 / 100</span>
+                        <span className="text-[10px] font-mono text-[#66635E]">ARCHITECTURE</span>
+                        <span className="text-sm font-serif font-semibold text-[#191919]">Next.js 16</span>
                       </div>
                       <div className="rounded-xl bg-[#F3F1EB] border border-[#E2DFD7] p-3.5 flex flex-col justify-between">
-                        <span className="text-[10px] font-mono text-[#66635E]">LATENCY</span>
-                        <span className="text-sm font-serif font-semibold text-[#191919]">0.28s</span>
+                        <span className="text-[10px] font-mono text-[#66635E]">LOAD TARGET</span>
+                        <span className="text-sm font-serif font-semibold text-[#191919]">Sub-second</span>
                       </div>
                       <div className="rounded-xl bg-[#F3F1EB] border border-[#E2DFD7] p-3.5 flex flex-col justify-between">
-                        <span className="text-[10px] font-mono text-[#66635E]">ENGAGEMENT</span>
-                        <span className="text-sm font-serif font-semibold text-[#191919]">+142%</span>
+                        <span className="text-[10px] font-mono text-[#66635E]">OWNERSHIP</span>
+                        <span className="text-sm font-serif font-semibold text-[#191919]">100% Client IP</span>
                       </div>
                     </div>
                   </div>
@@ -366,7 +366,7 @@ export function ServicesSection() {
                           <span className="text-xs sm:text-sm font-medium text-[#191919]">Autonomous Qualification & Context Parsing</span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-mono text-[#66635E]">0.4s</span>
+                      <span className="text-[11px] font-mono text-[#66635E]">Fast</span>
                     </div>
                   </div>
 

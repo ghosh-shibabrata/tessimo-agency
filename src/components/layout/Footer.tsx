@@ -1,211 +1,162 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { TessimoIcon } from "@/components/brand/TessimoIcon";
-import { Globe } from "lucide-react";
 
 export function Footer() {
-  const [currentYear, setCurrentYear] = useState<number>(2026);
+  const [year, setYear] = useState(2026);
+  const letters = "TESSIMO".split("");
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
+    setYear(new Date().getFullYear());
   }, []);
 
-  const serviceLinks = [
-    { name: "Digital Experiences", href: "#services" },
-    { name: "Intelligent Systems", href: "#services" },
-    { name: "Autonomous AI Agents", href: "#approach" },
-    { name: "Workflow Automation", href: "#approach" },
-    { name: "CRM Integrations", href: "#approach" },
-  ];
-
-  const architectureLinks = [
-    { name: "Autonomous Pipeline", href: "#approach" },
-    { name: "Instant Lead Routing", href: "#approach" },
-    { name: "Lead Qualification", href: "#approach" },
-    { name: "WhatsApp & Calendar Sync", href: "#approach" },
-    { name: "Real-time Telemetry", href: "#services" },
-  ];
-
-  const capabilityLinks = [
-    { name: "Conversion UI/UX Design", href: "#services" },
-    { name: "Next.js 16 Web Engineering", href: "#services" },
-    { name: "Mobile-First Platforms", href: "#services" },
-    { name: "Google SEO & AI Metadata", href: "#services" },
-    { name: "High-Speed Infrastructure", href: "#services" },
-  ];
-
-  const processLinks = [
-    { name: "01 Discover & Audit", href: "#approach" },
-    { name: "02 Design & Architect", href: "#approach" },
-    { name: "03 Build & Integrate", href: "#approach" },
-    { name: "04 Launch & Accelerate", href: "#approach" },
-  ];
-
-  const agencyLinks = [
-    { name: "About Tessimo", href: "#about" },
-    { name: "Founder & Leadership", href: "#founder" },
-    { name: "Editorial Insights", href: "#blog" },
-    { name: "Selected Work", href: "#work" },
-    { name: "Investment Models", href: "#pricing" },
-    { name: "Start a Project", href: "#contact" },
-    { name: "Privacy & Ownership", href: "#contact" },
-  ];
-
   return (
-    <footer className="w-full bg-[#FAF9F5] text-[#66635E] text-xs font-normal border-t border-[#E2DFD7] relative overflow-hidden">
-      <div className="w-full max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
-        
-        {/* ==============================================================
-            APPLE FOOTNOTES / DISCLAIMERS
-           ============================================================== */}
-        <div className="space-y-2 pb-8 border-b border-[#E2DFD7] text-[11px] leading-relaxed text-[#66635E] font-normal">
-          <p>
-            1. Tessimo Intelligence Pipeline simulations and automation benchmarks represent verified multi-stage event flows under standard cloud response latency.
+    <footer className="bg-[#0B1A24] text-[#F3EEE4] pt-20 sm:pt-24 pb-0 overflow-hidden">
+      {/* Top Callout Strip */}
+      <div className="wrap pb-12 sm:pb-16 border-b border-[#F3EEE4]/15 flex flex-wrap items-center justify-between gap-6">
+        <p className="d text-2xl sm:text-4xl leading-tight">
+          Built to replace manual friction.{" "}
+          <em className="text-[#E8900C]">Ready to build?</em>
+        </p>
+
+        <a
+          href="https://wa.me/917432934247?text=Hi%20Tessimo%2C%20I%27d%20like%20to%20discuss%20a%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ed btn-ivory caps"
+        >
+          <span>Chat on WhatsApp</span>
+          <span className="ar">→</span>
+        </a>
+      </div>
+
+      {/* 4-Column Directory */}
+      <div className="wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 py-14 sm:py-16">
+        <div>
+          <p className="d text-[clamp(28px,2.8vw,44px)] leading-[1.04] max-w-[14ch]">
+            Less manual.{" "}
+            <em className="text-[#E8900C]">More momentum.</em>
           </p>
-          <p>
-            2. Web performance metrics reflect real-world mobile Core Web Vitals targets engineered on Next.js 16 and global edge CDN caching.
-          </p>
-          <p>
-            3. All client systems, source code, data stores, and workflow automations remain 100% intellectual property of the respective business owner.
+          <p className="mt-4 text-sm text-[#AEB4B8] max-w-[30ch] leading-relaxed">
+            Bespoke Next.js web architecture and 24/7 autonomous AI systems engineered directly by Shibabrata Ghosh.
           </p>
         </div>
 
-        {/* ==============================================================
-            APPLE BREADCRUMB / MINI BRAND BAR
-           ============================================================== */}
-        <div className="flex items-center gap-3 py-2 text-xs text-[#66635E]">
-          <Link
-            href="/"
-            className="text-[#191919] hover:opacity-80 transition-opacity p-0.5"
-            aria-label="Tessimo Home"
+        <div>
+          <h4 className="caps text-[#D9B878] mb-5">Architecture</h4>
+          <ul className="space-y-3 text-[15px] text-[#CFC8BB] font-medium">
+            <li><a className="ul-link" href="#architecture">Our Architecture</a></li>
+            <li><a className="ul-link" href="#why-different">Why Tessimo</a></li>
+            <li><a className="ul-link" href="#services">Products &amp; Services</a></li>
+            <li><a className="ul-link" href="#disciplines">Founder &amp; Disciplines</a></li>
+            <li><a className="ul-link" href="#packages">Engagement Packages</a></li>
+            <li><a className="ul-link" href="#industries">Who We Help</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="caps text-[#D9B878] mb-5">Socials &amp; Links</h4>
+          <ul className="space-y-3 text-[15px] text-[#CFC8BB] font-medium">
+            <li>
+              <a
+                className="ul-link"
+                href="https://www.instagram.com/tessimo.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram (@tessimo.ai)
+              </a>
+            </li>
+            <li>
+              <a
+                className="ul-link"
+                href="https://www.facebook.com/tessimo.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Facebook (@tessimo.ai)
+              </a>
+            </li>
+            <li>
+              <a
+                className="ul-link"
+                href="https://www.linkedin.com/in/shibabrata-ghosh/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                className="ul-link"
+                href="https://github.com/ghosh-shibabrata"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="caps text-[#D9B878] mb-5">Contact &amp; Support</h4>
+          <ul className="space-y-3 text-[15px] text-[#CFC8BB] font-medium">
+            <li>
+              <a
+                className="ul-link text-[#E8900C]"
+                href="https://wa.me/917432934247"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: +91 74329 34247
+              </a>
+            </li>
+            <li>
+              <a className="ul-link" href="mailto:hello@tessimo.in">
+                Support: hello@tessimo.in
+              </a>
+            </li>
+            <li>
+              <a className="ul-link break-all" href="mailto:shibabrataghosh@tessimo.in">
+                shibabrataghosh@tessimo.in
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Giant Cutout Wordmark with Flowing Gradient Behind Letters */}
+      <div className="wrap mt-6 overflow-hidden">
+        <span className="caps text-[#E8900C] block mb-2">
+          Tessimo Technology · Web &amp; AI
+        </span>
+
+        <div className="relative inline-block isolate leading-none select-none overflow-hidden max-w-full">
+          {/* Flowing atmospheric gradient revealed through white cutout letters */}
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#12609C] via-[#E8900C] to-[#D9B878] opacity-90"
+            aria-hidden="true"
+          />
+          <span
+            className="bigmark-letters d relative bg-[#0B1A24] text-white mix-blend-darken inline-flex text-[clamp(40px,14.8vw,240px)] leading-[0.82] whitespace-nowrap tracking-[-0.03em]"
+            aria-hidden="true"
           >
-            <TessimoIcon size={20} variant="teal" />
-          </Link>
-          <span className="text-black/20">/</span>
-          <span className="text-[#191919] font-medium">Tessimo Technology</span>
-          <span className="text-black/20">/</span>
-          <span>Websites & 24/7 Autonomous Systems</span>
+            {letters.map((char, idx) => (
+              <span key={`${char}-${idx}`}>{char}</span>
+            ))}
+          </span>
         </div>
+      </div>
 
-        {/* ==============================================================
-            APPLE 5-COLUMN DIRECTORY
-           ============================================================== */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 py-4">
-          
-          {/* Col 1: Services */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-[#1D1D1F] tracking-tight">
-              Services
-            </h4>
-            <ul className="space-y-2">
-              {serviceLinks.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="hover:text-[#1D1D1F] transition-colors">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 2: Automation */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-[#1D1D1F] tracking-tight">
-              Automation
-            </h4>
-            <ul className="space-y-2">
-              {architectureLinks.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="hover:text-[#1D1D1F] transition-colors">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Capabilities */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-[#1D1D1F] tracking-tight">
-              Capabilities
-            </h4>
-            <ul className="space-y-2">
-              {capabilityLinks.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="hover:text-[#1D1D1F] transition-colors">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Process */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-[#1D1D1F] tracking-tight">
-              Process
-            </h4>
-            <ul className="space-y-2">
-              {processLinks.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="hover:text-[#1D1D1F] transition-colors">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 5: Tessimo */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-[#1D1D1F] tracking-tight">
-              Tessimo
-            </h4>
-            <ul className="space-y-2">
-              {agencyLinks.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="hover:text-[#1D1D1F] transition-colors">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-3">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF9F5] border border-[#E2DFD7] text-[10px] font-mono text-[#191919] shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] animate-pulse" />
-                SYSTEM 100% OPERATIONAL
-              </span>
-            </div>
-          </div>
-
-        </div>
-
-        {/* ==============================================================
-            APPLE BOTTOM COPYRIGHT & LEGAL
-           ============================================================== */}
-        <div className="pt-6 border-t border-[#E2DFD7] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-[#66635E]">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>Copyright © {currentYear} Tessimo Agency. All rights reserved.</span>
-            <div className="flex items-center gap-3 text-[#66635E]">
-              <Link href="#contact" className="hover:text-[#191919] transition-colors">Privacy Policy</Link>
-              <span>|</span>
-              <Link href="#contact" className="hover:text-[#191919] transition-colors">Terms of Service</Link>
-              <span>|</span>
-              <Link href="#pricing" className="hover:text-[#191919] transition-colors">Pricing & Scope</Link>
-              <span>|</span>
-              <Link href="#services" className="hover:text-[#191919] transition-colors">Site Map</Link>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-[#191919] hover:text-[#0D9488] cursor-pointer transition-colors font-medium">
-            <Globe className="w-3.5 h-3.5" />
-            <span>Worldwide (English)</span>
-          </div>
-        </div>
-
+      {/* Legal Bottom Bar */}
+      <div className="wrap flex flex-wrap items-baseline justify-between gap-4 py-8 mt-8 border-t border-[#F3EEE4]/15 text-[#8E969C] text-xs font-medium">
+        <span>© {year} Tessimo Technology. All rights reserved.</span>
+        <span>
+          Architected &amp; built by <strong className="text-[#F3EEE4]">Shibabrata Ghosh</strong>
+        </span>
+        <span>hello@tessimo.in · @tessimo.ai · +91 74329 34247</span>
       </div>
     </footer>
   );

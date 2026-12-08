@@ -127,7 +127,7 @@ export function AutomationShowcase() {
 
             <div className="space-y-1.5 max-w-md lg:pb-1">
               <p className="text-base text-[#66635E] font-sans leading-relaxed">
-                A live demonstration of how client requirements are captured, evaluated, and routed without manual intervention.
+                An architectural walkthrough of how inbound client inquiries are captured, evaluated, and routed cleanly without manual bottlenecks.
               </p>
             </div>
           </div>
@@ -243,11 +243,11 @@ export function AutomationShowcase() {
                     <div className="flex items-center gap-2.5">
                       <FileText className="w-4 h-4 text-[#191919]" />
                       <span className="text-xs font-mono font-medium uppercase text-[#191919] tracking-wider">
-                        Stage 01 // Inbound Client Inquiry Captured
+                        Stage 01 // Inbound Client Inquiry (Example)
                       </span>
                     </div>
                     <span className="text-[10px] font-mono text-[#66635E] bg-[#F3F1EB] px-2.5 py-0.5 rounded-full font-medium border border-[#E2DFD7]">
-                      INQUIRY RECEIVED
+                      SAMPLE INPUT
                     </span>
                   </div>
 
@@ -256,13 +256,13 @@ export function AutomationShowcase() {
                       <div>
                         <span className="text-[10px] font-mono text-[#66635E] uppercase block mb-1">Client Contact</span>
                         <div className="px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7] text-xs font-mono text-[#191919]">
-                          marcus@novatech-logistics.com
+                          founder@yourbusiness.com
                         </div>
                       </div>
                       <div>
                         <span className="text-[10px] font-mono text-[#66635E] uppercase block mb-1">Organization</span>
                         <div className="px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7] text-xs font-mono text-[#191919]">
-                          NovaTech Logistics
+                          Your Business Name
                         </div>
                       </div>
                     </div>
@@ -270,13 +270,13 @@ export function AutomationShowcase() {
                     <div>
                       <span className="text-[10px] font-mono text-[#66635E] uppercase block mb-1">Inquiry Context</span>
                       <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7] text-sm text-[#191919] font-serif leading-relaxed">
-                        &ldquo;Our operations team spends 20+ hours weekly manually routing client requests and transcribing data across disparate tools. We require an automated booking infrastructure and custom digital interface.&rdquo;
+                        &ldquo;Our team spends hours every week manually replying to customer messages and scheduling calls across different tools. We need a unified website and automated WhatsApp &amp; calendar flow.&rdquo;
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between text-[11px] font-mono text-[#66635E] pt-1">
-                      <span>Source: Digital Architecture Interface</span>
-                      <span className="text-[#191919] font-medium">Timestamp: 14:02:11</span>
+                      <span>Source: Web &amp; WhatsApp Intake</span>
+                      <span className="text-[#191919] font-medium">Status: Captured</span>
                     </div>
                   </div>
                 </motion.div>
@@ -300,7 +300,7 @@ export function AutomationShowcase() {
                       </span>
                     </div>
                     <span className="text-[10px] font-mono text-[#66635E] bg-[#F3F1EB] px-2.5 py-0.5 rounded-full font-medium border border-[#E2DFD7]">
-                      0.4S REASONING LATENCY
+                      STRUCTURED PARSING
                     </span>
                   </div>
 
@@ -316,19 +316,19 @@ export function AutomationShowcase() {
                           <span className="text-xs font-serif font-semibold text-[#191919]">Workflow Automation</span>
                         </div>
                         <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7]">
-                          <span className="text-[10px] font-mono text-[#66635E] block">TIME RECLAIMED</span>
-                          <span className="text-xs font-serif font-semibold text-[#191919]">20+ hrs / week</span>
+                          <span className="text-[10px] font-mono text-[#66635E] block">CHANNELS</span>
+                          <span className="text-xs font-serif font-semibold text-[#191919]">Web &amp; WhatsApp</span>
                         </div>
                         <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7]">
                           <span className="text-[10px] font-mono text-[#66635E] block">CLASSIFICATION</span>
-                          <span className="text-xs font-serif font-semibold text-[#191919]">Enterprise Fit</span>
+                          <span className="text-xs font-serif font-semibold text-[#191919]">Qualified Scope</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7] text-xs font-mono space-y-1 text-[#191919]">
-                      <p><span className="text-[#66635E] font-medium">System Evaluation:</span> High-intent organizational engagement seeking infrastructure setup.</p>
-                      <p><span className="text-[#66635E] font-medium">Autonomous Action:</span> Verified credentials & prepared executive consultation schedule.</p>
+                      <p><span className="text-[#66635E] font-medium">System Evaluation:</span> Prospect requires website architecture and automated inquiry routing.</p>
+                      <p><span className="text-[#66635E] font-medium">Autonomous Action:</span> Prepared structured project brief &amp; calendar booking options.</p>
                     </div>
                   </div>
                 </motion.div>
@@ -348,11 +348,11 @@ export function AutomationShowcase() {
                     <div className="flex items-center gap-2.5">
                       <ShieldCheck className="w-4 h-4 text-[#191919]" />
                       <span className="text-xs font-mono font-medium uppercase text-[#191919] tracking-wider">
-                        Stage 03 // Priority Qualification & Scoring
+                        Stage 03 // Priority Qualification &amp; Routing
                       </span>
                     </div>
                     <span className="text-[10px] font-mono text-[#66635E] bg-[#F3F1EB] px-2.5 py-0.5 rounded-full font-medium border border-[#E2DFD7]">
-                      VERIFIED TIER 1
+                      QUALIFIED
                     </span>
                   </div>
 
@@ -363,14 +363,14 @@ export function AutomationShowcase() {
                           <UserCheck className="w-5 h-5" />
                         </div>
                         <div>
-                          <p className="text-sm font-serif font-semibold text-[#191919]">NovaTech Logistics</p>
-                          <p className="text-xs text-[#66635E]">Decision Maker: Marcus V. (COO)</p>
+                          <p className="text-sm font-serif font-semibold text-[#191919]">Your Business Name</p>
+                          <p className="text-xs text-[#66635E]">Contact: Primary Decision Maker</p>
                         </div>
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[10px] font-mono text-[#66635E] block">ALIGNMENT</span>
-                        <span className="text-base font-serif font-semibold text-[#191919]">98 / 100</span>
+                        <span className="text-[10px] font-mono text-[#66635E] block">FIT STATUS</span>
+                        <span className="text-base font-serif font-semibold text-[#191919]">High Fit</span>
                       </div>
                     </div>
 
@@ -380,8 +380,8 @@ export function AutomationShowcase() {
                         <span className="text-[#191919] font-medium">Principal Architect</span>
                       </div>
                       <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7]">
-                        <span className="text-[#66635E] block text-[10px]">PROCESSING TIME</span>
-                        <span className="text-[#191919] font-medium">&lt; 60 Seconds</span>
+                        <span className="text-[#66635E] block text-[10px]">ROUTING SPEED</span>
+                        <span className="text-[#191919] font-medium">Automated Instant</span>
                       </div>
                     </div>
                   </div>
@@ -412,18 +412,18 @@ export function AutomationShowcase() {
 
                   <div className="p-6 rounded-2xl bg-[#F3F1EB] border border-[#E2DFD7] space-y-3 font-mono text-xs">
                     <div className="flex items-center justify-between pb-2 border-b border-[#E2DFD7]">
-                      <span className="text-[#66635E]">ENTERPRISE RECORD: #9482</span>
+                      <span className="text-[#66635E]">EXAMPLE CRM ENTRY</span>
                       <span className="text-[#191919] font-medium">AUTOMATIC AUDIT TRAIL</span>
                     </div>
 
                     <div className="space-y-2 text-[#191919]">
                       <div className="flex justify-between py-2 px-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7]">
                         <span className="text-[#66635E]">Organization:</span>
-                        <span className="font-medium">NovaTech Logistics</span>
+                        <span className="font-medium">Your Business Name</span>
                       </div>
                       <div className="flex justify-between py-2 px-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7]">
                         <span className="text-[#66635E]">Infrastructure:</span>
-                        <span className="font-medium">Bespoke Digital Flagship & Automation</span>
+                        <span className="font-medium">Digital Flagship &amp; Automation</span>
                       </div>
                       <div className="flex justify-between py-2 px-3.5 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7]">
                         <span className="text-[#66635E]">State:</span>
@@ -452,7 +452,7 @@ export function AutomationShowcase() {
                       </span>
                     </div>
                     <span className="text-[10px] font-mono text-[#66635E] bg-[#F3F1EB] px-2.5 py-0.5 rounded-full font-medium border border-[#E2DFD7]">
-                      DISPATCHED IN 42S
+                      DISPATCHED
                     </span>
                   </div>
 
@@ -471,19 +471,19 @@ export function AutomationShowcase() {
 
                     <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E2DFD7] text-sm text-[#191919] leading-relaxed space-y-2">
                       <p className="font-serif">
-                        &ldquo;Hello Marcus, thank you for contacting Tessimo Technology.
+                        &ldquo;Thank you for reaching out.
                       </p>
                       <p className="text-[#66635E] text-xs font-sans">
-                        We reviewed your dispatch automation requirements and reserved Thursday at 14:00 for your 15-minute consultation. Your calendar invitation and initial brief have been delivered.&rdquo;
+                        We received your project requirements and sent your consultation calendar confirmation directly via WhatsApp and email.&rdquo;
                       </p>
                     </div>
 
                     <div className="flex items-center justify-between text-[11px] font-mono text-[#191919]">
                       <span className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#191919]" />
-                        Orchestrated autonomously with zero manual friction
+                        Orchestrated automatically with zero manual friction
                       </span>
-                      <span className="text-[#66635E]">Elapsed: 42s</span>
+                      <span className="text-[#66635E]">Example Output</span>
                     </div>
                   </div>
                 </motion.div>
@@ -495,9 +495,9 @@ export function AutomationShowcase() {
           {/* Footer Bar */}
           <div className="px-6 py-3.5 bg-[#F3F1EB] border-t border-[#E2DFD7] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#66635E]">
             <div className="flex items-center gap-4">
-              <span>STATUS: OPERATIONAL</span>
+              <span>BLUEPRINT: 5-STAGE FLOW</span>
               <span className="hidden sm:inline-block">•</span>
-              <span className="hidden sm:inline-block">AVG LATENCY: 42S</span>
+              <span className="hidden sm:inline-block">24/7 AUTOMATED ROUTING</span>
             </div>
             <div className="flex items-center gap-2 text-[#191919] font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[#191919]" />
