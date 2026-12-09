@@ -29,7 +29,7 @@ export function SplitHeadline({
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px" }
+      { rootMargin: "120px 0px -2% 0px", threshold: 0.01 }
     );
 
     io.observe(el);

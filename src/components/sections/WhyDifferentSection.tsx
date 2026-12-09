@@ -63,27 +63,27 @@ export function WhyDifferentSection() {
     const ctx = gsap.context(() => {
       if (gridRef.current) {
         gsap.from(gridRef.current.children, {
-          y: 44,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
+          y: 24,
+          duration: 0.65,
+          stagger: 0.1,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: gridRef.current,
-            start: "top 82%",
+            start: "top 90%",
             once: true,
           },
         });
       }
       if (auditRef.current) {
         gsap.from(auditRef.current, {
-          y: 36,
-          opacity: 0,
-          duration: 0.8,
+          y: 22,
+          duration: 0.7,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: auditRef.current,
-            start: "top 88%",
+            start: "top 92%",
             once: true,
           },
         });

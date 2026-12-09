@@ -105,14 +105,14 @@ export function LeadershipDisciplinesSection() {
     const ctx = gsap.context(() => {
       if (branchesRef.current) {
         gsap.from(branchesRef.current.children, {
-          y: 36,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.14,
+          y: 24,
+          duration: 0.65,
+          stagger: 0.1,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: branchesRef.current,
-            start: "top 85%",
+            start: "top 90%",
             once: true,
           },
         });

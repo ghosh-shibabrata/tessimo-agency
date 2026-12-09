@@ -44,14 +44,14 @@ export function ArchitectureGroveSection() {
     const ctx = gsap.context(() => {
       if (nodesGridRef.current) {
         gsap.from(nodesGridRef.current.children, {
-          y: 28,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.06,
+          y: 20,
+          duration: 0.6,
+          stagger: 0.05,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: nodesGridRef.current,
-            start: "top 85%",
+            start: "top 90%",
             once: true,
           },
         });

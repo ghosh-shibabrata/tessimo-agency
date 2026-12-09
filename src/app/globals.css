@@ -143,8 +143,8 @@ body::after {
 .wd > span {
   display: inline-block;
   transform: translateY(108%);
-  transition: transform 1.1s var(--out);
-  transition-delay: calc(var(--d, 0) * 45ms);
+  transition: transform 0.72s var(--out);
+  transition-delay: calc(var(--d, 0) * 35ms);
 }
 
 .split.in .wd > span {
@@ -369,7 +369,6 @@ body::after {
 
 .nav-links-wrap {
   position: relative;
-  display: flex;
   align-items: center;
   list-style: none;
   margin: 0 auto;
@@ -519,6 +518,18 @@ body::after {
   .ticket-mask {
     -webkit-mask: none;
     mask: none;
+  }
+}
+
+/* Panel Smooth Entrance */
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

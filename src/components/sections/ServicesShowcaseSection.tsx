@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
 import { SplitHeadline } from "@/components/ui/SplitHeadline";
 import {
   Globe,
@@ -274,14 +273,14 @@ export function ServicesShowcaseSection() {
     const ctx = gsap.context(() => {
       if (rowsRef.current) {
         gsap.from(rowsRef.current.children, {
-          x: -20,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.06,
+          x: -18,
+          duration: 0.6,
+          stagger: 0.05,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: rowsRef.current,
-            start: "top 86%",
+            start: "top 90%",
             once: true,
           },
         });
@@ -405,17 +404,12 @@ export function ServicesShowcaseSection() {
             })}
           </div>
 
-          {/* RIGHT PANE: Sticky Smoothly Transitioning Plain-English Service Blueprint */}
+          {/* RIGHT PANE: Sticky Flicker-Free Plain-English Service Blueprint */}
           <div className="lg:col-span-7 lg:sticky lg:top-24">
-            <AnimatePresence mode="wait">
-              <motion.article
-                key={activeService.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-[#EAE3D5] text-[#0B1A24] border-2 border-[#D9B878] p-6 sm:p-9 shadow-[10px_10px_0px_#E8900C] space-y-6"
-              >
+            <article
+              key={activeService.id}
+              className="bg-[#EAE3D5] text-[#0B1A24] border-2 border-[#D9B878] p-6 sm:p-9 shadow-[10px_10px_0px_#E8900C] space-y-6 animate-[panelSwap_0.32s_cubic-bezier(0.22,1,0.36,1)]"
+            >
                 {/* Header Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-[#0B1A24]/15">
                   <div className="flex items-center gap-3.5">
@@ -527,8 +521,7 @@ export function ServicesShowcaseSection() {
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
-              </motion.article>
-            </AnimatePresence>
+            </article>
           </div>
         </div>
 

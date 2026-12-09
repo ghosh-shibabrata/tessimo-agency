@@ -185,16 +185,16 @@ export function HeroSection() {
       {/* Center Editorial Focal Monument */}
       <div
         ref={heroTextRef}
-        className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-6 text-center pointer-events-none pt-24 sm:pt-28 pb-6 sm:pb-8"
+        className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-6 text-center pointer-events-none pt-24 sm:pt-24 pb-4 sm:pb-5"
       >
-        <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 border border-[#D9B878]/35 bg-[#0B1A24]/60 backdrop-blur-md">
+        <div className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 border border-[#D9B878]/35 bg-[#0B1A24]/60 backdrop-blur-md">
           <span className="w-2 h-2 rounded-full bg-[#E8900C]" />
           <span className="caps text-[#D9B878] text-[10px] sm:text-[11.5px]">
             Digital Architecture &amp; Systems
           </span>
         </div>
 
-        <h2 className="d text-[clamp(36px,7.8vw,116px)] text-[#F3EEE4] leading-[0.94] tracking-[-0.025em] max-w-[14ch]">
+        <h2 className="d text-[clamp(34px,7.1vw,104px)] text-[#F3EEE4] leading-[0.94] tracking-[-0.025em] max-w-[14ch]">
           Premium web <em className="text-[#E8900C]">interfaces.</em>{" "}
           Autonomous <em className="text-[#D9B878]">systems.</em>
         </h2>
@@ -229,30 +229,32 @@ export function HeroSection() {
       {/* =================================================================
           HERO BOTTOM ARCHITECTURAL FOOTER BAR (No overlap on any height)
          ================================================================= */}
-      <div className="relative z-20 px-0 pt-6 pb-7 sm:pb-10 bg-gradient-to-t from-[#071219]/90 via-[#071219]/45 to-transparent pointer-events-none">
-        <div className="wrap grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr] items-end gap-6">
-          <div>
-            <h1 className="caps text-[#D9B878] mb-2">
-              Tessimo Technology · Web &amp; AI
-            </h1>
-            <p className="d italic text-[clamp(24px,2.4vw,38px)] text-[#F3EEE4] leading-[1.06]">
-              Less manual. More momentum.
-            </p>
-          </div>
+      <div className="relative z-20 px-0 pt-4 pb-6 sm:pb-8 bg-gradient-to-t from-[#071219]/90 via-[#071219]/45 to-transparent pointer-events-none">
+        <div className="wrap">
+          <div className="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr_1.1fr] items-end gap-6 pr-16 sm:pr-20 md:pr-48 lg:pr-56">
+            <div>
+              <h1 className="caps text-[#D9B878] mb-1.5">
+                Tessimo Technology · Web &amp; AI
+              </h1>
+              <p className="d italic text-[clamp(20px,2.2vw,34px)] text-[#F3EEE4] leading-[1.06]">
+                Less manual. More momentum.
+              </p>
+            </div>
 
-          <a
-            href="#architecture"
-            className="hidden md:flex flex-col items-center gap-3 justify-self-center caps text-[#F3EEE4] pointer-events-auto"
-          >
-            <i className="hero-drip block" aria-hidden="true" />
-            <span>Scroll</span>
-          </a>
+            <a
+              href="#architecture"
+              className="hidden md:flex flex-col items-center gap-3 justify-self-center caps text-[#F3EEE4] pointer-events-auto"
+            >
+              <i className="hero-drip block" aria-hidden="true" />
+              <span>Scroll</span>
+            </a>
 
-          <div className="hidden md:flex flex-col gap-1.5 justify-self-end text-right caps text-[#F3EEE4]">
-            <span>NEXT.JS 16 · AUTONOMOUS WORKFLOWS</span>
-            <small className="text-[11px] tracking-[0.06em] opacity-80 font-medium normal-case">
-              hello@tessimo.in · @tessimo.ai · +91 74329 34247
-            </small>
+            <div className="hidden md:flex flex-col gap-1.5 justify-self-end text-right caps text-[#F3EEE4]">
+              <span>NEXT.JS · SHOPIFY · WORDPRESS</span>
+              <small className="text-[11px] tracking-[0.06em] opacity-80 font-medium normal-case">
+                hello@tessimo.in · @tessimo.ai · +91 74329 34247
+              </small>
+            </div>
           </div>
         </div>
       </div>
