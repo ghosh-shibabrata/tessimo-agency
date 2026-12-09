@@ -128,39 +128,39 @@ export function WhyDifferentSection() {
           </div>
 
           {/* Interactive Comparison Filter Pills */}
-          <div className="flex flex-wrap gap-2 self-start lg:self-end bg-[#EAE3D5] p-1.5 border border-[#0B1A24]/15">
+          <div className="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 w-full sm:w-auto self-start lg:self-end bg-[#EAE3D5] p-1.5 border border-[#0B1A24]/15">
             <button
               type="button"
               onClick={() => setMode("both")}
-              className={`px-3.5 py-2 caps text-[10px] transition-colors cursor-pointer ${
+              className={`px-2 sm:px-3.5 py-2.5 sm:py-2 caps text-[9.5px] sm:text-[10px] transition-colors cursor-pointer text-center whitespace-nowrap ${
                 mode === "both"
                   ? "bg-[#0B1A24] text-[#F3EEE4]"
                   : "text-[#3A4852] hover:text-[#0B1A24]"
               }`}
             >
-              Side by Side
+              Compare
             </button>
             <button
               type="button"
               onClick={() => setMode("legacy")}
-              className={`px-3.5 py-2 caps text-[10px] transition-colors cursor-pointer ${
+              className={`px-2 sm:px-3.5 py-2.5 sm:py-2 caps text-[9.5px] sm:text-[10px] transition-colors cursor-pointer text-center whitespace-nowrap ${
                 mode === "legacy"
                   ? "bg-red-700 text-white"
                   : "text-[#3A4852] hover:text-[#0B1A24]"
               }`}
             >
-              Legacy Agencies
+              Legacy
             </button>
             <button
               type="button"
               onClick={() => setMode("tessimo")}
-              className={`px-3.5 py-2 caps text-[10px] transition-colors cursor-pointer ${
+              className={`px-2 sm:px-3.5 py-2.5 sm:py-2 caps text-[9.5px] sm:text-[10px] transition-colors cursor-pointer text-center whitespace-nowrap ${
                 mode === "tessimo"
                   ? "bg-[#0D9488] text-white"
                   : "text-[#3A4852] hover:text-[#0B1A24]"
               }`}
             >
-              Tessimo Standard
+              Tessimo
             </button>
           </div>
         </div>

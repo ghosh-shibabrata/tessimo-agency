@@ -157,26 +157,26 @@ export function GlitchPipelineSection() {
             A transparent walkthrough of how Tessimo bridges your website, WhatsApp, calendar, and CRM so no customer inquiry ever sits unattended.
           </p>
 
-          <div className="flex items-center lg:justify-end gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:items-center lg:justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="btn-ed btn-ivory caps text-[11px] !py-3 !px-5"
+              className="btn-ed btn-ivory caps text-[10px] sm:text-[11px] !py-3 !px-3.5 sm:!px-5 justify-center"
             >
               {playing ? (
                 <>
-                  <Pause className="w-3.5 h-3.5" />
+                  <Pause className="w-3.5 h-3.5 shrink-0" />
                   <span>Pause Flow</span>
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5" />
+                  <Play className="w-3.5 h-3.5 shrink-0" />
                   <span>Play Flow</span>
                 </>
               )}
             </button>
-            <a href="#contact" className="btn-ed btn-ivory caps text-[11px] !py-3 !px-5">
-              <span>Build this for me</span>
+            <a href="#contact" className="btn-ed btn-ivory caps text-[10px] sm:text-[11px] !py-3 !px-3.5 sm:!px-5 justify-center">
+              <span>Build This</span>
               <span className="ar">→</span>
             </a>
           </div>

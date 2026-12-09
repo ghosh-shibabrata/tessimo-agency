@@ -258,21 +258,21 @@ export function PackagesIndustriesSection() {
                     </div>
 
                     {/* Right Main Ticket Body */}
-                    <div className="p-6 sm:p-8 flex flex-col justify-between">
+                    <div className="p-5 sm:p-8 flex flex-col justify-between gap-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`caps px-2.5 py-1 text-[10px] ${ticket.tagBg}`}>
+                        <span className={`caps px-2.5 py-1 text-[9.5px] sm:text-[10px] ${ticket.tagBg}`}>
                           {ticket.badge}
                         </span>
-                        <span className="caps text-[10px] opacity-80">
-                          {isTop ? "Click to cycle →" : ticket.timeline}
+                        <span className="caps text-[9.5px] sm:text-[10px] opacity-80">
+                          {isTop ? "Tap to cycle →" : ticket.timeline}
                         </span>
                       </div>
 
                       <div>
-                        <h3 className="d text-2xl sm:text-4xl leading-none mb-3">
+                        <h3 className="d text-xl sm:text-4xl leading-tight mb-2 sm:mb-3">
                           {ticket.title}
                         </h3>
-                        <p className="text-sm sm:text-base opacity-90 leading-relaxed">
+                        <p className="text-xs sm:text-base opacity-90 leading-relaxed">
                           {ticket.desc}
                         </p>
                       </div>
@@ -296,7 +296,7 @@ export function PackagesIndustriesSection() {
               })}
             </div>
 
-            <div className="mt-14 flex items-center justify-between caps text-[#5E676E]">
+            <div className="mt-16 flex flex-wrap items-center justify-between gap-2 caps text-[#5E676E]">
               <span>100% Intellectual Property Ownership</span>
               <span>
                 {PACKAGE_TICKETS[order[0]].num} / 0{PACKAGE_TICKETS.length}
@@ -308,7 +308,7 @@ export function PackagesIndustriesSection() {
         {/* =================================================================
             PART B: EXPANDABLE INDUSTRY STRIPS ("WHO WE HELP")
            ================================================================= */}
-        <div id="industries" className="space-y-10 pt-8 border-t border-[#D5CBB8]">
+        <div id="industries" className="scroll-mt-24 sm:scroll-mt-28 space-y-10 pt-8 border-t border-[#D5CBB8]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <div className="eyebrow caps text-[#7A5A1E]">

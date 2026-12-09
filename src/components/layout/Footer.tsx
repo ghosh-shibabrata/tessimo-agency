@@ -11,7 +11,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="bg-[#0B1A24] text-[#F3EEE4] pt-20 sm:pt-24 pb-0 overflow-hidden">
+    <footer className="bg-[#0B1A24] text-[#F3EEE4] pt-24 sm:pt-24 pb-0 overflow-hidden scroll-mt-24">
       {/* Top Callout Strip */}
       <div className="wrap pb-12 sm:pb-16 border-b border-[#F3EEE4]/15 flex flex-wrap items-center justify-between gap-6">
         <p className="d text-2xl sm:text-4xl leading-tight">
@@ -151,7 +151,7 @@ export function Footer() {
       </div>
 
       {/* Legal Bottom Bar */}
-      <div className="wrap flex flex-wrap items-baseline justify-between gap-4 py-8 mt-8 border-t border-[#F3EEE4]/15 text-[#8E969C] text-xs font-medium">
+      <div className="wrap flex flex-wrap items-baseline justify-between gap-4 pt-8 pb-24 sm:pb-8 mt-8 border-t border-[#F3EEE4]/15 text-[#8E969C] text-xs font-medium">
         <span>© {year} Tessimo Technology. All rights reserved.</span>
         <span>
           Architected &amp; built by <strong className="text-[#F3EEE4]">Shibabrata Ghosh</strong>

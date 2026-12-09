@@ -22,6 +22,17 @@ export function SplitHeadline({
     const el = ref.current;
     if (!el) return;
 
+    const checkVisible = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 1.15 && rect.bottom >= -120) {
+        setInView(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return;
+
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -29,11 +40,27 @@ export function SplitHeadline({
           io.disconnect();
         }
       },
-      { rootMargin: "120px 0px -2% 0px", threshold: 0.01 }
+      { rootMargin: "220px 0px 120px 0px", threshold: 0.01 }
     );
 
     io.observe(el);
-    return () => io.disconnect();
+
+    const onScroll = () => {
+      if (checkVisible()) {
+        io.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Safety fallback so headings are never trapped hidden on slow devices
+    const timer = setTimeout(() => setInView(true), 900);
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
   }, []);
 
   const primaryWords = text.split(" ");

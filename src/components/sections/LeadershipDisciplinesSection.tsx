@@ -182,7 +182,7 @@ export function LeadershipDisciplinesSection() {
                   }}
                   tabIndex={0}
                   aria-label={`${card.title}, ${card.subtitle}. Click or press Enter to flip.`}
-                  className={`flip-card h-[440px] sm:h-[480px] cursor-pointer ${
+                  className={`flip-card h-[410px] sm:h-[470px] cursor-pointer ${
                     isFlipped ? "flipped" : ""
                   }`}
                 >
@@ -222,6 +222,7 @@ export function LeadershipDisciplinesSection() {
                               src="/images/founder.jpg"
                               alt="Shibabrata Ghosh"
                               fill
+                              priority
                               sizes="180px"
                               className="object-cover object-top"
                             />
