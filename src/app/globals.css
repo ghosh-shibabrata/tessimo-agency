@@ -460,45 +460,25 @@ body::after {
   background: radial-gradient(60% 90% at 50% 0, rgba(232, 144, 12, 0.32), transparent 75%);
 }
 
-/* Fullscreen Curtain Menu */
+/* Fullscreen Menu Overlay */
 .curtain-menu {
   position: fixed;
   inset: 0;
   z-index: 80;
   background: var(--ink);
   color: var(--ivory);
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.85s var(--ease), visibility 0.85s;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s var(--out), transform 0.3s var(--out), visibility 0.3s;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .curtain-menu.open {
-  clip-path: inset(0 0 0 0);
-  visibility: visible;
-}
-
-.menu-list-item a {
-  display: flex;
-  align-items: baseline;
-  gap: 22px;
-  padding: 4px 0;
-  transform: translateY(110%);
-  transition: transform 0.85s var(--out), opacity 0.4s;
-}
-
-.curtain-menu.open .menu-list-item a {
-  transform: none;
-}
-
-.menu-list-ol:hover a {
-  opacity: 0.3;
-}
-.menu-list-ol a:hover {
   opacity: 1;
-}
-.menu-list-ol a:hover .t {
-  transform: translateX(16px);
-  color: var(--sw, var(--saffron));
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Hero Drip Scroll Line */

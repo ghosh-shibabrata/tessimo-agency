@@ -21,12 +21,11 @@ export function HeroSection() {
     const ctx = gsap.context(() => {
       if (heroTextRef.current) {
         gsap.from(heroTextRef.current.children, {
-          y: 36,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.12,
+          y: 22,
+          duration: 0.7,
+          stagger: 0.08,
           ease: "power3.out",
-          delay: 0.1,
+          clearProps: "transform",
         });
       }
     });

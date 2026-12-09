@@ -15,20 +15,19 @@ const NAV_LINKS = [
 ];
 
 const MENU_ITEMS = [
-  { num: "01", title: "Our Architecture", href: "#architecture", roman: "I", swatch: "#D9B878" },
-  { num: "02", title: "Why Tessimo", href: "#why-different", roman: "II", swatch: "#E8900C" },
-  { num: "03", title: "Products & Services", href: "#services", roman: "III", swatch: "#2DD4BF" },
-  { num: "04", title: "Leadership & Disciplines", href: "#disciplines", roman: "IV", swatch: "#12609C" },
-  { num: "05", title: "Packages & Industries", href: "#packages", roman: "V", swatch: "#F3EEE4" },
-  { num: "06", title: "Capabilities Arena", href: "#capabilities", roman: "VI", swatch: "#12609C" },
-  { num: "07", title: "Autonomous Pipeline", href: "#pipeline", roman: "VII", swatch: "#ff2d55" },
-  { num: "08", title: "Start a Project", href: "#contact", roman: "VIII", swatch: "#E8900C" },
+  { num: "01", title: "Our Architecture", subtitle: "Platform foundations & core stack", href: "#architecture" },
+  { num: "02", title: "Why Tessimo", subtitle: "Speed, ownership & direct engineering", href: "#why-different" },
+  { num: "03", title: "Products & Services", subtitle: "Next.js, WordPress, Shopify & AI", href: "#services" },
+  { num: "04", title: "Leadership & Disciplines", subtitle: "Founder-led build methodology", href: "#disciplines" },
+  { num: "05", title: "Packages & Industries", subtitle: "Tailored scope & target sectors", href: "#packages" },
+  { num: "06", title: "Capabilities Arena", subtitle: "Interactive technical pillars", href: "#capabilities" },
+  { num: "07", title: "Autonomous Pipeline", subtitle: "24/7 inbound workflow automation", href: "#pipeline" },
+  { num: "08", title: "Start a Project", subtitle: "Direct WhatsApp & project brief", href: "#contact" },
 ];
 
 export function Navbar() {
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hoveredMenuIdx, setHoveredMenuIdx] = useState(0);
 
   // Sliding saffron lamp + navbar ref for 4 perimeter colliding robots
   const navBarRef = useRef<HTMLDivElement>(null);
@@ -51,8 +50,13 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    if (menuOpen) window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -71,8 +75,6 @@ export function Navbar() {
   const handleLinksLeave = () => {
     setLampStyle((prev) => ({ ...prev, opacity: 0 }));
   };
-
-  const activeSwatch = MENU_ITEMS[hoveredMenuIdx] || MENU_ITEMS[0];
 
   return (
     <>
@@ -169,7 +171,7 @@ export function Navbar() {
       </nav>
 
       {/* =================================================================
-          FULL-SCREEN CURTAIN MENU OVERLAY
+          PLAIN CLEAN SITE MENU OVERLAY
          ================================================================= */}
       <div
         className={`curtain-menu ${menuOpen ? "open" : ""}`}
@@ -177,76 +179,128 @@ export function Navbar() {
         aria-modal="true"
         aria-label="Site Menu"
       >
-        <div className="wrap h-full grid grid-rows-[auto_1fr_auto] pt-5 sm:pt-6 pb-6 sm:pb-8">
+        <div className="wrap h-full flex flex-col justify-between pt-5 sm:pt-6 pb-6 sm:pb-8">
           {/* Top Bar */}
-          <div className="flex items-center justify-between h-14">
+          <div className="flex items-center justify-between h-14 border-b border-[#F3EEE4]/12 pb-3 shrink-0">
             <a
               href="#top"
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-3"
             >
-              <TessimoIcon size={24} variant="teal" />
-              <b className="d text-[18px] sm:text-[20px] text-[#F3EEE4]">
+              <TessimoIcon size={22} variant="teal" />
+              <span className="font-semibold text-[16px] sm:text-[18px] text-[#F3EEE4] tracking-tight">
                 Tessimo Technology
-              </b>
+              </span>
             </a>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="caps ul-link text-[#F3EEE4]"
+              className="px-3.5 py-1.5 border border-[#F3EEE4]/25 text-[#F3EEE4] hover:bg-[#E8900C] hover:text-[#0B1A24] hover:border-[#E8900C] transition-colors caps text-[10.5px] cursor-pointer"
             >
-              Close
+              Close ×
             </button>
           </div>
 
-          {/* Center Body: Numbered List + Swatch Roman Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 sm:gap-10 items-center py-4 sm:py-6 overflow-y-auto">
-            <ol className="menu-list-ol list-none space-y-1 sm:space-y-0">
-              {MENU_ITEMS.map((item, idx) => (
-                <li
-                  key={item.num}
-                  className="menu-list-item overflow-hidden"
-                  style={{ transitionDelay: `${idx * 40}ms` }}
-                >
-                  <a
-                    href={item.href}
-                    onMouseEnter={() => setHoveredMenuIdx(idx)}
-                    onClick={() => setMenuOpen(false)}
-                    style={{ ["--sw" as string]: item.swatch }}
-                  >
-                    <span className="n caps w-7 sm:w-9 text-[#D9B878] text-[10px] sm:text-[11.5px]">
-                      {item.num}
-                    </span>
-                    <span className="t d text-[clamp(26px,5.2vw,60px)] text-[#F3EEE4] transition-all duration-500">
-                      {item.title}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+          {/* Center Body: Plain Structured Menu + Direct Actions */}
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 lg:gap-12 items-start lg:items-center py-5 sm:py-8 overflow-y-auto no-scrollbar">
+            <nav aria-label="All Sections">
+              <ol className="list-none divide-y divide-[#F3EEE4]/10 border-y border-[#F3EEE4]/10">
+                {MENU_ITEMS.map((item) => (
+                  <li key={item.num}>
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex items-center justify-between gap-4 py-3 sm:py-3.5 px-1 transition-colors hover:bg-[#F3EEE4]/[0.04]"
+                    >
+                      <div className="flex items-baseline gap-4 min-w-0">
+                        <span className="font-mono text-xs text-[#D9B878] shrink-0">
+                          {item.num}
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-lg sm:text-2xl font-medium text-[#F3EEE4] group-hover:text-[#E8900C] transition-colors">
+                            {item.title}
+                          </span>
+                          <span className="block text-xs text-[#8E969C] mt-0.5 truncate">
+                            {item.subtitle}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="text-sm text-[#D9B878]/60 group-hover:text-[#E8900C] group-hover:translate-x-1 transition-all shrink-0">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
 
-            {/* Right Dynamic Colored Swatch Card */}
-            <div
-              className="hidden lg:grid place-items-center aspect-[4/5] max-h-[60vh] w-full max-w-[420px] justify-self-end transition-colors duration-500 relative overflow-hidden"
-              style={{ backgroundColor: activeSwatch.swatch }}
-            >
-              <b
-                className="d text-[clamp(120px,16vw,240px)] select-none"
-                style={{
-                  color: "transparent",
-                  WebkitTextStroke: "2px rgba(11, 26, 36, 0.55)",
-                }}
-              >
-                {activeSwatch.roman}
-              </b>
-              <span className="caps absolute bottom-6 left-6 text-[#0B1A24]/80">
-                {activeSwatch.title}
-              </span>
+            {/* Right Column: Clean Monochrome Direct Channels Box */}
+            <div className="border border-[#D9B878]/25 bg-[#08131B] p-6 space-y-5">
+              <div>
+                <span className="caps text-[10px] text-[#2DD4BF] block mb-1">
+                  Direct Channels
+                </span>
+                <p className="text-sm text-[#C9C4B9] leading-relaxed">
+                  Reach us directly for project inquiries, custom architecture quotes, or technical audits.
+                </p>
+              </div>
+
+              <div className="space-y-2.5 text-sm border-t border-[#F3EEE4]/10 pt-4">
+                <div>
+                  <span className="caps text-[9.5px] text-[#8E969C] block">
+                    Support Desk
+                  </span>
+                  <a
+                    href="mailto:hello@tessimo.in"
+                    className="text-[#F3EEE4] hover:text-[#E8900C] transition-colors"
+                  >
+                    hello@tessimo.in
+                  </a>
+                </div>
+                <div>
+                  <span className="caps text-[9.5px] text-[#8E969C] block">
+                    Founder Direct
+                  </span>
+                  <a
+                    href="mailto:shibabrataghosh@tessimo.in"
+                    className="text-[#F3EEE4] hover:text-[#E8900C] transition-colors break-all"
+                  >
+                    shibabrataghosh@tessimo.in
+                  </a>
+                </div>
+                <div>
+                  <span className="caps text-[9.5px] text-[#8E969C] block">
+                    Socials
+                  </span>
+                  <span className="text-[#D9B878]">@tessimo.ai (Instagram &amp; Facebook)</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 pt-2">
+                <a
+                  href="https://wa.me/917432934247?text=Hi%20Tessimo%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 bg-[#E8900C] text-[#0B1A24] hover:bg-[#F3EEE4] transition-colors text-center caps text-[10.5px] font-bold"
+                >
+                  WhatsApp: +91 74329 34247
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.dispatchEvent(new CustomEvent("open-tessimo-ai"));
+                  }}
+                  className="w-full py-2.5 px-4 border border-[#D9B878]/35 text-[#F3EEE4] hover:border-[#2DD4BF] hover:text-[#2DD4BF] transition-colors caps text-[10.5px] cursor-pointer"
+                >
+                  Open Tessimo Bot
+                </button>
+              </div>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-[#AEB4B8] caps border-t border-[#F3EEE4]/15 pt-4 text-[10px] sm:text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[#AEB4B8] caps border-t border-[#F3EEE4]/12 pt-4 text-[10px] sm:text-[11px] shrink-0">
             <a href="mailto:hello@tessimo.in" className="text-[#D9B878] hover:underline">
               hello@tessimo.in
             </a>
