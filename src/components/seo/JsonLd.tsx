@@ -17,6 +17,7 @@ export function JsonLd() {
     sameAs: [
       "https://www.instagram.com/tessimo.ai/",
       "https://www.facebook.com/tessimo.ai",
+      "https://x.com/tessimoai",
       "https://www.linkedin.com/in/shibabrata-ghosh/",
       "https://github.com/ghosh-shibabrata",
     ],

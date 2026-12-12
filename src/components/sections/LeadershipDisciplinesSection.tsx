@@ -189,7 +189,7 @@ export function LeadershipDisciplinesSection() {
                   <div className="flip-inner shadow-[0_24px_50px_-20px_rgba(11,26,36,0.45)]">
                     {/* FRONT FACE */}
                     <div
-                      className="flip-face absolute inset-0 flex flex-col justify-between overflow-hidden border-2 border-[#0B1A24]"
+                      className="flip-face absolute inset-0 flex flex-col justify-between overflow-hidden border-2 border-[#0B1A24] arch-panel-lg"
                       style={{ backgroundColor: card.bgColor, color: "#F3EEE4" }}
                     >
                       {/* Top Art Zone */}
@@ -258,7 +258,7 @@ export function LeadershipDisciplinesSection() {
                     </div>
 
                     {/* BACK FACE */}
-                    <div className="flip-face flip-back absolute inset-0 bg-[#0B1A24] text-[#F3EEE4] border-2 border-[#0B1A24] p-6 sm:p-7 flex flex-col justify-between">
+                    <div className="flip-face flip-back absolute inset-0 bg-[#0B1A24] text-[#F3EEE4] border-2 border-[#0B1A24] arch-panel-lg p-6 sm:p-7 flex flex-col justify-between">
                       <div className="flex justify-between caps text-[#D9B878] border-b border-[#F3EEE4]/15 pb-3">
                         <span>
                           {card.code} · {card.num}
@@ -374,7 +374,7 @@ export function LeadershipDisciplinesSection() {
 
           <div className="flex flex-col items-center">
             {/* Root Node */}
-            <div className="inline-flex items-center gap-3.5 bg-[#0B1A24] text-[#F3EEE4] px-5 py-3 border-2 border-[#0B1A24] shadow-lg">
+            <div className="inline-flex items-center gap-3.5 bg-[#0B1A24] text-[#F3EEE4] px-5 py-3 border-2 border-[#0B1A24] arch-sub shadow-lg">
               <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#E8900C]">
                 <Image
                   src="/images/founder.jpg"
@@ -403,10 +403,10 @@ export function LeadershipDisciplinesSection() {
 
             {/* 3 Stack Columns */}
             <div ref={branchesRef} className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full pt-0 lg:pt-6">
-              {DELIVERY_BRANCHES.map((branch) => (
+              {DELIVERY_BRANCHES.map((branch, idx) => (
                 <section
                   key={branch.num}
-                  className="bg-[#F3EEE4] text-[#0B1A24] border-2 border-[#0B1A24] p-6 relative"
+                  className={`bg-[#F3EEE4] text-[#0B1A24] border-2 border-[#0B1A24] p-6 relative ${idx % 2 === 0 ? "arch-box-a" : "arch-box-b"}`}
                 >
                   <header className="border-b border-[#D5CBB8] pb-4 mb-4">
                     <span className="caps text-[#7A5A1E] block mb-1">

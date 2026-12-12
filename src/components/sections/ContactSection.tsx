@@ -13,6 +13,13 @@ import {
   Check,
 } from "lucide-react";
 
+import {
+  WhatsAppLogo,
+  InstagramLogo,
+  FacebookLogo,
+  XLogo,
+} from "@/components/brand/SocialIcons";
+
 type ServiceType = "Web & Software" | "AI & RAG Systems" | "Business Automation" | "Mobile / Cloud / Care";
 type TimelineType = "< 1 Week" | "1–3 Weeks" | "Flexible";
 
@@ -22,6 +29,7 @@ const SUPPORT_EMAIL = "hello@tessimo.in";
 const FOUNDER_EMAIL = "shibabrataghosh@tessimo.in";
 const INSTAGRAM_URL = "https://www.instagram.com/tessimo.ai/";
 const FACEBOOK_URL = "https://www.facebook.com/tessimo.ai";
+const X_URL = "https://x.com/tessimoai";
 
 const PACKAGE_TIERS = [
   { id: "web-software", title: "Web & Software Flagship", timeline: "1–3 Weeks" },
@@ -169,7 +177,7 @@ export function ContactSection() {
     >
       <div className="wrap space-y-12">
         <div className="eyebrow caps text-[#0B1A24]">
-          VI · Initiate Partnership
+          VII · Initiate Partnership
         </div>
 
         {/* Giant Outline + Solid Title (Exact .jw replica) */}
@@ -201,7 +209,7 @@ export function ContactSection() {
               </p>
 
               {/* Direct Channels Box */}
-              <div className="border-2 border-[#0B1A24] bg-[#F3EEE4] p-5 space-y-3.5">
+              <div className="border-2 border-[#0B1A24] bg-[#F3EEE4] arch-box-a p-5 space-y-3.5">
                 <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#0B1A24]/15">
                   <div>
                     <span className="caps text-[9.5px] text-[#7A5A1E] block">
@@ -245,25 +253,28 @@ export function ContactSection() {
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#E8900C] hover:text-[#0B1A24] transition-colors caps text-[10px]"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#0B1A24]/90 border border-[#0B1A24] transition-colors caps text-[10px] rounded-lg"
                   >
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                    </svg>
-                    <span>IG · @tessimo.ai</span>
+                    <InstagramLogo size={14} branded />
+                    <span>@tessimo.ai</span>
                   </a>
                   <a
                     href={FACEBOOK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#12609C] transition-colors caps text-[10px]"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#0B1A24]/90 border border-[#0B1A24] transition-colors caps text-[10px] rounded-lg"
                   >
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                    </svg>
-                    <span>FB · @tessimo.ai</span>
+                    <FacebookLogo size={14} branded />
+                    <span>@tessimo.ai</span>
+                  </a>
+                  <a
+                    href={X_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#0B1A24]/90 border border-[#0B1A24] transition-colors caps text-[10px] rounded-lg"
+                  >
+                    <XLogo size={13} branded />
+                    <span>@tessimoai</span>
                   </a>
                   <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -271,9 +282,9 @@ export function ContactSection() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#E8900C] text-[#0B1A24] hover:bg-[#0B1A24] hover:text-[#F3EEE4] transition-colors caps text-[10px] font-bold"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#0B1A24]/90 border border-[#0B1A24] transition-colors caps text-[10px] font-bold rounded-lg"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <WhatsAppLogo size={14} branded />
                     <span>{WHATSAPP_DISPLAY}</span>
                   </a>
                 </div>
@@ -305,7 +316,7 @@ export function ContactSection() {
                 return (
                   <div
                     key={item.q}
-                    className="border border-[#0B1A24]/30 bg-[#F3EEE4]/65"
+                    className={`border border-[#0B1A24]/30 bg-[#F3EEE4]/65 ${idx % 2 === 0 ? "arch-sub" : "arch-box-b"}`}
                   >
                     <button
                       type="button"
@@ -333,7 +344,7 @@ export function ContactSection() {
 
           {/* Right Column: WhatsApp-Connected Project Brief Card */}
           <div className="lg:col-span-7">
-            <div className="bg-[#F3EEE4] text-[#0B1A24] border-2 border-[#0B1A24] p-6 sm:p-10 shadow-[0_24px_60px_-20px_rgba(11,26,36,0.35)]">
+            <div className="bg-[#F3EEE4] text-[#0B1A24] border-2 border-[#0B1A24] arch-panel-lg p-6 sm:p-10 shadow-[0_24px_60px_-20px_rgba(11,26,36,0.35)]">
               {submittedId ? (
                 <div className="py-12 text-center space-y-6">
                   <div className="w-16 h-16 rounded-full bg-[#0B1A24] text-[#E8900C] flex items-center justify-center mx-auto">

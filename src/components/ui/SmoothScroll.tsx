@@ -12,19 +12,20 @@ export function SmoothScroll() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.075,
+      lerp: 0.068,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
+      wheelMultiplier: 0.9,
+      syncTouch: false,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
 
-    let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+    // Lock Lenis + GSAP ScrollTrigger onto a single unified RAF tick for zero micro-stutter
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
 
     // Smoothly scroll anchor clicks through Lenis
     const handleAnchorClick = (e: MouseEvent) => {
@@ -36,14 +37,14 @@ export function SmoothScroll() {
       const el = document.querySelector(href);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -20 });
+        lenis.scrollTo(el as HTMLElement, { offset: -20, duration: 1.25 });
       }
     };
 
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(updateLenis);
       document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
     };

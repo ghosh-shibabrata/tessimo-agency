@@ -24,41 +24,40 @@ export function TessimoAIWidget() {
 
   return (
     <>
-      {/* Robot-Style Floating AI Assistant Launcher */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+      {/* Flush Bottom-Right Side-Aligned AI Launcher (Clears Hero & Section Cards) */}
+      <div className="fixed right-0 bottom-4 sm:bottom-5 z-40">
         <button
           type="button"
           onClick={() => {
             setInitialQuery(undefined);
             setIsOpen(true);
           }}
-          className="group relative flex items-center justify-center gap-3 p-2.5 sm:px-4 sm:py-2.5 bg-[#08131B]/95 backdrop-blur-md text-[#F3EEE4] hover:bg-[#0E2230] transition-all duration-300 shadow-[8px_8px_0px_#E8900C] hover:shadow-[10px_10px_0px_#2DD4BF] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-y-0 border-2 border-[#D9B878]/65 hover:border-[#2DD4BF] focus:outline-none cursor-pointer"
+          className="group relative flex flex-col items-center justify-center gap-1 w-[50px] sm:w-[58px] py-2.5 sm:py-3 px-1 rounded-l-[20px] rounded-r-none bg-[#08131B]/95 backdrop-blur-md text-[#F3EEE4] hover:bg-[#0E2230] border-2 border-r-0 border-[#D9B878]/65 hover:border-[#2DD4BF] transition-all duration-300 shadow-[-5px_5px_0px_#E8900C] hover:shadow-[-7px_7px_0px_#2DD4BF] hover:-translate-x-1 focus:outline-none cursor-pointer"
           aria-label="Open Tessimo AI Robot Assistant"
         >
-          {/* Online Beacon */}
-          <span className="absolute -top-1.5 -right-1.5 flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4BF] opacity-75" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#2DD4BF] ring-2 ring-[#08131B]" />
+          {/* Live Beacon */}
+          <span className="flex items-center gap-1">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4BF] opacity-75" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#2DD4BF]" />
+            </span>
+            <span className="text-[7.5px] font-mono font-bold tracking-[0.12em] text-[#2DD4BF] uppercase">
+              AI
+            </span>
           </span>
 
-          {/* Cyber Robot Emblem */}
-          <span className="w-9 h-9 bg-[#0B1A24] border border-[#D9B878]/40 flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-5deg] group-hover:scale-105">
-            <RobotBotIcon size={28} />
+          {/* Cyber Robot Head */}
+          <span className="w-8 h-8 sm:w-9 sm:h-9 bg-[#0B1A24] border border-[#D9B878]/35 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
+            <RobotBotIcon size={24} />
           </span>
 
-          {/* Desktop Telemetry Label */}
-          <div className="hidden sm:flex flex-col items-start text-left pr-1">
-            <span className="d text-xs font-semibold tracking-tight text-[#F3EEE4] leading-none">
-              Tessimo AI
-            </span>
-            <span className="text-[9px] font-mono text-[#2DD4BF] uppercase tracking-wider mt-1 leading-none">
-              Engineering Core
-            </span>
-          </div>
+          <span className="hidden sm:block text-[7.5px] font-mono text-[#D9B878] uppercase tracking-[0.14em] leading-none mt-0.5">
+            Core
+          </span>
         </button>
       </div>
 
-      {/* Full Modal Drawer */}
+      {/* Right-Side Aligned AI Drawer */}
       <TessimoAIModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

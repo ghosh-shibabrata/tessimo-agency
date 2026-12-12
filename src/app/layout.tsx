@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TessimoAIWidget } from "@/components/ai/TessimoAIWidget";
@@ -10,6 +10,20 @@ import "./globals.css";
 const geistMono = Geist_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -68,7 +82,7 @@ export const metadata: Metadata = {
     title: "Tessimo Technology — AI & Software Engineering Company",
     description:
       "Intelligent software, custom AI agents, business automation, and scalable cloud engineering.",
-    creator: "@tessimotechnology",
+    creator: "@tessimoai",
   },
   robots: {
     index: true,
@@ -82,13 +96,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${geistMono.variable} ${jakartaSans.variable} ${spaceGrotesk.variable} antialiased`}>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
         <link rel="alternate icon" href="/favicon.ico?v=3" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />

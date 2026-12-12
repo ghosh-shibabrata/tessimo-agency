@@ -106,7 +106,7 @@ export function WhyDifferentSection() {
   return (
     <section
       id="why-different"
-      className="sec bg-[#F3EEE4] text-[#0B1A24] py-[clamp(80px,10vw,150px)] border-t border-[#D5CBB8]"
+      className="sec bg-[#F3EEE4] text-[#0B1A24] py-[clamp(80px,10vw,150px)]"
     >
       <div className="wrap space-y-12 sm:space-y-16">
         {/* Header + Filter Mode Switch */}
@@ -167,10 +167,10 @@ export function WhyDifferentSection() {
 
         {/* 2x2 Bento Contrast Grid */}
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {COMPARISONS.map((item) => (
+          {COMPARISONS.map((item, idx) => (
             <article
               key={item.num}
-              className="bg-[#EAE3D5] border-2 border-[#0B1A24] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_#E8900C] shadow-[6px_6px_0px_#0B1A24]"
+              className={`bg-[#EAE3D5] border-2 border-[#0B1A24] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_#E8900C] shadow-[6px_6px_0px_#0B1A24] ${idx % 2 === 0 ? "arch-box-a" : "arch-box-b"}`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -189,7 +189,7 @@ export function WhyDifferentSection() {
 
               <div className="space-y-3">
                 {(mode === "both" || mode === "legacy") && (
-                  <div className="p-4 bg-[#F3EEE4] border border-red-700/30 flex items-start gap-3">
+                  <div className="p-4 bg-[#F3EEE4] border border-red-700/30 arch-sub flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-red-700/15 text-red-700 flex items-center justify-center shrink-0 mt-0.5">
                       <X className="w-3.5 h-3.5" />
                     </span>
@@ -205,7 +205,7 @@ export function WhyDifferentSection() {
                 )}
 
                 {(mode === "both" || mode === "tessimo") && (
-                  <div className="p-4 bg-[#0B1A24] text-[#F3EEE4] border border-[#0B1A24] flex items-start gap-3">
+                  <div className="p-4 bg-[#0B1A24] text-[#F3EEE4] border border-[#0B1A24] arch-sub flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-[#2DD4BF]/20 text-[#2DD4BF] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3.5 h-3.5" />
                     </span>
@@ -227,7 +227,7 @@ export function WhyDifferentSection() {
         {/* Interactive Free 5-Minute Teardown Audit Bar */}
         <div
           ref={auditRef}
-          className="bg-[#0B1A24] text-[#F3EEE4] border-2 border-[#0B1A24] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-8 items-center"
+          className="bg-[#0B1A24] text-[#F3EEE4] border-2 border-[#0B1A24] arch-panel-lg p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-8 items-center"
         >
           <div className="space-y-2">
             <span className="caps text-[#2DD4BF] block">

@@ -1,37 +1,151 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { TessimoIcon } from "@/components/brand/TessimoIcon";
+import {
+  WhatsAppLogo,
+  InstagramLogo,
+  FacebookLogo,
+  XLogo,
+} from "@/components/brand/SocialIcons";
 
-interface Ripple {
-  x: number;
-  y: number;
-  r: number;
-  maxR: number;
-  alpha: number;
-  color: string;
+interface SphereVertex {
+  ox: number;
+  oy: number;
+  oz: number;
+  size: number;
+  tone: "pyblue" | "teal" | "pygold" | "saffron";
+  phase: number;
+  isRing?: boolean;
+  ringTilt?: number;
+  ringAngle?: number;
 }
+
+const LIVE_FOCUS_TAGS = [
+  "AI & Software Engineering Company",
+  "Custom AI Agents & RAG Systems",
+  "Full-Stack SaaS & Cloud Architecture",
+  "24/7 Business & CRM Automation",
+];
 
 export function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const heroTextRef = useRef<HTMLDivElement>(null);
+  const veilWrapRef = useRef<HTMLDivElement>(null);
+  const introCoreRef = useRef<HTMLDivElement>(null);
+  const introWaveRef = useRef<HTMLDivElement>(null);
+  const introSatsRef = useRef<HTMLDivElement>(null);
+  const orbitPillsRef = useRef<HTMLDivElement>(null);
+  const [tagIndex, setTagIndex] = useState(0);
 
+  // Subtle top focus badge ticker
   useEffect(() => {
+    const id = window.setInterval(() => {
+      setTagIndex((prev) => (prev + 1) % LIVE_FOCUS_TAGS.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Salesforce-Style Radial Core Convergence Launch + Orbital Hero Reveal (~1.35s, non-blocking)
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
+      if (prefersReduced) {
+        if (veilWrapRef.current) veilWrapRef.current.style.display = "none";
+        return;
+      }
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          if (veilWrapRef.current) veilWrapRef.current.style.display = "none";
+        },
+      });
+
+      // Stage 1: 4 Platform Satellites zip inward into the glowing Tessimo Core
+      if (introSatsRef.current && introCoreRef.current) {
+        tl.fromTo(
+          introSatsRef.current.children,
+          { scale: 0.85, opacity: 0.95 },
+          {
+            left: 0,
+            top: 0,
+            scale: 0.25,
+            opacity: 0,
+            duration: 0.44,
+            stagger: 0.03,
+            ease: "power3.in",
+          }
+        )
+          .fromTo(
+            introCoreRef.current,
+            { scale: 0.86, opacity: 0.92 },
+            { scale: 1.16, opacity: 1, duration: 0.24, ease: "back.out(2)" },
+            "-=0.14"
+          )
+          .to(
+            introCoreRef.current,
+            { scale: 0.45, opacity: 0, duration: 0.28, ease: "power3.in" },
+            "+=0.04"
+          );
+      }
+
+      // Stage 2: Concentric Python Shock Halo expands outward & opens Hero Portal
+      if (introWaveRef.current && veilWrapRef.current) {
+        tl.fromTo(
+          introWaveRef.current,
+          { scale: 0.25, opacity: 0.95 },
+          { scale: 5.5, opacity: 0, duration: 0.64, ease: "expo.out" },
+          "-=0.22"
+        ).to(
+          veilWrapRef.current,
+          {
+            opacity: 0,
+            scale: 1.06,
+            duration: 0.56,
+            ease: "power3.inOut",
+          },
+          "-=0.52"
+        );
+      }
+
+      // Stage 3: Staggered Hero Headline + Floating Telemetry Nodes bloom out from Core
       if (heroTextRef.current) {
-        gsap.from(heroTextRef.current.children, {
-          y: 22,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform",
-        });
+        tl.from(
+          heroTextRef.current.children,
+          {
+            y: 26,
+            scale: 0.97,
+            opacity: 0,
+            duration: 0.72,
+            stagger: 0.07,
+            ease: "power4.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.42"
+        );
+      }
+
+      if (orbitPillsRef.current) {
+        tl.from(
+          orbitPillsRef.current.children,
+          {
+            scale: 0.72,
+            opacity: 0,
+            y: 18,
+            duration: 0.68,
+            stagger: 0.08,
+            ease: "back.out(1.55)",
+            clearProps: "transform,opacity",
+          },
+          "-=0.52"
+        );
       }
     });
     return () => ctx.revert();
   }, []);
 
+  // Real 3D-Projected Volumetric Fibonacci Hologram Sphere + Orbiting Gyro Rings + Click Wave
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -39,44 +153,113 @@ export function HeroSection() {
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const ripples: Ripple[] = [];
-    let pointerX = width * 0.5;
-    let pointerY = height * 0.45;
-    let lastRippleTime = 0;
-
-    const onResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    const setCanvasSize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const spawnRipple = (x: number, y: number, strong = false) => {
-      ripples.push({
-        x,
-        y,
-        r: strong ? 12 : 4,
-        maxR: strong ? 340 : 210,
-        alpha: strong ? 0.55 : 0.3,
-        color: strong ? "#E8900C" : "#D9B878",
-      });
-      if (ripples.length > 24) ripples.shift();
+    setCanvasSize();
+
+    // Generate 3D Fibonacci Lattice Sphere + 2 Tilted Orbital Rings
+    const buildVertices = (): SphereVertex[] => {
+      const pts: SphereVertex[] = [];
+      const sphereCount = width < 640 ? 220 : 390;
+      const goldenRatio = (1 + Math.sqrt(5)) / 2;
+
+      for (let i = 0; i < sphereCount; i++) {
+        const t = i / sphereCount;
+        const inc = Math.acos(1 - 2 * t);
+        const az = (2 * Math.PI * i) / goldenRatio;
+        const tonePalette: SphereVertex["tone"][] = ["pyblue", "teal", "pygold", "saffron"];
+        pts.push({
+          ox: Math.sin(inc) * Math.cos(az),
+          oy: Math.sin(inc) * Math.sin(az),
+          oz: Math.cos(inc),
+          size: i % 9 === 0 ? 2.8 : i % 3 === 0 ? 2.0 : 1.4,
+          tone: tonePalette[i % tonePalette.length],
+          phase: i * 0.23,
+        });
+      }
+
+      // 2 Orbiting Equatorial Python Energy Rings
+      const ringCount = width < 640 ? 72 : 120;
+      for (let r = 0; r < 2; r++) {
+        const tilt = r === 0 ? 0.56 : -0.48;
+        const radiusScale = r === 0 ? 1.24 : 1.38;
+        for (let i = 0; i < ringCount; i++) {
+          const a = (i / ringCount) * Math.PI * 2;
+          const x = Math.cos(a) * radiusScale;
+          const y0 = 0;
+          const z0 = Math.sin(a) * radiusScale;
+          const y = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+          const z = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+          pts.push({
+            ox: x,
+            oy: y,
+            oz: z,
+            size: i % 6 === 0 ? 2.4 : 1.35,
+            tone: r === 0 ? (i % 2 === 0 ? "pyblue" : "teal") : i % 2 === 0 ? "pygold" : "saffron",
+            phase: a * 2,
+            isRing: true,
+            ringTilt: r === 0 ? 1 : -1,
+            ringAngle: a,
+          });
+        }
+      }
+      return pts;
+    };
+
+    let vertices = buildVertices();
+
+    interface ClickPulse {
+      x: number;
+      y: number;
+      r: number;
+      maxR: number;
+      alpha: number;
+      shockProgress: number;
+    }
+    const clickPulses: ClickPulse[] = [];
+
+    let targetRotX = 0.22;
+    let targetRotY = 0;
+    let rotX = 0.22;
+    let rotY = 0;
+    let pointerNormX = 0;
+    let pointerNormY = 0;
+
+    const onResize = () => {
+      setCanvasSize();
+      vertices = buildVertices();
     };
 
     const onMouseMove = (e: MouseEvent) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      const now = performance.now();
-      if (now - lastRippleTime > 120) {
-        spawnRipple(pointerX, pointerY, false);
-        lastRippleTime = now;
-      }
+      pointerNormX = (e.clientX / width - 0.5) * 2;
+      pointerNormY = (e.clientY / height - 0.5) * 2;
+      targetRotX = 0.22 + pointerNormY * 0.42;
+      targetRotY = pointerNormX * 0.65;
     };
 
     const onClick = (e: MouseEvent) => {
-      spawnRipple(e.clientX, e.clientY, true);
+      clickPulses.push({
+        x: e.clientX,
+        y: e.clientY,
+        r: 14,
+        maxR: Math.max(width, height) * 0.55,
+        alpha: 0.78,
+        shockProgress: 0,
+      });
+      if (clickPulses.length > 6) clickPulses.shift();
     };
 
     window.addEventListener("resize", onResize);
@@ -85,73 +268,239 @@ export function HeroSection() {
 
     let rafId = 0;
     let t = 0;
+    const projected: { sx: number; sy: number; z: number; alpha: number; r: number; tone: string; isFront: boolean }[] = [];
 
     const render = () => {
-      t += prefersReduced ? 0 : 0.008;
+      t += prefersReduced ? 0 : 0.014;
 
-      // Deep ocean-slate gradient atmospheric canvas
+      rotX += (targetRotX - rotX) * 0.05;
+      rotY += (targetRotY + t * 0.24 - rotY) * 0.05;
+
+      // 1. Deep Obsidian Atmosphere Base
       const bg = ctx.createLinearGradient(0, 0, 0, height);
-      bg.addColorStop(0, "#0E2330");
+      bg.addColorStop(0, "#081722");
       bg.addColorStop(0.5, "#0B1A24");
-      bg.addColorStop(1, "#071219");
+      bg.addColorStop(1, "#050D13");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, width, height);
 
-      // Ambient warm golden dawn glow following cursor subtly
-      const halo = ctx.createRadialGradient(
-        pointerX * 0.3 + width * 0.35,
-        pointerY * 0.3 + height * 0.22,
-        20,
-        width * 0.5,
-        height * 0.45,
-        Math.max(width, height) * 0.65
+      const cx = width * 0.5;
+      const cy = height * 0.48;
+      const sphereRadius = Math.min(width, height) * (width < 640 ? 0.37 : 0.34);
+      const fov = sphereRadius * 3.1;
+
+      // 2. Unified Python Blue + Teal + Gold Volumetric Core Halo
+      const coreGlow = ctx.createRadialGradient(
+        cx + pointerNormX * 45,
+        cy + pointerNormY * 35,
+        sphereRadius * 0.08,
+        cx,
+        cy,
+        sphereRadius * 1.95
       );
-      halo.addColorStop(0, "rgba(232, 144, 12, 0.14)");
-      halo.addColorStop(0.35, "rgba(18, 96, 156, 0.18)");
-      halo.addColorStop(1, "rgba(11, 26, 36, 0)");
-      ctx.fillStyle = halo;
+      coreGlow.addColorStop(0, "rgba(45, 212, 191, 0.24)");
+      coreGlow.addColorStop(0.32, "rgba(55, 118, 171, 0.24)");
+      coreGlow.addColorStop(0.65, "rgba(255, 212, 59, 0.12)");
+      coreGlow.addColorStop(1, "rgba(11, 26, 36, 0)");
+      ctx.fillStyle = coreGlow;
       ctx.fillRect(0, 0, width, height);
 
-      // Architectural wave contour lines (mangrove water ripples)
-      const waveCount = 14;
-      for (let i = 0; i < waveCount; i++) {
-        const yBase = height * 0.2 + (i / waveCount) * (height * 0.65);
-        ctx.beginPath();
-        for (let x = 0; x <= width; x += 28) {
-          const distToMouse = Math.hypot(x - pointerX, yBase - pointerY);
-          const mouseLift = Math.max(0, 1 - distToMouse / 320) * 18;
-          const waveY =
-            yBase +
-            Math.sin(x * 0.004 + t * 1.4 + i * 0.5) * 14 +
-            Math.cos(x * 0.008 - t + i) * 6 -
-            mouseLift;
-          if (x === 0) ctx.moveTo(x, waveY);
-          else ctx.lineTo(x, waveY);
-        }
-        ctx.strokeStyle =
-          i % 4 === 0
-            ? "rgba(217, 184, 120, 0.13)"
-            : "rgba(243, 238, 228, 0.045)";
-        ctx.lineWidth = i % 4 === 0 ? 1.4 : 1;
-        ctx.stroke();
+      // Update Shock Pulses
+      let activeShock = 0;
+      for (let i = clickPulses.length - 1; i >= 0; i--) {
+        const p = clickPulses[i];
+        p.r += 5.4;
+        p.alpha *= 0.955;
+        p.shockProgress = Math.min(1, p.r / p.maxR);
+        activeShock = Math.max(activeShock, (1 - p.shockProgress) * 0.28);
+        if (p.alpha < 0.015) clickPulses.splice(i, 1);
       }
 
-      // Draw interactive ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += 2.6;
-        rp.alpha *= 0.968;
-        if (rp.alpha < 0.01 || rp.r >= rp.maxR) {
-          ripples.splice(i, 1);
-          continue;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      projected.length = 0;
+
+      // 3. Project All 3D Sphere & Gyro Ring Vertices
+      for (let i = 0; i < vertices.length; i++) {
+        const v = vertices[i];
+        // Harmonic liquid morph on sphere surface
+        const morph = v.isRing
+          ? 1 + Math.sin(t * 1.8 + v.phase) * 0.03 + activeShock * 0.65
+          : 1 +
+            Math.sin(v.ox * 3.4 + t * 1.6) * Math.cos(v.oy * 3.1 - t * 1.2) * 0.075 +
+            activeShock;
+
+        let x = v.ox * morph;
+        let y = v.oy * morph;
+        let z = v.oz * morph;
+
+        // Extra counter-spin for orbital rings
+        if (v.isRing && v.ringTilt) {
+          const ra = t * 0.35 * v.ringTilt;
+          const cr = Math.cos(ra);
+          const sr = Math.sin(ra);
+          const rx = x * cr - z * sr;
+          const rz = x * sr + z * cr;
+          x = rx;
+          z = rz;
         }
+
+        // 3D Y-axis rotation
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        // 3D X-axis rotation
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+
+        const wz = z2 * sphereRadius;
+        const scale = fov / (fov + wz + sphereRadius * 0.6);
+        const sx = cx + x1 * sphereRadius * scale;
+        const sy = cy + y2 * sphereRadius * scale;
+        const depthAlpha = Math.max(0.14, Math.min(1, (z2 + 1.15) * 0.48));
+
+        projected.push({
+          sx,
+          sy,
+          z: wz,
+          alpha: depthAlpha,
+          r: v.size * scale,
+          tone: v.tone,
+          isFront: z2 > 0.15,
+        });
+      }
+
+      // Draw Orbiting 3D Python Energy Strip Beams on Both Gyro Rings (aligned with Navbar)
+      const streamConfigs = [
+        { tilt: 0.56, radius: 1.24, speed: 1.35, dir: 1, leadColor: [45, 212, 191], tailColor: [55, 118, 171] },
+        { tilt: -0.48, radius: 1.38, speed: 1.15, dir: -1, leadColor: [255, 212, 59], tailColor: [232, 144, 12] },
+      ];
+      const streamSteps = 34;
+      const streamArc = Math.PI * 0.52;
+      for (const sc of streamConfigs) {
+        const headAng = t * sc.speed * sc.dir;
+        ctx.save();
+        ctx.lineCap = "round";
+        for (let k = 0; k < streamSteps - 1; k++) {
+          const frac0 = k / (streamSteps - 1);
+          const frac1 = (k + 1) / (streamSteps - 1);
+          const a0 = headAng - (1 - frac0) * streamArc * sc.dir;
+          const a1 = headAng - (1 - frac1) * streamArc * sc.dir;
+
+          const projectRing = (ang: number) => {
+            const x0 = Math.cos(ang) * sc.radius;
+            const z0 = Math.sin(ang) * sc.radius;
+            const y0 = -z0 * Math.sin(sc.tilt);
+            const zt = z0 * Math.cos(sc.tilt);
+            const ra = t * 0.35 * sc.dir;
+            const rx = x0 * Math.cos(ra) - zt * Math.sin(ra);
+            const rz = x0 * Math.sin(ra) + zt * Math.cos(ra);
+            const x1 = rx * cosY - rz * sinY;
+            const z1 = rx * sinY + rz * cosY;
+            const y2 = y0 * cosX - z1 * sinX;
+            const z2 = y0 * sinX + z1 * cosX;
+            const wz = z2 * sphereRadius;
+            const scl = fov / (fov + wz + sphereRadius * 0.6);
+            return {
+              x: cx + x1 * sphereRadius * scl,
+              y: cy + y2 * sphereRadius * scl,
+              depth: Math.max(0.18, Math.min(1, (z2 + 1.1) * 0.5)),
+            };
+          };
+
+          const p0 = projectRing(a0);
+          const p1 = projectRing(a1);
+          const rC = Math.round(sc.tailColor[0] + (sc.leadColor[0] - sc.tailColor[0]) * frac0);
+          const gC = Math.round(sc.tailColor[1] + (sc.leadColor[1] - sc.tailColor[1]) * frac0);
+          const bC = Math.round(sc.tailColor[2] + (sc.leadColor[2] - sc.tailColor[2]) * frac0);
+          const segAlpha = Math.pow(frac0, 0.8) * p0.depth * 0.85;
+
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = `rgba(${rC}, ${gC}, ${bC}, ${segAlpha.toFixed(3)})`;
+          ctx.lineWidth = (1.2 + frac0 * 2.6) * p0.depth;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw geodesic bright arcs across select front surface vertices
+      const frontNodes = projected.filter((p) => p.isFront && p.r > 1.75);
+      const maxArcDist = width < 640 ? 64 : 86;
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < frontNodes.length; i++) {
+        const a = frontNodes[i];
+        for (let j = i + 1; j < frontNodes.length; j++) {
+          const b = frontNodes[j];
+          const d = Math.hypot(b.sx - a.sx, b.sy - a.sy);
+          if (d < maxArcDist) {
+            const lineAlpha = (1 - d / maxArcDist) * 0.34;
+            ctx.beginPath();
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
+            ctx.strokeStyle =
+              a.tone === "pygold" || a.tone === "saffron"
+                ? `rgba(255, 212, 59, ${lineAlpha})`
+                : a.tone === "pyblue"
+                  ? `rgba(55, 118, 171, ${lineAlpha * 1.15})`
+                  : `rgba(45, 212, 191, ${lineAlpha})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw Depth-Sorted 3D Volumetric Particles
+      projected.sort((a, b) => b.z - a.z);
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
         ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = rp.color;
-        ctx.globalAlpha = rp.alpha;
-        ctx.lineWidth = 1.5;
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        if (p.tone === "saffron") {
+          ctx.fillStyle = `rgba(232, 144, 12, ${p.alpha * 0.92})`;
+        } else if (p.tone === "pygold") {
+          ctx.fillStyle = `rgba(255, 212, 59, ${p.alpha * 0.92})`;
+        } else if (p.tone === "pyblue") {
+          ctx.fillStyle = `rgba(55, 118, 171, ${p.alpha * 0.95})`;
+        } else {
+          ctx.fillStyle = `rgba(45, 212, 191, ${p.alpha * 0.95})`;
+        }
+        ctx.fill();
+
+        if (p.isFront && p.r > 2.3) {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle =
+            p.tone === "pygold" || p.tone === "saffron"
+              ? `rgba(255, 212, 59, ${p.alpha * 0.14})`
+              : p.tone === "pyblue"
+                ? `rgba(55, 118, 171, ${p.alpha * 0.18})`
+                : `rgba(45, 212, 191, ${p.alpha * 0.15})`;
+          ctx.fill();
+        }
+      }
+
+      // 4. Interactive Click Sonar Rings (Python Blue+Teal outer & Python Gold inner)
+      for (const p of clickPulses) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${p.alpha})`;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
-        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.78, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(55, 118, 171, ${p.alpha * 0.9})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.56, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 212, 59, ${p.alpha * 0.85})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
       }
 
       if (!prefersReduced) {
@@ -174,22 +523,172 @@ export function HeroSection() {
       id="hero"
       className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B1A24] text-[#F3EEE4]"
     >
-      {/* Interactive Water / Topographic Ripple Canvas */}
+      {/* Salesforce-Style Non-Blocking Radial Convergence Launch Stage */}
+      <div
+        ref={veilWrapRef}
+        className="fixed inset-0 z-[75] pointer-events-none bg-[#060E15] overflow-hidden"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 50% 50%, rgba(55,118,171,0.22) 0%, rgba(45,212,191,0.10) 28%, rgba(6,14,21,0.98) 68%)",
+        }}
+        aria-hidden="true"
+      >
+        {/* Expanding Python Shock Halo Centered Exactly on Core */}
+        <div
+          ref={introWaveRef}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full border-2 border-[#2DD4BF]/80 shadow-[0_0_60px_rgba(55,118,171,0.65),inset_0_0_32px_rgba(255,212,59,0.45)]"
+        />
+
+        {/* 4 Symmetrical Converging Platform Satellites Around Dead-Center */}
+        <div ref={introSatsRef} className="absolute left-1/2 top-1/2 w-0 h-0">
+          <div
+            style={{ left: "-155px", top: "-95px" }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#3776AB]/70 bg-[#0B1A24] text-[#2DD4BF] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(45,212,191,0.3)]"
+          >
+            AI Agents
+          </div>
+          <div
+            style={{ left: "155px", top: "-95px" }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#FFD43B]/70 bg-[#0B1A24] text-[#FFD43B] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(255,212,59,0.28)]"
+          >
+            Custom SaaS
+          </div>
+          <div
+            style={{ left: "-155px", top: "95px" }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#2DD4BF]/70 bg-[#0B1A24] text-[#F3EEE4] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(55,118,171,0.3)]"
+          >
+            Workflows
+          </div>
+          <div
+            style={{ left: "155px", top: "95px" }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#E8900C]/70 bg-[#0B1A24] text-[#E8900C] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(232,144,12,0.3)]"
+          >
+            Cloud Core
+          </div>
+        </div>
+
+        {/* Center Converging Tessimo Winged Core Crest at Exact (50%, 50%) */}
+        <div
+          ref={introCoreRef}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+        >
+          <div className="w-20 h-20 rounded-full border border-[#2DD4BF]/65 bg-[#08131B] flex items-center justify-center shadow-[0_0_48px_rgba(45,212,191,0.45),0_0_24px_rgba(255,212,59,0.25)] python-pill-ring">
+            <TessimoIcon size={40} variant="teal" />
+          </div>
+          <span className="absolute top-[94px] whitespace-nowrap font-mono text-[10px] tracking-[0.26em] uppercase text-[#FFD43B]">
+            Tessimo · Intelligence Core
+          </span>
+        </div>
+      </div>
+
+      {/* 3D Volumetric Hologram Sphere & Neural Torus Canvas */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full block"
         aria-hidden="true"
       />
 
+      {/* Soft Radial Contrast Scrim Behind Headline (Preserves 3D Sphere Luminance Around Edges) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 56% 48% at 50% 48%, rgba(8, 22, 31, 0.72) 0%, rgba(8, 22, 31, 0.25) 68%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Ambient Dual Python Orbital Rings + Subtle Brand Watermark */}
+      <div
+        className="absolute left-1/2 top-1/2 w-[min(78vw,660px)] h-[min(78vw,660px)] rounded-full border border-[#3776AB]/22 pointer-events-none hero-orbit-cw"
+        aria-hidden="true"
+      >
+        <span className="absolute -top-1 left-1/2 w-2.5 h-2.5 rounded-full bg-[#2DD4BF]/85 shadow-[0_0_14px_#2DD4BF]" />
+        <span className="absolute -bottom-1 left-1/2 w-2 h-2 rounded-full bg-[#FFD43B]/85 shadow-[0_0_12px_#FFD43B]" />
+      </div>
+      <div
+        className="absolute left-1/2 top-1/2 w-[min(92vw,840px)] h-[min(92vw,840px)] rounded-full border border-[#FFD43B]/10 pointer-events-none hero-orbit-ccw"
+        aria-hidden="true"
+      >
+        <span className="absolute top-1/2 -right-1 w-2 h-2 rounded-full bg-[#3776AB]/90 shadow-[0_0_12px_#3776AB]" />
+      </div>
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.035] pointer-events-none"
+        aria-hidden="true"
+      >
+        <TessimoIcon size={600} variant="solid" />
+      </div>
+
+      {/* Salesforce-Style Floating Orbital Telemetry Nodes (XL Desktop Perimeter Only) */}
+      <div
+        ref={orbitPillsRef}
+        className="hidden xl:block absolute inset-0 z-10 pointer-events-none"
+        aria-hidden="true"
+      >
+        <a
+          href="#services"
+          className="pointer-events-auto absolute left-10 top-[29%] w-[210px] p-3 bg-[#08131B]/85 backdrop-blur-md border border-[#3776AB]/45 arch-box-a hero-float-a hover:border-[#2DD4BF] transition-colors"
+        >
+          <span className="block font-mono text-[9px] tracking-[0.18em] text-[#2DD4BF] uppercase">
+            01 // AI Core
+          </span>
+          <span className="block text-xs font-semibold text-[#F3EEE4] mt-0.5">
+            Autonomous RAG Agents
+          </span>
+        </a>
+
+        <a
+          href="#architecture"
+          className="pointer-events-auto absolute right-10 top-[29%] w-[210px] p-3 bg-[#08131B]/85 backdrop-blur-md border border-[#FFD43B]/45 arch-box-b hero-float-b hover:border-[#FFD43B] transition-colors"
+        >
+          <span className="block font-mono text-[9px] tracking-[0.18em] text-[#FFD43B] uppercase">
+            02 // Architecture
+          </span>
+          <span className="block text-xs font-semibold text-[#F3EEE4] mt-0.5">
+            Custom SaaS Platforms
+          </span>
+        </a>
+
+        <a
+          href="#services"
+          className="pointer-events-auto absolute left-14 top-[60%] w-[205px] p-3 bg-[#08131B]/85 backdrop-blur-md border border-[#2DD4BF]/40 arch-sub hero-float-b hover:border-[#2DD4BF] transition-colors"
+        >
+          <span className="block font-mono text-[9px] tracking-[0.18em] text-[#3776AB] uppercase">
+            03 // Automation
+          </span>
+          <span className="block text-xs font-semibold text-[#F3EEE4] mt-0.5">
+            WhatsApp & CRM Flows
+          </span>
+        </a>
+
+        <a
+          href="#packages"
+          className="pointer-events-auto absolute right-14 top-[60%] w-[205px] p-3 bg-[#08131B]/85 backdrop-blur-md border border-[#E8900C]/45 arch-sub hero-float-a hover:border-[#E8900C] transition-colors"
+        >
+          <span className="block font-mono text-[9px] tracking-[0.18em] text-[#E8900C] uppercase">
+            04 // Cloud Ops
+          </span>
+          <span className="block text-xs font-semibold text-[#F3EEE4] mt-0.5">
+            Full-Stack & DevOps
+          </span>
+        </a>
+      </div>
+
       {/* Center Editorial Focal Monument */}
       <div
         ref={heroTextRef}
-        className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-6 text-center pointer-events-none pt-24 sm:pt-24 pb-4 sm:pb-5"
+        className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-14 text-center pointer-events-none pt-28 sm:pt-28 pb-4 sm:pb-5"
       >
-        <div className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 border border-[#D9B878]/35 bg-[#0B1A24]/60 backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-[#E8900C]" />
-          <span className="caps text-[#D9B878] text-[10px] sm:text-[11.5px]">
-            AI &amp; Software Engineering Company
+        <div className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 px-4 py-1.5 rounded-full border border-[#3776AB]/45 bg-[#08131B]/85 backdrop-blur-md shadow-[0_0_24px_rgba(45,212,191,0.18)] python-pill-ring">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8900C] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E8900C]" />
+          </span>
+          <span
+            key={tagIndex}
+            className="caps text-[#D9B878] text-[10px] sm:text-[11px] animate-[panelSwap_0.35s_ease-out]"
+          >
+            {LIVE_FOCUS_TAGS[tagIndex]}
           </span>
         </div>
 
@@ -198,39 +697,36 @@ export function HeroSection() {
           Building <em className="text-[#D9B878]">what&apos;s next.</em>
         </h2>
 
-        <p className="mt-5 sm:mt-6 max-w-[56ch] text-[14px] sm:text-[18px] text-[#CFC8BB] leading-relaxed font-normal pointer-events-auto">
+        <p className="mt-5 sm:mt-6 max-w-[56ch] text-[14px] sm:text-[18px] text-[#E5DFD5] leading-relaxed font-normal pointer-events-auto">
           We build intelligent software, custom web and SaaS platforms, AI agents, and business automation systems that help ambitious organizations scale beyond manual operations.
         </p>
 
         {/* Pointer interactive CTAs */}
         <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pointer-events-auto w-full max-w-xs sm:max-w-none">
-          <a href="#contact" className="btn-ed btn-ivory caps w-full sm:w-auto justify-center">
-            <span>Start a project</span>
-            <span className="ar">→</span>
-          </a>
+          <span className="python-pill-ring inline-flex rounded-[16px_4px_16px_4px] w-full sm:w-auto">
+            <a
+              href="#services"
+              className="btn-ed btn-ivory caps w-full sm:w-auto justify-center rounded-[16px_4px_16px_4px]"
+            >
+              <span>Explore Capabilities</span>
+              <span className="ar">→</span>
+            </a>
+          </span>
           <a
-            href="#why-different"
+            href="#contact"
             className="caps ul-link text-[#D9B878] px-3 py-2"
           >
-            Why Tessimo
+            Start a Project
           </a>
         </div>
       </div>
 
-      {/* Subtle Floating Emblem Top-Center Background Accent */}
-      <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none"
-        aria-hidden="true"
-      >
-        <TessimoIcon size={640} variant="solid" />
-      </div>
-
       {/* =================================================================
-          HERO BOTTOM ARCHITECTURAL FOOTER BAR (No overlap on any height)
+          HERO BOTTOM BAR (Explicit right margin clears flush AI dock 100%)
          ================================================================= */}
-      <div className="relative z-20 px-0 pt-4 pb-6 sm:pb-8 bg-gradient-to-t from-[#071219]/90 via-[#071219]/45 to-transparent pointer-events-none">
+      <div className="relative z-20 px-0 pt-4 pb-8 sm:pb-10 bg-gradient-to-t from-[#060E15]/95 via-[#060E15]/55 to-transparent pointer-events-none">
         <div className="wrap">
-          <div className="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr_1.1fr] items-end gap-6 pr-16 sm:pr-20 md:pr-48 lg:pr-56">
+          <div className="grid grid-cols-1 md:grid-cols-[1.35fr_0.5fr_1.15fr] items-end gap-5 pr-16 sm:pr-24 md:pr-24">
             <div>
               <h1 className="caps text-[#D9B878] mb-1.5">
                 Tessimo Technology · Beyond Software. Into Intelligence.
@@ -248,11 +744,48 @@ export function HeroSection() {
               <span>Scroll</span>
             </a>
 
-            <div className="hidden md:flex flex-col gap-1.5 justify-self-end text-right caps text-[#F3EEE4]">
-              <span>AI AGENTS · CUSTOM SOFTWARE · AUTOMATION</span>
-              <small className="text-[11px] tracking-[0.06em] opacity-80 font-medium normal-case">
-                hello@tessimo.in · @tessimo.ai · +91 74329 34247
-              </small>
+            <div className="hidden md:flex flex-col gap-2 justify-self-end text-right pointer-events-auto">
+              <span className="caps text-[10.5px] text-[#F3EEE4]">
+                AI AGENTS · CUSTOM SOFTWARE · AUTOMATION
+              </span>
+              <div className="flex items-center justify-end gap-2.5">
+                <a
+                  href="https://wa.me/917432934247"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Tessimo"
+                  className="w-7 h-7 rounded-full border border-[#F3EEE4]/20 bg-[#08131B]/80 hover:border-[#25D366] flex items-center justify-center transition-colors"
+                >
+                  <WhatsAppLogo size={14} branded />
+                </a>
+                <a
+                  href="https://www.instagram.com/tessimo.ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @tessimo.ai"
+                  className="w-7 h-7 rounded-full border border-[#F3EEE4]/20 bg-[#08131B]/80 hover:border-[#DD2A7B] flex items-center justify-center transition-colors"
+                >
+                  <InstagramLogo size={14} branded />
+                </a>
+                <a
+                  href="https://www.facebook.com/tessimo.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook @tessimo.ai"
+                  className="w-7 h-7 rounded-full border border-[#F3EEE4]/20 bg-[#08131B]/80 hover:border-[#1877F2] flex items-center justify-center transition-colors"
+                >
+                  <FacebookLogo size={14} branded />
+                </a>
+                <a
+                  href="https://x.com/tessimoai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X @tessimoai"
+                  className="w-7 h-7 rounded-full border border-[#F3EEE4]/20 bg-[#08131B]/80 hover:border-[#F3EEE4] flex items-center justify-center transition-colors text-[#F3EEE4]"
+                >
+                  <XLogo size={12} branded />
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -183,7 +183,7 @@ export function GlitchPipelineSection() {
         </div>
 
         {/* 5-Stage Selector Tabs + Display */}
-        <div className="border border-[#F3EEE4]/20 bg-[#0B1116]">
+        <div className="border border-[#F3EEE4]/20 bg-[#0B1116] arch-panel-lg overflow-hidden">
           <div className="grid grid-cols-2 sm:grid-cols-5 border-b border-[#F3EEE4]/15">
             {PIPELINE_STAGES.map((st) => {
               const isSelected = st.id === step;
@@ -228,7 +228,7 @@ export function GlitchPipelineSection() {
               </p>
             </div>
 
-            <div className="border border-[#F3EEE4]/15 bg-[#060708] p-5 space-y-3 font-mono text-xs">
+            <div className="border border-[#F3EEE4]/15 bg-[#060708] arch-box-b p-5 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between text-[#D9B878] border-b border-[#F3EEE4]/10 pb-2">
                 <span>EXAMPLE SYSTEM OUTPUT</span>
                 <span>STAGE {activeStage.num}/05</span>

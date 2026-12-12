@@ -392,7 +392,7 @@ export function ServicesShowcaseSection() {
   return (
     <section
       id="services"
-      className="sec bg-[#0B1A24] text-[#F3EEE4] py-[clamp(88px,10vw,150px)] border-t border-[#D9B878]/20"
+      className="sec bg-[#0B1A24] text-[#F3EEE4] py-[clamp(88px,10vw,150px)]"
     >
       <div className="wrap space-y-12 sm:space-y-14">
         {/* 1. SECTION HEADER — AI & SOFTWARE ENGINEERING POSITIONING */}
@@ -449,7 +449,7 @@ export function ServicesShowcaseSection() {
         >
           {/* LEFT RAIL: 6 Core Engineering Categories (Primary Focus emphasized) */}
           <div ref={rowsRef} className="lg:col-span-5 space-y-2.5">
-            {visibleCategories.map((cat) => {
+            {visibleCategories.map((cat, idx) => {
               const isSelected = cat.id === activeCategory.id;
               const ItemIcon = cat.icon;
               const isPrimary = cat.tier === "primary";
@@ -460,7 +460,7 @@ export function ServicesShowcaseSection() {
                   type="button"
                   onClick={() => setSelectedId(cat.id)}
                   onMouseEnter={() => setSelectedId(cat.id)}
-                  className={`w-full text-left px-4 py-4 border-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer relative overflow-hidden ${
+                  className={`w-full text-left px-4 py-4 border-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer relative overflow-hidden ${idx % 2 === 0 ? "arch-box-a" : "arch-box-b"} ${
                     isSelected
                       ? "bg-[#F3EEE4] text-[#0B1A24] border-[#E8900C] shadow-[5px_5px_0px_#E8900C] lg:translate-x-1.5"
                       : isPrimary
@@ -506,7 +506,7 @@ export function ServicesShowcaseSection() {
                           {cat.capabilities.length} Capabilities
                         </span>
 
-                        <h3 className="d text-lg sm:text-xl leading-snug">
+                        <h3 className="font-semibold tracking-tight text-lg sm:text-xl leading-snug">
                           {cat.cardTitle}
                         </h3>
 
@@ -545,7 +545,7 @@ export function ServicesShowcaseSection() {
           {/* RIGHT PANE: Sticky Auto-Swapping Stacked Card Deck */}
           <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-3.5">
             {/* Deck Auto-Swap Controls + Progress Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#08131B] border border-[#D9B878]/30">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#08131B] border border-[#D9B878]/30 arch-sub">
               <div className="flex items-center gap-3 min-w-0">
                 <span className="caps text-[10px] px-2 py-0.5 bg-[#E8900C] text-[#0B1A24] font-bold shrink-0">
                   CARD {String(activeIndex + 1).padStart(2, "0")} /{" "}
@@ -613,13 +613,13 @@ export function ServicesShowcaseSection() {
               {visibleCategories.length >= 3 && (
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute inset-x-0 top-5 bottom-1 translate-x-4 bg-[#08131B] border-2 border-[#D9B878]/30 pointer-events-none"
+                  className="hidden sm:block absolute inset-x-0 top-5 bottom-1 translate-x-4 bg-[#08131B] border-2 border-[#D9B878]/30 arch-panel-lg pointer-events-none"
                 />
               )}
               {visibleCategories.length >= 2 && (
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute inset-x-0 top-2.5 bottom-3 translate-x-2 bg-[#122634] border-2 border-[#E8900C]/45 pointer-events-none"
+                  className="hidden sm:block absolute inset-x-0 top-2.5 bottom-3 translate-x-2 bg-[#122634] border-2 border-[#E8900C]/45 arch-panel-lg pointer-events-none"
                 />
               )}
 
@@ -636,17 +636,17 @@ export function ServicesShowcaseSection() {
                       }
                     : undefined
                 }
-                className="relative z-10 bg-[#EAE3D5] text-[#0B1A24] border-2 border-[#D9B878] p-6 sm:p-9 shadow-[8px_8px_0px_#E8900C] space-y-6 select-none touch-pan-y cursor-grab active:cursor-grabbing animate-[cardDeckSwap_0.42s_cubic-bezier(0.22,1,0.36,1)]"
+                className="relative z-10 bg-[#EAE3D5] text-[#0B1A24] border-2 border-[#D9B878] arch-panel-lg p-6 sm:p-9 shadow-[8px_8px_0px_#E8900C] space-y-6 select-none touch-pan-y cursor-grab active:cursor-grabbing animate-[cardDeckSwap_0.42s_cubic-bezier(0.22,1,0.36,1)]"
               >
               {/* Header Bar */}
               <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-[#0B1A24]/15">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 bg-[#0B1A24] text-[#2DD4BF] flex items-center justify-center shrink-0">
-                    <ActiveIcon className="w-6 h-6" />
+                  <div className="w-11 h-11 border border-[#0B1A24]/25 bg-[#F3EEE4] text-[#0B1A24] arch-sub flex items-center justify-center shrink-0">
+                    <ActiveIcon className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="caps text-[10px] text-[#7A5A1E] block">
-                      {activeCategory.num} · {activeCategory.tierBadge}
+                      Practice {activeCategory.num}
                     </span>
                     <h3 className="d text-2xl sm:text-4xl text-[#0B1A24] leading-none mt-1">
                       {activeCategory.fullTitle}
@@ -654,8 +654,8 @@ export function ServicesShowcaseSection() {
                   </div>
                 </div>
 
-                <span className="caps text-[10px] px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4]">
-                  Scope Window: {activeCategory.engagementWindow}
+                <span className="caps text-[10px] px-3 py-1.5 border border-[#0B1A24]/25 bg-[#F3EEE4] text-[#0B1A24]">
+                  Timeline: {activeCategory.engagementWindow}
                 </span>
               </div>
 
@@ -681,18 +681,16 @@ export function ServicesShowcaseSection() {
               {/* Complete Capabilities Breakdown */}
               <div className="space-y-3">
                 <span className="caps text-[10px] text-[#7A5A1E] block">
-                  Capabilities Included in {activeCategory.num}
+                  Deliverables Included
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {activeCategory.capabilities.map((cap) => (
+                  {activeCategory.capabilities.map((cap, idx) => (
                     <div
                       key={cap}
-                      className="flex items-start gap-2.5 p-3 bg-[#F3EEE4]/90 border border-[#0B1A24]/15"
+                      className={`flex items-start gap-2.5 p-3 bg-[#F3EEE4]/90 border border-[#0B1A24]/15 ${idx % 2 === 0 ? "arch-sub" : "arch-box-b"}`}
                     >
-                      <span className="w-5 h-5 rounded-full bg-[#0B1A24] text-[#2DD4BF] flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-3 h-3" />
-                      </span>
-                      <span className="text-xs sm:text-sm text-[#0B1A24] font-semibold leading-snug">
+                      <Check className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+                      <span className="text-xs sm:text-sm text-[#0B1A24] font-medium leading-snug">
                         {cap}
                       </span>
                     </div>
@@ -703,23 +701,23 @@ export function ServicesShowcaseSection() {
               {/* Architecture Execution Flow */}
               <div className="space-y-2.5">
                 <span className="caps text-[10px] text-[#7A5A1E] block">
-                  Engineering Execution Pipeline
+                  How We Deliver
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {activeCategory.architectureFlow.map((st, idx) => (
                     <div
                       key={st.step}
-                      className="relative bg-[#F3EEE4] border border-[#0B1A24]/25 p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5"
+                      className={`relative bg-[#F3EEE4] border border-[#0B1A24]/20 p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5 ${idx % 2 === 0 ? "arch-sub" : "arch-box-b"}`}
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <span className="caps text-[9.5px] px-2 py-0.5 bg-[#0B1A24] text-[#E8900C]">
-                          Stage 0{idx + 1}
+                        <span className="font-mono text-[10px] font-semibold text-[#7A5A1E]">
+                          0{idx + 1}
                         </span>
                         {idx < 2 && (
                           <ArrowRight className="w-3.5 h-3.5 text-[#7A5A1E] hidden sm:block" />
                         )}
                       </div>
-                      <b className="d text-lg text-[#0B1A24] leading-tight">
+                      <b className="font-semibold tracking-tight text-base text-[#0B1A24] leading-snug">
                         {st.step}
                       </b>
                       <span className="text-xs text-[#3A4852] mt-1">
@@ -733,7 +731,7 @@ export function ServicesShowcaseSection() {
               {/* Outcome + CTA Footer */}
               <div className="pt-5 border-t-2 border-[#0B1A24]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="text-xs sm:text-sm text-[#3A4852] max-w-md">
-                  <strong className="text-[#0B1A24]">Engineering Impact:</strong>{" "}
+                  <strong className="text-[#0B1A24]">Built For:</strong>{" "}
                   {activeCategory.outcomeSummary}
                 </p>
 
@@ -755,7 +753,7 @@ export function ServicesShowcaseSection() {
         </div>
 
         {/* 4. ADDITIONAL RECURRING SERVICES (Continuous Engineering & AI Retainers) */}
-        <div className="border border-[#D9B878]/30 bg-[#08131B] p-6 sm:p-8 space-y-6">
+        <div className="border border-[#D9B878]/30 bg-[#08131B] arch-panel-lg p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F3EEE4]/12 pb-5">
             <div className="flex items-start sm:items-center gap-3.5">
               <span className="w-10 h-10 bg-[#2DD4BF] text-[#0B1A24] flex items-center justify-center shrink-0">
@@ -788,10 +786,10 @@ export function ServicesShowcaseSection() {
                 key={item.title}
                 className="border-t border-[#D9B878]/35 pt-3.5 space-y-1.5"
               >
-                <span className="caps text-[9px] text-[#E8900C] block">
-                  0{idx + 1} // RECURRING CARE
+                <span className="font-mono text-[10px] text-[#D9B878] block">
+                  0{idx + 1}
                 </span>
-                <b className="d text-base sm:text-lg text-[#F3EEE4] block">
+                <b className="font-semibold tracking-tight text-base sm:text-lg text-[#F3EEE4] block">
                   {item.title}
                 </b>
                 <p className="text-xs text-[#AEB4B8] leading-relaxed">
@@ -803,7 +801,7 @@ export function ServicesShowcaseSection() {
         </div>
 
         {/* 5. CUSTOM SOLUTION BLUEPRINTS (Demonstrable Custom Architectures — Not Off-the-Shelf SaaS) */}
-        <div className="border border-[#D9B878]/30 bg-[#08131B] p-6 sm:p-8 space-y-6">
+        <div className="border border-[#D9B878]/30 bg-[#08131B] arch-panel-lg p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#F3EEE4]/12 pb-5">
             <div className="flex items-start gap-3.5">
               <span className="w-10 h-10 bg-[#E8900C] text-[#0B1A24] flex items-center justify-center shrink-0">
@@ -828,18 +826,18 @@ export function ServicesShowcaseSection() {
             {SOLUTION_BLUEPRINTS.map((bp, idx) => (
               <div
                 key={bp.solution}
-                className="bg-[#0B1A24] border border-[#F3EEE4]/14 hover:border-[#E8900C]/65 transition-colors p-5 flex flex-col justify-between gap-4"
+                className={`bg-[#0B1A24] border border-[#F3EEE4]/14 hover:border-[#E8900C]/65 transition-colors p-5 flex flex-col justify-between gap-4 ${idx % 2 === 0 ? "arch-box-a" : "arch-box-b"}`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="caps text-[9px] text-[#D9B878]">
-                      Blueprint 0{idx + 1}
+                    <span className="font-mono text-[10px] text-[#D9B878]">
+                      0{idx + 1}
                     </span>
-                    <span className="caps text-[9px] px-2 py-0.5 bg-[#E8900C]/15 text-[#E8900C] border border-[#E8900C]/35">
+                    <span className="text-[10px] font-medium px-2.5 py-0.5 bg-[#E8900C]/12 text-[#D9B878] border border-[#D9B878]/30 rounded-full">
                       For {bp.targetCustomer}
                     </span>
                   </div>
-                  <h5 className="d text-xl text-[#F3EEE4] leading-snug">
+                  <h5 className="font-semibold tracking-tight text-lg text-[#F3EEE4] leading-snug">
                     {bp.solution}
                   </h5>
                   <p className="text-xs text-[#AEB4B8] leading-relaxed">

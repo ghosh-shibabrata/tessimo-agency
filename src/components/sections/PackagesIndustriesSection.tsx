@@ -327,7 +327,7 @@ export function PackagesIndustriesSection() {
 
           {/* Tall Interactive Accordion Strips (Exact rgrid replica) */}
           <div className="strip-grid">
-            {INDUSTRY_STRIPS.map((strip) => {
+            {INDUSTRY_STRIPS.map((strip, idx) => {
               const isActive = activeStrip === strip.id;
               return (
                 <div
@@ -335,7 +335,7 @@ export function PackagesIndustriesSection() {
                   onMouseEnter={() => setActiveStrip(strip.id)}
                   onClick={() => setActiveStrip(strip.id)}
                   style={{ backgroundColor: strip.bg }}
-                  className={`strip-tile p-6 flex flex-col justify-between cursor-pointer ${
+                  className={`strip-tile p-6 flex flex-col justify-between cursor-pointer ${idx % 2 === 0 ? "arch-box-a" : "arch-box-b"} ${
                     isActive ? "active" : ""
                   }`}
                 >

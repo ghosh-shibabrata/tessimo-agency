@@ -36,7 +36,10 @@ export interface TessimoAIResponse {
 const SYNONYMS: Record<string, string[]> = {
   pricing: ["price", "pricing", "cost", "rates", "rate", "fees", "fee", "kitna", "kharcha", "paisa", "rupees", "dollar", "budget", "dam", "package", "packages", "plan", "plans", "tier", "tiers", "quote"],
   website: ["website", "web", "site", "landing", "page", "portfolio", "portal", "webpage", "webdesign", "wordpress", "shopify", "woocommerce", "ecommerce", "store", "storefront", "app", "mobile", "saas", "mvp", "ui", "ux", "figma", "seo", "maintenance"],
-  automation: ["automation", "automate", "ai", "system", "systems", "bot", "agent", "whatsapp", "workflow", "crm", "pipeline", "booking", "leads"],
+  automation: ["automation", "automate", "ai", "system", "systems", "bot", "agent", "agents", "rag", "knowledge", "document", "whatsapp", "workflow", "crm", "pipeline", "booking", "leads"],
+  retainer: ["retainer", "retainers", "maintenance", "monitoring", "monitor", "monthly", "care", "optimization", "updates", "enhancements"],
+  blueprint: ["blueprint", "blueprints", "flagship", "solution", "solutions", "lead intelligence", "intelligent crm", "management system"],
+  careers: ["career", "careers", "job", "jobs", "hiring", "hire", "role", "roles", "apply", "team", "join"],
   timeline: ["timeline", "time", "days", "duration", "turnaround", "delivery", "fast", "kitne din", "kab tak", "kab", "speed", "schedule", "week", "weeks"],
   contact: ["contact", "email", "mail", "phone", "number", "call", "reach", "support", "talk", "baat", "connect", "inquiry", "hello"],
   demo: ["demo", "meeting", "consultation", "book", "call", "appointment", "slot", "schedule", "calendar"],
@@ -89,6 +92,9 @@ export function processTessimoAIQuery(
   const goldScore = computeRelevance(tokens, SYNONYMS.gold);
   const premiumScore = computeRelevance(tokens, SYNONYMS.premium);
   const founderScore = computeRelevance(tokens, SYNONYMS.founder);
+  const retainerScore = computeRelevance(tokens, SYNONYMS.retainer);
+  const blueprintScore = computeRelevance(tokens, SYNONYMS.blueprint);
+  const careersScore = computeRelevance(tokens, SYNONYMS.careers);
 
   // 1. GREETINGS
   if (
@@ -284,6 +290,77 @@ export function processTessimoAIQuery(
         label: "Discuss on WhatsApp",
         type: "link",
         value: "https://wa.me/917432934247?text=Hi%20Tessimo%2C%20I%27m%20interested%20in%20WhatsApp%20%26%20AI%20automation.",
+      },
+    };
+  }
+
+  // 7B. RECURRING ENGINEERING RETAINERS & MONITORING
+  if (retainerScore > 0) {
+    return {
+      id: "recurring-retainers",
+      intent: "RETAINERS",
+      text: `### Managed Maintenance, AI Monitoring & Monthly Engineering Retainers\n\nTessimo Technology offers continuous engineering retainers so your software and AI stack keep performing cleanly:\n\n• **Website & Application Maintenance**\n• **AI Agent Monitoring** *(accuracy audits, guardrails & webhook health)*\n• **Cloud & Server Management**\n• **Technical Support** *(< 2 hr SLA on WhatsApp & email)*\n• **Performance Optimization & Feature Enhancements**`,
+      highlightCard: {
+        title: "Monthly Engineering Retainer",
+        badge: "Continuous Ops",
+        scope: "Tailored Monthly Scope",
+        subtext: "Proactive uptime, AI telemetry & feature sprints",
+        features: [
+          "Website & Application Maintenance",
+          "AI Agent Monitoring & Guardrail Audits",
+          "Cloud, Server & Performance Tuning",
+          "Direct < 2 Hr Engineering Support",
+        ],
+      },
+      suggestedPills: [
+        "6 Engineering Practices",
+        "Custom Solution Blueprints",
+        "Scope Estimator",
+        "Chat on WhatsApp",
+      ],
+      action: {
+        label: "Request Retainer Scope",
+        type: "scroll",
+        value: "#services",
+      },
+    };
+  }
+
+  // 7C. CUSTOM FLAGSHIP SOLUTION BLUEPRINTS
+  if (blueprintScore > 0) {
+    return {
+      id: "solution-blueprints",
+      intent: "BLUEPRINTS",
+      text: `### Custom Solution Blueprints (Engineered to Order)\n\nProven bespoke architectures we custom-build around your workflows:\n\n• **AI Lead Intelligence** → Sales teams\n• **AI Customer Support** → Businesses\n• **Intelligent CRM** → Startups and SMEs\n• **Business Management System** → Small businesses\n• **AI Knowledge Assistant** → Organizations\n• **Workflow Automation Platform** → Growing companies\n\nEvery blueprint is custom-engineered specifically for your company with 100% IP handover.`,
+      suggestedPills: [
+        "AI Agents & RAG",
+        "Monthly Retainers",
+        "6 Engineering Practices",
+        "Chat on WhatsApp",
+      ],
+      action: {
+        label: "Explore Blueprints",
+        type: "scroll",
+        value: "#services",
+      },
+    };
+  }
+
+  // 7D. CAREERS & OPEN ROLES
+  if (careersScore > 0) {
+    return {
+      id: "careers-openings",
+      intent: "CAREERS",
+      text: `### Careers at Tessimo Technology\n\nWe collaborate with high-ownership builders who want to ship real AI systems and software:\n\n• **01 // Full-Stack Software Engineer** *(Next.js 16, TypeScript, Node.js, PostgreSQL)*\n• **02 // AI Systems & Automation Engineer** *(Custom AI Agents, RAG Pipelines, n8n, WhatsApp API)*\n• **03 // UI/UX & Motion Product Designer** *(Figma Systems, SaaS UX, Prototypes)*\n• **04 // Technical Growth & Solutions Partner** *(B2B Discovery & Partnerships)*\n\nNo formal resumes needed—share your GitHub, portfolio, or live build directly in the **Careers** section.`,
+      suggestedPills: [
+        "6 Engineering Practices",
+        "AI Agents & RAG",
+        "Chat on WhatsApp",
+      ],
+      action: {
+        label: "Open Careers Section",
+        type: "scroll",
+        value: "#careers",
       },
     };
   }

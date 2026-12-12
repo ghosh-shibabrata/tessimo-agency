@@ -1,6 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import {
+  WhatsAppLogo,
+  InstagramLogo,
+  FacebookLogo,
+  XLogo,
+} from "@/components/brand/SocialIcons";
 
 export function Footer() {
   const [year, setYear] = useState(2026);
@@ -25,6 +31,7 @@ export function Footer() {
           rel="noopener noreferrer"
           className="btn-ed btn-ivory caps"
         >
+          <WhatsAppLogo size={16} branded />
           <span>Chat on WhatsApp</span>
           <span className="ar">→</span>
         </a>
@@ -38,19 +45,19 @@ export function Footer() {
             <em className="text-[#E8900C]">More momentum.</em>
           </p>
           <p className="mt-4 text-sm text-[#AEB4B8] max-w-[30ch] leading-relaxed">
-            Bespoke Next.js web architecture and 24/7 autonomous AI systems engineered directly by Shibabrata Ghosh.
+            AI &amp; Software Engineering Company building custom software, RAG agents, automation systems &amp; scalable cloud infrastructure.
           </p>
         </div>
 
         <div>
-          <h4 className="caps text-[#D9B878] mb-5">Architecture</h4>
+          <h4 className="caps text-[#D9B878] mb-5">Engineering</h4>
           <ul className="space-y-3 text-[15px] text-[#CFC8BB] font-medium">
-            <li><a className="ul-link" href="#architecture">Our Architecture</a></li>
+            <li><a className="ul-link" href="#architecture">System Architecture</a></li>
             <li><a className="ul-link" href="#why-different">Why Tessimo</a></li>
-            <li><a className="ul-link" href="#services">Products &amp; Services</a></li>
-            <li><a className="ul-link" href="#disciplines">Founder &amp; Disciplines</a></li>
-            <li><a className="ul-link" href="#packages">Engagement Packages</a></li>
-            <li><a className="ul-link" href="#industries">Who We Help</a></li>
+            <li><a className="ul-link" href="#services">Our Services (06)</a></li>
+            <li><a className="ul-link" href="#packages">Engagement Models</a></li>
+            <li><a className="ul-link" href="#careers">Careers</a></li>
+            <li><a className="ul-link" href="#contact">Start a Project</a></li>
           </ul>
         </div>
 
@@ -59,27 +66,40 @@ export function Footer() {
           <ul className="space-y-3 text-[15px] text-[#CFC8BB] font-medium">
             <li>
               <a
-                className="ul-link"
+                className="ul-link inline-flex items-center gap-2.5"
                 href="https://www.instagram.com/tessimo.ai/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Instagram (@tessimo.ai)
+                <InstagramLogo size={16} branded />
+                <span>Instagram (@tessimo.ai)</span>
               </a>
             </li>
             <li>
               <a
-                className="ul-link"
+                className="ul-link inline-flex items-center gap-2.5"
                 href="https://www.facebook.com/tessimo.ai"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Facebook (@tessimo.ai)
+                <FacebookLogo size={16} branded />
+                <span>Facebook (@tessimo.ai)</span>
               </a>
             </li>
             <li>
               <a
-                className="ul-link"
+                className="ul-link inline-flex items-center gap-2.5"
+                href="https://x.com/tessimoai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <XLogo size={14} branded />
+                <span>X (@tessimoai)</span>
+              </a>
+            </li>
+            <li>
+              <a
+                className="ul-link inline-flex items-center gap-2.5"
                 href="https://www.linkedin.com/in/shibabrata-ghosh/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -105,12 +125,13 @@ export function Footer() {
           <ul className="space-y-3 text-[15px] text-[#CFC8BB] font-medium">
             <li>
               <a
-                className="ul-link text-[#E8900C]"
+                className="ul-link text-[#25D366] inline-flex items-center gap-2"
                 href="https://wa.me/917432934247"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp: +91 74329 34247
+                <WhatsAppLogo size={16} branded />
+                <span>+91 74329 34247</span>
               </a>
             </li>
             <li>
@@ -151,7 +172,7 @@ export function Footer() {
       </div>
 
       {/* Legal Bottom Bar */}
-      <div className="wrap flex flex-wrap items-baseline justify-between gap-4 pt-8 pb-24 sm:pb-8 mt-8 border-t border-[#F3EEE4]/15 text-[#8E969C] text-xs font-medium">
+      <div className="wrap flex flex-wrap items-baseline justify-between gap-4 pt-8 pb-24 sm:pb-8 pr-16 sm:pr-20 mt-8 border-t border-[#F3EEE4]/15 text-[#8E969C] text-xs font-medium">
         <span>© {year} Tessimo Technology. All rights reserved.</span>
         <span>
           Architected &amp; built by <strong className="text-[#F3EEE4]">Shibabrata Ghosh</strong>

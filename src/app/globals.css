@@ -15,13 +15,13 @@
   --champ: #D9B878;
   --black: #060708;
 
-  --display: "Clash Display", system-ui, sans-serif;
+  --display: var(--font-display), system-ui, sans-serif;
   --dw: 600;
-  --dls: -0.02em;
+  --dls: -0.015em;
   --dcase: none;
   --ds: 1;
   --dit: normal;
-  --text: "Satoshi", system-ui, sans-serif;
+  --text: var(--font-sans), system-ui, sans-serif;
 
   --g: clamp(20px, 4vw, 64px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,9 +29,9 @@
 }
 
 @theme {
-  --font-display: "Clash Display", system-ui, sans-serif;
-  --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
-  --font-serif: "Clash Display", system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -101,9 +101,9 @@ body::after {
   .d {
     font-family: var(--display);
     font-weight: var(--dw);
-    letter-spacing: var(--dls);
+    letter-spacing: -0.01em;
     text-transform: var(--dcase);
-    line-height: 0.96;
+    line-height: 1.08;
   }
 
   .d em {
@@ -112,6 +112,8 @@ body::after {
 
   .big {
     font-size: clamp(34px, 6.2vw, 108px);
+    letter-spacing: -0.025em;
+    line-height: 0.94;
   }
 
   .lede {
@@ -551,8 +553,8 @@ body::after {
 /* Panel & Deck Card Smooth Swap */
 @keyframes panelSwap {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.6;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -691,6 +693,254 @@ body::after {
 .bigmark-letters span:hover {
   transform: translateY(-10%);
   color: var(--saffron);
+}
+
+/* Trendy Hero Telemetry Floating & Orbital Rings */
+@keyframes heroOrbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes heroOrbitSpinRev {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes heroFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes heroFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 9px, 0); }
+}
+
+.hero-orbit-cw {
+  animation: heroOrbitSpin 44s linear infinite;
+}
+
+.hero-orbit-ccw {
+  animation: heroOrbitSpinRev 62s linear infinite;
+}
+
+.hero-float-a {
+  animation: heroFloatA 6.5s ease-in-out infinite;
+}
+
+.hero-float-b {
+  animation: heroFloatB 7.8s ease-in-out infinite;
+}
+
+@keyframes circuitFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+.circuit-stream {
+  stroke-dasharray: 6 6;
+  animation: circuitFlow 1.6s linear infinite;
+}
+
+@keyframes hangBotSway {
+  0%, 100% { transform: rotate(-4.5deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+@keyframes hangBotTail {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes botThrusterFlicker {
+  0%, 100% { opacity: 0.92; transform: scaleY(1); }
+  50% { opacity: 0.52; transform: scaleY(0.7); }
+}
+
+.hang-bot-sway {
+  transform-origin: top center;
+  animation: hangBotSway 3.1s ease-in-out infinite;
+}
+
+.hang-bot-tail {
+  transform-origin: 48px 46px;
+  animation: hangBotTail 1.85s ease-in-out infinite;
+}
+
+.bot-thruster {
+  transform-origin: center top;
+  animation: botThrusterFlicker 0.22s ease-in-out infinite;
+}
+
+/* ================================================================
+   PYTHON THEME PERIMETER STRIP & FULL-OUTER GLOW FOR ALL PAGE CARDS
+   Matches Navbar Python Strip (Blue #3776AB -> Teal #2DD4BF -> Gold #FFD43B)
+   ================================================================ */
+@property --py-spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes pyBorderSpin {
+  from { --py-spin: 0deg; }
+  to { --py-spin: 360deg; }
+}
+
+@keyframes pyOuterPulse {
+  0%, 100% { opacity: 0.34; }
+  50% { opacity: 0.68; }
+}
+
+/* Irregular Sculptural Content Boxes */
+.arch-box-a {
+  border-radius: 26px 4px 26px 4px;
+}
+
+.arch-box-b {
+  border-radius: 4px 26px 4px 26px;
+}
+
+.arch-panel-lg {
+  border-radius: 34px 8px 34px 8px;
+}
+
+.arch-sub {
+  border-radius: 16px 4px 16px 4px;
+}
+
+.python-pill-ring {
+  position: relative;
+}
+
+.arch-box-a:not(.absolute):not(.flip-face):not(.pointer-events-none),
+.arch-box-b:not(.absolute):not(.flip-face):not(.pointer-events-none),
+.arch-panel-lg:not(.absolute):not(.flip-face):not(.pointer-events-none),
+.arch-sub:not(.absolute):not(.flip-face):not(.pointer-events-none) {
+  position: relative;
+}
+
+/* Crisp Animated Traveling Python Color Strip + Base Python Rim on Every Card */
+.arch-box-a:not(.pointer-events-none)::before,
+.arch-box-b:not(.pointer-events-none)::before,
+.arch-panel-lg:not(.pointer-events-none)::before,
+.python-pill-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--py-spin),
+    rgba(55, 118, 171, 0.24) 0deg,
+    rgba(45, 212, 191, 0.22) 110deg,
+    rgba(255, 212, 59, 0.24) 215deg,
+    rgba(55, 118, 171, 0.92) 268deg,
+    rgba(45, 212, 191, 1) 312deg,
+    rgba(255, 212, 59, 1) 345deg,
+    rgba(232, 144, 12, 0.85) 356deg,
+    rgba(55, 118, 171, 0.24) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 15;
+  animation: pyBorderSpin 6.8s linear infinite;
+}
+
+/* Subtle Python Rim for Smaller Sub-Cards & Pill Chips */
+.arch-sub:not(.pointer-events-none)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--py-spin),
+    rgba(55, 118, 171, 0.16) 0deg 245deg,
+    rgba(55, 118, 171, 0.86) 282deg,
+    rgba(45, 212, 191, 0.96) 320deg,
+    rgba(255, 212, 59, 0.95) 350deg,
+    rgba(55, 118, 171, 0.16) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 15;
+  animation: pyBorderSpin 7.6s linear infinite;
+}
+
+/* Outer Soft Python Spectrum Atmospheric Glow Aura (for unclipped cards) */
+.arch-box-a:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
+.arch-box-b:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
+.arch-panel-lg:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
+.python-pill-ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 4px;
+  background: conic-gradient(
+    from calc(var(--py-spin) + 25deg),
+    rgba(55, 118, 171, 0.25) 0deg,
+    rgba(45, 212, 191, 0.35) 120deg,
+    rgba(255, 212, 59, 0.32) 240deg,
+    rgba(55, 118, 171, 0.72) 300deg,
+    rgba(45, 212, 191, 0.85) 338deg,
+    rgba(255, 212, 59, 0.78) 355deg,
+    rgba(55, 118, 171, 0.25) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: blur(5px);
+  pointer-events: none;
+  z-index: 14;
+  animation: pyBorderSpin 6.8s linear infinite, pyOuterPulse 3.8s ease-in-out infinite;
+}
+
+/* Natural Phase Stagger Across Alternating Cards */
+.arch-box-b::before,
+.arch-box-b::after {
+  animation-delay: -2.4s;
+}
+
+.arch-panel-lg::before,
+.arch-panel-lg::after {
+  animation-delay: -1.1s;
+}
+
+.arch-sub:nth-child(even)::before {
+  animation-delay: -3.2s;
+}
+
+.arch-box-a:hover::before,
+.arch-box-b:hover::before,
+.arch-panel-lg:hover::before,
+.arch-sub:hover::before {
+  animation-duration: 3.4s;
+}
+
+@keyframes tLogoGlobeSpin {
+  0% {
+    transform: perspective(420px) rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: perspective(420px) rotateY(180deg) scale(1.06);
+  }
+  100% {
+    transform: perspective(420px) rotateY(360deg) scale(1);
+  }
+}
+
+.t-globe-spin {
+  transform-style: preserve-3d;
+  animation: tLogoGlobeSpin 7.2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

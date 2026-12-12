@@ -4,13 +4,19 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { TessimoIcon } from "@/components/brand/TessimoIcon";
 import { RobotBotIcon } from "@/components/brand/RobotBotIcon";
-import { NavPerimeterBots } from "@/components/layout/NavPerimeterBots";
+import { NavPythonSerpent } from "@/components/layout/NavPythonSerpent";
+import {
+  WhatsAppLogo,
+  InstagramLogo,
+  FacebookLogo,
+  XLogo,
+} from "@/components/brand/SocialIcons";
 
 const NAV_LINKS = [
   { name: "Architecture", href: "#architecture" },
-  { name: "Why Us", href: "#why-different" },
   { name: "Services", href: "#services" },
   { name: "Packages", href: "#packages" },
+  { name: "Careers", href: "#careers" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -22,7 +28,8 @@ const MENU_ITEMS = [
   { num: "05", title: "Packages & Industries", subtitle: "Tailored scope & target sectors", href: "#packages" },
   { num: "06", title: "Capabilities Arena", subtitle: "Interactive technical pillars", href: "#capabilities" },
   { num: "07", title: "Autonomous Pipeline", subtitle: "24/7 inbound workflow automation", href: "#pipeline" },
-  { num: "08", title: "Start a Project", subtitle: "Direct WhatsApp & architecture brief", href: "#contact" },
+  { num: "08", title: "Careers", subtitle: "Open engineering, AI & design tracks", href: "#careers" },
+  { num: "09", title: "Start a Project", subtitle: "Direct WhatsApp & architecture brief", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -31,8 +38,9 @@ export function Navbar() {
   const [activeHref, setActiveHref] = useState<string>("#architecture");
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
-  // Sliding saffron lamp + navbar ref for 4 perimeter colliding robots
+  // Sliding saffron lamp + refs for Python Perimeter Serpent morphing into Tessimo crest
   const navBarRef = useRef<HTMLDivElement>(null);
+  const crestRef = useRef<HTMLSpanElement>(null);
   const linksWrapRef = useRef<HTMLUListElement>(null);
   const linkElsRef = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [lampStyle, setLampStyle] = useState<{ left: number; width: number; opacity: number }>({
@@ -127,8 +135,8 @@ export function Navbar() {
         aria-label="Main Navigation"
       >
         <div ref={navBarRef} className="nav-bar">
-          {/* 4 Colliding Outer-Perimeter Walking Robots */}
-          <NavPerimeterBots navBarRef={navBarRef} />
+          {/* Python-themed perimeter serpent gliding around the pill to form the Tessimo T crest */}
+          <NavPythonSerpent navBarRef={navBarRef} crestRef={crestRef} />
 
           {/* Bottom Scroll Progress Hairline Clipped Cleanly Inside Pill Border */}
           <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none" aria-hidden="true">
@@ -144,7 +152,10 @@ export function Navbar() {
             className="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus:outline-none"
             aria-label="Tessimo Home"
           >
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#060D12] border border-[#D9B878]/45 group-hover:border-[#2DD4BF] flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-[0_0_16px_rgba(45,212,191,0.16)] shrink-0">
+            <span
+              ref={crestRef}
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#060D12] border border-[#D9B878]/45 group-hover:border-[#2DD4BF] flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-[0_0_16px_rgba(45,212,191,0.16)] shrink-0"
+            >
               <TessimoIcon size={18} variant="teal" />
             </span>
             <span className="flex flex-col leading-none">
@@ -213,8 +224,9 @@ export function Navbar() {
               href="https://wa.me/917432934247?text=Hi%20Tessimo%20Technology%2C%20I%27d%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center gap-1.5 h-[42px] px-4 rounded-full border border-[#D9B878]/45 text-[#D9B878] hover:bg-[#D9B878] hover:text-[#0B1A24] transition-colors text-[10.5px] font-bold tracking-[0.14em] uppercase whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-2 h-[42px] px-4 rounded-full border border-[#D9B878]/45 text-[#F3EEE4] hover:border-[#25D366] hover:bg-[#0E2230] transition-colors text-[10.5px] font-bold tracking-[0.14em] uppercase whitespace-nowrap"
             >
+              <WhatsAppLogo size={14} branded />
               <span>WhatsApp</span>
             </a>
 
@@ -334,10 +346,47 @@ export function Navbar() {
                   </a>
                 </div>
                 <div>
-                  <span className="caps text-[9.5px] text-[#8E969C] block">
+                  <span className="caps text-[9.5px] text-[#8E969C] block mb-2">
                     Socials
                   </span>
-                  <span className="text-[#D9B878]">@tessimo.ai (Instagram &amp; Facebook)</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href="https://wa.me/917432934247"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#F3EEE4]/15 bg-[#0B1A24] hover:border-[#25D366] text-xs text-[#F3EEE4]"
+                    >
+                      <WhatsAppLogo size={13} branded />
+                      <span>WhatsApp</span>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/tessimo.ai/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#F3EEE4]/15 bg-[#0B1A24] hover:border-[#DD2A7B] text-xs text-[#F3EEE4]"
+                    >
+                      <InstagramLogo size={13} branded />
+                      <span>Instagram</span>
+                    </a>
+                    <a
+                      href="https://www.facebook.com/tessimo.ai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#F3EEE4]/15 bg-[#0B1A24] hover:border-[#1877F2] text-xs text-[#F3EEE4]"
+                    >
+                      <FacebookLogo size={13} branded />
+                      <span>Facebook</span>
+                    </a>
+                    <a
+                      href="https://x.com/tessimoai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#F3EEE4]/15 bg-[#0B1A24] hover:border-[#F3EEE4] text-xs text-[#F3EEE4]"
+                    >
+                      <XLogo size={12} branded />
+                      <span>@tessimoai</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 

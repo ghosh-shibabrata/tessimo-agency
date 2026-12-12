@@ -285,7 +285,7 @@ export function CapabilitiesArenaSection() {
           SLIDE-OVER CAPABILITY DRAWER (Exact .drawer replica)
          ================================================================= */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 z-[85] w-[min(460px,92vw)] bg-[#F3EEE4] text-[#0B1A24] p-8 sm:p-10 pt-24 transition-transform duration-700 flex flex-col gap-6 shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.55)] ${
+        className={`fixed top-0 right-0 bottom-0 z-[85] w-[min(460px,92vw)] bg-[#F3EEE4] text-[#0B1A24] rounded-tl-[36px] rounded-bl-[14px] p-8 sm:p-10 pt-24 transition-transform duration-700 flex flex-col gap-6 shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.55)] ${
           selectedCap ? "translate-x-0" : "translate-x-[105%]"
         }`}
         aria-hidden={!selectedCap}
@@ -301,7 +301,7 @@ export function CapabilitiesArenaSection() {
 
         {selectedCap && (
           <>
-            <div className="w-24 h-24 bg-[#0B1A24] grid place-items-center border-2 border-[#0B1A24]">
+            <div className="w-24 h-24 bg-[#0B1A24] arch-box-a grid place-items-center border-2 border-[#0B1A24]">
               <TessimoIcon size={48} variant="teal" />
             </div>
 
@@ -315,7 +315,7 @@ export function CapabilitiesArenaSection() {
               {selectedCap.desc}
             </p>
 
-            <div className="p-4 border border-[#D5CBB8] bg-[#EAE3D5]">
+            <div className="p-4 border border-[#D5CBB8] bg-[#EAE3D5] arch-sub">
               <span className="caps text-[#7A5A1E] text-[10px] block mb-1">
                 Verified Deliverable
               </span>
