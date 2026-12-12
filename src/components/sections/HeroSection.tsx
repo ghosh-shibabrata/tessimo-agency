@@ -33,9 +33,10 @@ export function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const heroTextRef = useRef<HTMLDivElement>(null);
   const veilWrapRef = useRef<HTMLDivElement>(null);
-  const introCoreRef = useRef<HTMLDivElement>(null);
-  const introWaveRef = useRef<HTMLDivElement>(null);
-  const introSatsRef = useRef<HTMLDivElement>(null);
+  const introMarkRef = useRef<HTMLDivElement>(null);
+  const introStrokeRef = useRef<SVGPathElement>(null);
+  const introWordRef = useRef<HTMLDivElement>(null);
+  const introLineRef = useRef<HTMLDivElement>(null);
   const orbitPillsRef = useRef<HTMLDivElement>(null);
   const [tagIndex, setTagIndex] = useState(0);
 
@@ -47,7 +48,7 @@ export function HeroSection() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Salesforce-Style Radial Core Convergence Launch + Orbital Hero Reveal (~1.35s, non-blocking)
+  // Fluid Kinetic Brand Stroke & Atmospheric Cloud Reveal (~1.15s, non-blocking)
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
@@ -62,67 +63,70 @@ export function HeroSection() {
         },
       });
 
-      // Stage 1: 4 Platform Satellites zip inward into the glowing Tessimo Core
-      if (introSatsRef.current && introCoreRef.current) {
+      // Stage 1: Crisp vector Winged 'T' stroke draw + clean Wordmark & hairline gradient bar
+      if (introStrokeRef.current) {
+        const len = introStrokeRef.current.getTotalLength?.() || 280;
         tl.fromTo(
-          introSatsRef.current.children,
-          { scale: 0.85, opacity: 0.95 },
-          {
-            left: 0,
-            top: 0,
-            scale: 0.25,
-            opacity: 0,
-            duration: 0.44,
-            stagger: 0.03,
-            ease: "power3.in",
-          }
-        )
-          .fromTo(
-            introCoreRef.current,
-            { scale: 0.86, opacity: 0.92 },
-            { scale: 1.16, opacity: 1, duration: 0.24, ease: "back.out(2)" },
-            "-=0.14"
-          )
-          .to(
-            introCoreRef.current,
-            { scale: 0.45, opacity: 0, duration: 0.28, ease: "power3.in" },
-            "+=0.04"
-          );
+          introStrokeRef.current,
+          { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 },
+          { strokeDashoffset: 0, fillOpacity: 1, duration: 0.44, ease: "power3.out" }
+        );
       }
 
-      // Stage 2: Concentric Python Shock Halo expands outward & opens Hero Portal
-      if (introWaveRef.current && veilWrapRef.current) {
+      if (introWordRef.current) {
         tl.fromTo(
-          introWaveRef.current,
-          { scale: 0.25, opacity: 0.95 },
-          { scale: 5.5, opacity: 0, duration: 0.64, ease: "expo.out" },
-          "-=0.22"
+          introWordRef.current,
+          { y: 12, opacity: 0, letterSpacing: "0.08em" },
+          { y: 0, opacity: 1, letterSpacing: "-0.025em", duration: 0.36, ease: "power3.out" },
+          "-=0.34"
+        );
+      }
+
+      if (introLineRef.current) {
+        tl.fromTo(
+          introLineRef.current,
+          { scaleX: 0, opacity: 0.6 },
+          { scaleX: 1, opacity: 1, duration: 0.32, ease: "power2.out" },
+          "-=0.28"
+        );
+      }
+
+      // Stage 2: Seamless camera zoom-through & atmospheric cloud curtain dissolve straight into Hero
+      if (introMarkRef.current && veilWrapRef.current) {
+        tl.to(
+          introMarkRef.current,
+          {
+            scale: 1.42,
+            opacity: 0,
+            duration: 0.46,
+            ease: "power3.in",
+          },
+          "+=0.06"
         ).to(
           veilWrapRef.current,
           {
             opacity: 0,
-            scale: 1.06,
-            duration: 0.56,
-            ease: "power3.inOut",
+            duration: 0.52,
+            ease: "power2.inOut",
           },
-          "-=0.52"
+          "-=0.36"
         );
       }
 
-      // Stage 3: Staggered Hero Headline + Floating Telemetry Nodes bloom out from Core
+      // Stage 3: Hero Headline + Floating Telemetry Nodes bloom out from the sphere
       if (heroTextRef.current) {
         tl.from(
           heroTextRef.current.children,
           {
-            y: 26,
+            y: 24,
             scale: 0.97,
             opacity: 0,
             duration: 0.72,
-            stagger: 0.07,
+            stagger: 0.065,
             ease: "power4.out",
             clearProps: "transform,opacity",
           },
-          "-=0.42"
+          "-=0.44"
         );
       }
 
@@ -130,12 +134,12 @@ export function HeroSection() {
         tl.from(
           orbitPillsRef.current.children,
           {
-            scale: 0.72,
+            scale: 0.78,
             opacity: 0,
-            y: 18,
+            y: 16,
             duration: 0.68,
-            stagger: 0.08,
-            ease: "back.out(1.55)",
+            stagger: 0.075,
+            ease: "back.out(1.45)",
             clearProps: "transform,opacity",
           },
           "-=0.52"
@@ -523,61 +527,65 @@ export function HeroSection() {
       id="hero"
       className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B1A24] text-[#F3EEE4]"
     >
-      {/* Salesforce-Style Non-Blocking Radial Convergence Launch Stage */}
+      {/* Sleek Kinetic Cloud-Aura & Vector Brand Opening Reveal */}
       <div
         ref={veilWrapRef}
         className="fixed inset-0 z-[75] pointer-events-none bg-[#060E15] overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 50% 50%, rgba(55,118,171,0.22) 0%, rgba(45,212,191,0.10) 28%, rgba(6,14,21,0.98) 68%)",
-        }}
         aria-hidden="true"
       >
-        {/* Expanding Python Shock Halo Centered Exactly on Core */}
+        {/* Atmospheric Soft Salesforce-inspired Drifting Python Cloud Blooms */}
         <div
-          ref={introWaveRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full border-2 border-[#2DD4BF]/80 shadow-[0_0_60px_rgba(55,118,171,0.65),inset_0_0_32px_rgba(255,212,59,0.45)]"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,720px)] h-[min(92vw,720px)] rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle at 38% 42%, rgba(55,118,171,0.45), transparent 56%), radial-gradient(circle at 64% 58%, rgba(45,212,191,0.34), transparent 52%), radial-gradient(circle at 50% 35%, rgba(255,212,59,0.22), transparent 48%)",
+          }}
         />
 
-        {/* 4 Symmetrical Converging Platform Satellites Around Dead-Center */}
-        <div ref={introSatsRef} className="absolute left-1/2 top-1/2 w-0 h-0">
-          <div
-            style={{ left: "-155px", top: "-95px" }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#3776AB]/70 bg-[#0B1A24] text-[#2DD4BF] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(45,212,191,0.3)]"
-          >
-            AI Agents
-          </div>
-          <div
-            style={{ left: "155px", top: "-95px" }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#FFD43B]/70 bg-[#0B1A24] text-[#FFD43B] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(255,212,59,0.28)]"
-          >
-            Custom SaaS
-          </div>
-          <div
-            style={{ left: "-155px", top: "95px" }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#2DD4BF]/70 bg-[#0B1A24] text-[#F3EEE4] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(55,118,171,0.3)]"
-          >
-            Workflows
-          </div>
-          <div
-            style={{ left: "155px", top: "95px" }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full border border-[#E8900C]/70 bg-[#0B1A24] text-[#E8900C] font-mono text-[10px] tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_0_20px_rgba(232,144,12,0.3)]"
-          >
-            Cloud Core
-          </div>
-        </div>
-
-        {/* Center Converging Tessimo Winged Core Crest at Exact (50%, 50%) */}
+        {/* Minimal Editorial Center Lockup (Zero Clutter Pills) */}
         <div
-          ref={introCoreRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+          ref={introMarkRef}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center"
         >
-          <div className="w-20 h-20 rounded-full border border-[#2DD4BF]/65 bg-[#08131B] flex items-center justify-center shadow-[0_0_48px_rgba(45,212,191,0.45),0_0_24px_rgba(255,212,59,0.25)] python-pill-ring">
-            <TessimoIcon size={40} variant="teal" />
+          <div className="relative flex items-center gap-4">
+            <svg
+              width="68"
+              height="68"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-14 h-14 sm:w-[68px] sm:h-[68px] drop-shadow-[0_0_26px_rgba(45,212,191,0.6)]"
+            >
+              <defs>
+                <linearGradient id="introTGrad" x1="16" y1="20" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#3776AB" />
+                  <stop offset="52%" stopColor="#2DD4BF" />
+                  <stop offset="100%" stopColor="#FFD43B" />
+                </linearGradient>
+              </defs>
+              <path
+                ref={introStrokeRef}
+                d="M17 22C34 22 50 22 68 21C78 21 85 25 88 26C82 32 70 35 55 35C44 35 37 40 37 51L37 78C37 83 43 86 49 85C43 87 30 85 28 74L28 43C28 32 22 26 17 22Z"
+                fill="url(#introTGrad)"
+                stroke="#2DD4BF"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div ref={introWordRef} className="text-left">
+              <span className="d block text-[36px] sm:text-[48px] leading-none text-[#F3EEE4] font-semibold">
+                Tessimo
+              </span>
+              <span className="block font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.26em] uppercase text-[#FFD43B] mt-1">
+                Engineering Intelligence
+              </span>
+            </div>
           </div>
-          <span className="absolute top-[94px] whitespace-nowrap font-mono text-[10px] tracking-[0.26em] uppercase text-[#FFD43B]">
-            Tessimo · Intelligence Core
-          </span>
+
+          <div
+            ref={introLineRef}
+            className="mt-5 w-44 sm:w-56 h-[2px] rounded-full bg-gradient-to-r from-[#3776AB] via-[#2DD4BF] to-[#FFD43B] shadow-[0_0_18px_rgba(45,212,191,0.7)] origin-center"
+          />
         </div>
       </div>
 
