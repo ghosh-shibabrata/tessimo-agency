@@ -60,17 +60,44 @@ function wrapRing(s: number, P: number): number {
   return ((s % P) + P) % P;
 }
 
+function getPillPerimeter(W: number, H: number): number {
+  const R = H / 2;
+  const L = Math.max(0, W - 2 * R);
+  return 2 * L + 2 * Math.PI * R;
+}
+
 function getEdgeTransform(s: number, W: number, H: number) {
-  if (s < W) {
-    return { cx: s, cy: -7.5, angle: 0 };
+  const R = H / 2;
+  const L = Math.max(0, W - 2 * R);
+  const arcLen = Math.PI * R;
+  const out = 7.5;
+  const walkR = R + out;
+
+  // Top straight edge
+  if (s < L) {
+    return { cx: R + s, cy: -out, angle: 0 };
   }
-  if (s < W + H) {
-    return { cx: W + 7.5, cy: s - W, angle: 90 };
+  // Right semicircular pill end (-90deg to +90deg)
+  if (s < L + arcLen) {
+    const theta = -Math.PI / 2 + (s - L) / R;
+    return {
+      cx: W - R + Math.cos(theta) * walkR,
+      cy: R + Math.sin(theta) * walkR,
+      angle: (theta * 180) / Math.PI + 90,
+    };
   }
-  if (s < 2 * W + H) {
-    return { cx: W - (s - W - H), cy: H + 7.5, angle: 180 };
+  // Bottom straight edge
+  if (s < 2 * L + arcLen) {
+    const d = s - (L + arcLen);
+    return { cx: W - R - d, cy: H + out, angle: 180 };
   }
-  return { cx: -7.5, cy: H - (s - 2 * W - H), angle: 270 };
+  // Left semicircular pill end (+90deg to +270deg)
+  const theta = Math.PI / 2 + (s - (2 * L + arcLen)) / R;
+  return {
+    cx: R + Math.cos(theta) * walkR,
+    cy: R + Math.sin(theta) * walkR,
+    angle: (theta * 180) / Math.PI + 90,
+  };
 }
 
 export function NavPerimeterBots({
@@ -88,7 +115,7 @@ export function NavPerimeterBots({
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = navBar.offsetWidth || 960;
     let height = navBar.offsetHeight || 60;
-    let perimeter = 2 * (width + height);
+    let perimeter = getPillPerimeter(width, height);
 
     const bots = BOT_SPECS.map((spec) => ({
       s: spec.initRatio * perimeter,
@@ -105,7 +132,7 @@ export function NavPerimeterBots({
     const ro = new ResizeObserver(() => {
       const nextW = navBar.offsetWidth || width;
       const nextH = navBar.offsetHeight || height;
-      const nextP = 2 * (nextW + nextH);
+      const nextP = getPillPerimeter(nextW, nextH);
       if (nextP > 0 && perimeter > 0) {
         const scale = nextP / perimeter;
         bots.forEach((b) => {
@@ -242,24 +269,55 @@ export function NavPerimeterBots({
           }}
           className="nav-patrol-bot"
         >
-          <svg viewBox="0 0 24 24" className="w-full h-full overflow-visible" fill="none">
+          <svg viewBox="0 0 28 28" className="w-full h-full overflow-visible" fill="none">
             <g className="bot-torso">
-              {/* Antenna + glowing beacon */}
-              <line x1="12" y1="5" x2="12" y2="1" stroke="#D9B878" strokeWidth="1.6" strokeLinecap="round" />
-              <circle cx="12" cy="1" r="1.8" fill={bot.antennaColor} />
-              {/* Side ears */}
-              <rect x="2.5" y="9" width="2" height="4" rx="1" fill={bot.antennaColor} />
-              <rect x="19.5" y="9" width="2" height="4" rx="1" fill={bot.antennaColor} />
-              {/* Robot Head Chassis */}
-              <rect x="4.5" y="5" width="15" height="11" rx="3" fill="#0B1A24" stroke="#D9B878" strokeWidth="1.5" />
-              {/* Visor + Glowing Eyes */}
-              <rect x="6.8" y="7.5" width="10.4" height="5" rx="1.6" fill="#060D12" />
-              <circle cx="9.6" cy="10" r="1.35" fill={bot.eyeColor} />
-              <circle cx="14.4" cy="10" r="1.35" fill={bot.eyeColor} />
+              {/* Dual swept antennae + glowing beacon */}
+              <path
+                d="M10.5 6.5L8.5 2.5M17.5 6.5L19.5 2.5"
+                stroke="#D9B878"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+              <circle cx="8.5" cy="2.3" r="1.5" fill={bot.antennaColor} />
+              <circle cx="19.5" cy="2.3" r="1.5" fill={bot.eyeColor} />
+
+              {/* Swept wing-fins */}
+              <path d="M3.2 10.5L6 9.5V16.5L3.2 15.2V10.5Z" fill={bot.antennaColor} />
+              <path d="M24.8 10.5L22 9.5V16.5L24.8 15.2V10.5Z" fill={bot.antennaColor} />
+
+              {/* Chamfered Cyber Helm */}
+              <path
+                d="M8.5 6H19.5L22.5 9.5V16.5L19.5 19H8.5L5.5 16.5V9.5L8.5 6Z"
+                fill="#0B1A24"
+                stroke="#D9B878"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+
+              {/* Curved Dark OLED Visor + Glowing Eye Slits */}
+              <path d="M8.2 10H19.8L20.5 12.2V14.5L19 15.8H9L7.5 14.5V12.2L8.2 10Z" fill="#050A0F" />
+              <rect x="9.5" y="11.8" width="3.4" height="2" rx="1" fill={bot.eyeColor} />
+              <rect x="15.1" y="11.8" width="3.4" height="2" rx="1" fill={bot.eyeColor} />
+              <rect x="12.2" y="16.8" width="3.6" height="1.2" rx="0.6" fill={bot.antennaColor} />
             </g>
-            {/* Animated Walking Legs */}
-            <line className="bot-leg-l" x1="9" y1="16" x2="9" y2="23" stroke={bot.legLColor} strokeWidth="2.1" strokeLinecap="round" />
-            <line className="bot-leg-r" x1="15" y1="16" x2="15" y2="23" stroke={bot.legRColor} strokeWidth="2.1" strokeLinecap="round" />
+
+            {/* Articulated Strut Walking Limbs */}
+            <path
+              className="bot-leg-l"
+              d="M11 19.2L10 23L11.6 25.5"
+              stroke={bot.legLColor}
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              className="bot-leg-r"
+              d="M17 19.2L18 23L16.4 25.5"
+              stroke={bot.legRColor}
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </div>
       ))}

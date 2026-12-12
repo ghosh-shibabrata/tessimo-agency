@@ -288,7 +288,7 @@ body::after {
 /* Floating Glass Island Navbar */
 .nav-island {
   position: fixed;
-  top: 16px;
+  top: 14px;
   left: 0;
   right: 0;
   z-index: 60;
@@ -301,40 +301,49 @@ body::after {
   pointer-events: auto;
   position: relative;
   margin: 0 auto;
-  width: min(1260px, calc(100% - 36px));
+  width: min(1260px, calc(100% - 28px));
   height: 58px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 8px 0 12px;
-  background: rgba(11, 26, 36, 0.78);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid rgba(217, 184, 120, 0.28);
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(243, 238, 228, 0.06);
+  background: linear-gradient(180deg, rgba(11, 26, 36, 0.86) 0%, rgba(7, 17, 24, 0.82) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-radius: 9999px;
+  border: 1px solid rgba(217, 184, 120, 0.3);
+  box-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(45, 212, 191, 0.06), inset 0 1px 0 rgba(243, 238, 228, 0.08);
   overflow: visible;
-  transition: width 0.55s var(--out), height 0.45s var(--out), background 0.45s;
+  transition: width 0.55s var(--out), height 0.45s var(--out), background 0.45s, border-color 0.45s;
 }
 
 @media (min-width: 640px) {
   .nav-island {
-    top: 20px;
+    top: 18px;
   }
   .nav-bar {
     width: min(1260px, calc(100% - 40px));
-    height: 64px;
+    height: 66px;
     gap: 14px;
-    padding: 0 10px 0 16px;
+    padding: 0 10px 0 14px;
   }
+}
+
+.nav-island.solid {
+  top: 10px;
 }
 
 .nav-island.solid .nav-bar {
   width: min(1220px, calc(100% - 24px));
-  background: rgba(11, 26, 36, 0.94);
-  border-color: rgba(217, 184, 120, 0.36);
+  background: linear-gradient(180deg, rgba(8, 19, 27, 0.96) 0%, rgba(5, 13, 19, 0.95) 100%);
+  border-color: rgba(217, 184, 120, 0.42);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(45, 212, 191, 0.16), inset 0 1px 0 rgba(243, 238, 228, 0.1);
 }
 
 @media (min-width: 640px) {
+  .nav-island.solid {
+    top: 14px;
+  }
   .nav-island.solid .nav-bar {
     width: min(1220px, calc(100% - 40px));
     height: 60px;
@@ -449,6 +458,7 @@ body::after {
   right: 18%;
   top: 0;
   height: 2px;
+  border-radius: 999px;
   background: var(--saffron);
   box-shadow: 0 0 12px 2px rgba(232, 144, 12, 0.8);
 }
@@ -538,7 +548,7 @@ body::after {
   }
 }
 
-/* Panel Smooth Entrance */
+/* Panel & Deck Card Smooth Swap */
 @keyframes panelSwap {
   from {
     opacity: 0;
@@ -547,6 +557,26 @@ body::after {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes cardDeckSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 12px, 0) scale(0.975) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes deckCountdown {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -563,6 +593,17 @@ body::after {
 }
 
 .animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-slowmo {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slowmo:hover {
   animation-play-state: paused;
 }
 

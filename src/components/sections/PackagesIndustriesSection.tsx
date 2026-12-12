@@ -19,49 +19,49 @@ interface PackageTicket {
 
 const PACKAGE_TICKETS: PackageTicket[] = [
   {
-    id: "essential",
+    id: "web-software",
     num: "01",
-    title: "Essential Architecture",
-    timeline: "3–5 Days",
-    badge: "Rapid Launch",
-    desc: "High-converting 1-page editorial landing architecture, mobile-first typography, and direct WhatsApp + calendar routing.",
-    scopeNote: "Custom Quote • Scope-Based",
+    title: "Web & Software Flagship",
+    timeline: "1–3 Weeks",
+    badge: "Core Practice",
+    desc: "Custom business web applications, SaaS platforms, admin dashboards, e-commerce (Custom, Shopify & WordPress), and scalable REST APIs with full IP ownership.",
+    scopeNote: "Custom Quote • Architecture Scope",
     colorClass: "bg-[#0B1A24] text-[#F3EEE4]",
     stubBorder: "border-[#F3EEE4]/35",
     tagBg: "bg-black/25",
   },
   {
-    id: "flagship",
+    id: "ai-rag-systems",
     num: "02",
-    title: "Bespoke Digital Flagship",
-    timeline: "7–10 Days",
+    title: "AI Agents & RAG Systems",
+    timeline: "1–2 Weeks",
     badge: "Recommended",
-    desc: "Up to 5 custom pages on Next.js 16 with sub-second navigation, automated lead qualification, and schema.org search indexing.",
-    scopeNote: "Custom Quote • Scope-Based",
+    desc: "Custom AI agents, RAG-based internal knowledge assistants, 24/7 AI customer support, and intelligent document processing grounded on your company data.",
+    scopeNote: "Tailored AI Implementation",
     colorClass: "bg-[#E8900C] text-[#0B1A24]",
     stubBorder: "border-[#0B1A24]/30",
     tagBg: "bg-[#0B1A24]/15",
   },
   {
-    id: "enterprise",
+    id: "automation-crm",
     num: "03",
-    title: "Enterprise Infrastructure",
-    timeline: "2–3 Weeks",
-    badge: "Full Platform",
-    desc: "Up to 10 pages with dynamic CMS, integrated Stripe/Razorpay checkout rails, multi-party video scheduling, and 30-day hypercare.",
-    scopeNote: "Custom Quote • Scope-Based",
+    title: "Business & CRM Automation",
+    timeline: "5–10 Days",
+    badge: "24/7 Autopilot",
+    desc: "End-to-end workflow automation linking WhatsApp Business AI, CRM pipelines, automated booking, email triggers, and structured data routing.",
+    scopeNote: "Custom Quote • Workflow Scope",
     colorClass: "bg-[#12609C] text-[#F3EEE4]",
     stubBorder: "border-[#F3EEE4]/35",
     tagBg: "bg-black/25",
   },
   {
-    id: "autonomous",
+    id: "cloud-apps-retainer",
     num: "04",
-    title: "Custom AI & Systems",
-    timeline: "1–2 Weeks",
-    badge: "24/7 Autopilot",
-    desc: "Dedicated conversational AI agents on WhatsApp & web, bi-directional HubSpot/Sheets CRM sync, and automated calendar booking.",
-    scopeNote: "Tailored Architecture Proposal",
+    title: "Mobile, Cloud & Retainers",
+    timeline: "Monthly / Sprint",
+    badge: "Continuous Ops",
+    desc: "Android/iOS cross-platform apps, database & CI/CD cloud architecture, plus monthly maintenance, AI agent monitoring, optimization, and feature sprints.",
+    scopeNote: "Retainer or Sprint Engagement",
     colorClass: "bg-[#D9B878] text-[#0B1A24]",
     stubBorder: "border-[#0B1A24]/30",
     tagBg: "bg-[#0B1A24]/15",
@@ -182,12 +182,12 @@ export function PackagesIndustriesSection() {
               III · Engagement Packages
             </div>
             <SplitHeadline
-              text="Tailored scope,"
+              text="Tailored engineering,"
               emText="zero guesswork."
               className="big text-[#0B1A24]"
             />
             <p className="lede text-[#3A4852] mt-6">
-              We do not publish generic fixed price lists because every business needs a different combination of speed, pages, and integrations. Click or swipe the ticket stack to explore each architecture tier.
+              We do not sell generic off-the-shelf site templates because every business requires its own architecture across software, AI agents, automations, and ongoing maintenance. Swipe the engagement stack to inspect how we scope projects and retainers.
             </p>
             <div className="flex flex-wrap gap-3 mt-9">
               <button

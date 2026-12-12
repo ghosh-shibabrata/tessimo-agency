@@ -22,24 +22,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Tessimo — Digital Architecture & Autonomous AI Systems",
+    default: "Tessimo Technology — AI & Software Engineering Company",
     template: "%s | Tessimo Technology",
   },
   description:
-    "Tessimo Technology engineers bespoke Next.js web platforms, autonomous AI workflows, and WhatsApp/CRM automation. Less manual. More momentum.",
+    "Tessimo Technology builds intelligent software, AI agents, RAG systems, mobile apps, cloud infrastructure, and business automation. Beyond software. Into intelligence.",
   metadataBase: new URL("https://tessimo.in"),
   alternates: {
     canonical: "https://tessimo.in",
   },
   keywords: [
-    "Tessimo",
     "Tessimo Technology",
-    "AI automation agency",
-    "Next.js web development",
-    "Autonomous AI agents",
-    "WhatsApp business automation",
-    "CRM integrations",
-    "Custom web architecture",
+    "AI and Software Engineering Company",
+    "Custom Web Applications",
+    "SaaS Platform Development",
+    "Custom AI Agents",
+    "RAG Knowledge Assistants",
+    "WhatsApp Business Automation",
+    "Mobile App Development",
+    "Cloud and Backend Engineering",
   ],
   authors: [{ name: "Shibabrata Ghosh", url: "https://tessimo.in" }],
   creator: "Tessimo Technology",
@@ -54,19 +55,19 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico?v=3"],
   },
   openGraph: {
-    title: "Tessimo — Digital Architecture & Autonomous AI Systems",
+    title: "Tessimo Technology — AI & Software Engineering Company",
     description:
-      "Bespoke web interfaces engineered alongside 24/7 autonomous business automation. Less manual. More momentum.",
+      "We build intelligent software, AI-powered systems, automation infrastructure, and digital experiences. Beyond software. Into intelligence.",
     url: "https://tessimo.in",
-    siteName: "Tessimo",
+    siteName: "Tessimo Technology",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tessimo — Digital Architecture & Autonomous AI Systems",
+    title: "Tessimo Technology — AI & Software Engineering Company",
     description:
-      "Bespoke web interfaces engineered alongside 24/7 autonomous business automation.",
+      "Intelligent software, custom AI agents, business automation, and scalable cloud engineering.",
     creator: "@tessimotechnology",
   },
   robots: {

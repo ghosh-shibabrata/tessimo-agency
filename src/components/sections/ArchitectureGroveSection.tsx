@@ -36,7 +36,6 @@ const REEL_CARDS = [
 export function ArchitectureGroveSection() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [sealFlipped, setSealFlipped] = useState(false);
-  const reelRowRef = useRef<HTMLDivElement>(null);
   const nodesGridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,22 +57,6 @@ export function ArchitectureGroveSection() {
       }
     });
     return () => ctx.revert();
-  }, []);
-
-  // Subtle horizontal scroll drift on the reel strip
-  useEffect(() => {
-    const onScroll = () => {
-      const row = reelRowRef.current;
-      if (!row) return;
-      const rect = row.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-        const shift = (progress - 0.5) * -140;
-        row.style.transform = `translate3d(${shift}px, 0, 0)`;
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -254,41 +237,42 @@ export function ArchitectureGroveSection() {
       </section>
 
       {/* =================================================================
-          HORIZONTAL DRIFTING SHOWCASE STRIP (Replaces Forest Reel)
+          HORIZONTAL SLOW-MOTION CONTINUOUS SHOWCASE STRIP
          ================================================================= */}
       <section
         className="relative bg-[#F3EEE4] text-[#0B1A24] py-20 sm:py-28 overflow-hidden border-y border-[#D5CBB8]"
-        aria-label="Platform capabilities in motion"
+        aria-label="Platform capabilities in slow motion"
       >
-        <div
-          ref={reelRowRef}
-          className="flex gap-6 px-6 w-max transition-transform duration-100 ease-out will-change-transform"
-        >
-          {REEL_CARDS.map((card) => (
-            <figure
-              key={card.num}
-              className="w-[290px] sm:w-[360px] h-[220px] sm:h-[260px] p-7 flex flex-col justify-between shrink-0 border border-[#0B1A24]/15 shadow-sm"
-              style={{ backgroundColor: card.bg, color: card.fg }}
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className="caps"
-                  style={{ color: card.accent }}
-                >
-                  {card.num} // SYSTEM
-                </span>
-                <TessimoIcon size={20} variant={card.bg === "#0B1A24" || card.bg === "#060708" ? "teal" : "solid"} />
-              </div>
-              <div>
-                <h3 className="d text-2xl sm:text-3xl leading-[1.02]">
-                  {card.title}
-                </h3>
-                <figcaption className="caps mt-3 opacity-75">
-                  {card.tag}
-                </figcaption>
-              </div>
-            </figure>
-          ))}
+        <div className="flex flex-nowrap w-max gap-6 pr-6 animate-marquee-slowmo">
+          {[...REEL_CARDS, ...REEL_CARDS].map((card, idx) => {
+            const isClone = idx >= REEL_CARDS.length;
+            return (
+              <figure
+                key={`${card.num}-${idx}`}
+                aria-hidden={isClone}
+                className="w-[290px] sm:w-[360px] h-[220px] sm:h-[260px] p-7 flex flex-col justify-between shrink-0 border border-[#0B1A24]/15 shadow-sm transition-transform duration-300 hover:-translate-y-1"
+                style={{ backgroundColor: card.bg, color: card.fg }}
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className="caps"
+                    style={{ color: card.accent }}
+                  >
+                    {card.num} // SYSTEM
+                  </span>
+                  <TessimoIcon size={20} variant={card.bg === "#0B1A24" || card.bg === "#060708" ? "teal" : "solid"} />
+                </div>
+                <div>
+                  <h3 className="d text-2xl sm:text-3xl leading-[1.02]">
+                    {card.title}
+                  </h3>
+                  <figcaption className="caps mt-3 opacity-75">
+                    {card.tag}
+                  </figcaption>
+                </div>
+              </figure>
+            );
+          })}
         </div>
 
         <div className="wrap mt-12">

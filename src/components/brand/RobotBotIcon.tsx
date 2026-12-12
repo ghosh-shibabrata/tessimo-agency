@@ -12,43 +12,76 @@ export function RobotBotIcon({ size = 24, className = "" }: RobotBotIconProps) {
     <svg
       width={size}
       height={size}
-      viewBox="0 0 36 36"
+      viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      {/* Antenna Stem & Glowing Beacon */}
-      <line x1="18" y1="3.5" x2="18" y2="8.5" stroke="#D9B878" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="18" cy="3" r="2.2" fill="#E8900C" />
+      {/* Dual Neural Antenna Crown */}
+      <path
+        d="M15 8L12.5 3.5M25 8L27.5 3.5"
+        stroke="#D9B878"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="12.5" cy="3.5" r="1.8" fill="#2DD4BF" />
+      <circle cx="27.5" cy="3.5" r="1.8" fill="#E8900C" />
 
-      {/* Side Ear Pods */}
-      <rect x="2.5" y="14.5" width="3" height="8" rx="1.5" fill="#D9B878" />
-      <rect x="30.5" y="14.5" width="3" height="8" rx="1.5" fill="#D9B878" />
+      {/* Swept Cyber Side-Fins */}
+      <path
+        d="M4.5 14L8 12.5V24.5L4.5 22.5C3.6 22 3 21 3 19.8V16.7C3 15.5 3.6 14.5 4.5 14Z"
+        fill="#E8900C"
+      />
+      <path
+        d="M35.5 14L32 12.5V24.5L35.5 22.5C36.4 22 37 21 37 19.8V16.7C37 15.5 36.4 14.5 35.5 14Z"
+        fill="#E8900C"
+      />
 
-      {/* Robot Chassis Head */}
-      <rect
-        x="5.5"
-        y="8.5"
-        width="25"
-        height="21"
-        rx="6"
+      {/* Chamfered Armored Helm Chassis */}
+      <path
+        d="M11 8.5H29L33 13V26.5L28.5 31.5H11.5L7 26.5V13L11 8.5Z"
         fill="#0B1A24"
         stroke="#D9B878"
         strokeWidth="1.75"
+        strokeLinejoin="round"
       />
 
-      {/* Visor Screen */}
-      <rect x="8.5" y="12.5" width="19" height="10" rx="3.5" fill="#060D12" />
+      {/* Forehead Reactor Trim */}
+      <path d="M16 10.5H24" stroke="#2DD4BF" strokeWidth="1.5" strokeLinecap="round" />
 
-      {/* Expressive Glowing Robot Eyes */}
-      <circle cx="14" cy="17.5" r="2.3" fill="#2DD4BF" />
-      <circle cx="22" cy="17.5" r="2.3" fill="#2DD4BF" />
-      <circle cx="14.6" cy="16.8" r="0.7" fill="#FFFFFF" />
-      <circle cx="22.6" cy="16.8" r="0.7" fill="#FFFFFF" />
+      {/* Curved OLED Telemetry Visor */}
+      <path
+        d="M11 14.5H29L30.5 17.5V21.5L28 24H12L9.5 21.5V17.5L11 14.5Z"
+        fill="#050A0F"
+        stroke="#2DD4BF"
+        strokeOpacity="0.45"
+        strokeWidth="1"
+      />
 
-      {/* Subtle Mouth Speaker Bar */}
-      <rect x="13" y="25" width="10" height="1.8" rx="0.9" fill="#E8900C" />
+      {/* Kinetic Cyber Optic Slits (Expressive AI Eyes) */}
+      <path
+        d="M12.5 19.5C13.3 17.8 15.8 17.8 16.8 19.5"
+        stroke="#2DD4BF"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M23.2 19.5C24.2 17.8 26.7 17.8 27.5 19.5"
+        stroke="#2DD4BF"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <circle cx="14.7" cy="18.2" r="0.7" fill="#FFFFFF" />
+      <circle cx="25.3" cy="18.2" r="0.7" fill="#FFFFFF" />
+
+      {/* Neural Equalizer / Voice Bars */}
+      <rect x="15.2" y="26.5" width="1.8" height="2.6" rx="0.9" fill="#E8900C" />
+      <rect x="19.1" y="25.8" width="1.8" height="3.6" rx="0.9" fill="#2DD4BF" />
+      <rect x="23" y="26.5" width="1.8" height="2.6" rx="0.9" fill="#E8900C" />
+
+      {/* Lower Neck Collar Accent */}
+      <path d="M15.5 34.5H24.5" stroke="#D9B878" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }

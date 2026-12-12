@@ -5,268 +5,336 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitHeadline } from "@/components/ui/SplitHeadline";
 import {
-  Globe,
-  ShoppingBag,
-  MessageSquareCode,
-  CalendarSync,
-  Palette,
+  Code2,
+  BrainCircuit,
+  Workflow,
   Smartphone,
   ServerCog,
-  TrendingUp,
+  Compass,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
-  Handshake,
+  ShieldCheck,
+  Layers,
+  RefreshCw,
+  Pause,
+  Play,
 } from "lucide-react";
 
-type ServiceCategory = "all" | "web" | "ai" | "product";
+const AUTO_SWAP_MS = 4500;
 
-interface ServiceProduct {
+type FocusFilter = "all" | "primary" | "specialized";
+
+interface ServiceCategoryItem {
   id: string;
   num: string;
-  category: Exclude<ServiceCategory, "all">;
-  name: string;
+  tier: "primary" | "specialized";
+  tierBadge: string;
+  cardTitle: string;
+  fullTitle: string;
   shortDesc: string;
-  tag: string;
   platforms: string[];
-  timeline: string;
+  engagementWindow: string;
   icon: React.ComponentType<{ className?: string }>;
-  whatYouGet: string[];
-  bestFor: string;
-  flowSteps: [
+  capabilities: string[];
+  outcomeSummary: string;
+  architectureFlow: [
     { step: string; detail: string },
     { step: string; detail: string },
     { step: string; detail: string }
   ];
 }
 
-const SERVICE_PRODUCTS: ServiceProduct[] = [
+const SERVICE_CATEGORIES: ServiceCategoryItem[] = [
   {
-    id: "web",
+    id: "web-software",
     num: "01",
-    category: "web",
-    name: "Custom Coded Websites",
-    shortDesc: "Sub-second Next.js platforms built from scratch for maximum authority.",
-    tag: "WEB ARCHITECTURE",
-    platforms: ["Next.js 16", "React 19", "TypeScript"],
-    timeline: "3–10 Days",
-    icon: Globe,
-    whatYouGet: [
-      "Loads under 1 second on Indian & global mobile networks",
-      "Bespoke interactive UI tailored specifically to your brand",
-      "Clean technical SEO & structured schema for Google ranking",
-      "100% source code & GitHub repository handed over to you",
+    tier: "primary",
+    tierBadge: "CORE PRACTICE · PRIORITY FOCUS",
+    cardTitle: "Web & Software Development",
+    fullTitle: "Web & Software Development",
+    shortDesc:
+      "Production-grade web applications, multi-tenant SaaS platforms, custom business software, and high-converting commerce storefronts engineered with clean architecture.",
+    platforms: ["Next.js 16", "React & TypeScript", "Shopify / WordPress", "REST & GraphQL APIs"],
+    engagementWindow: "1–4 Weeks",
+    icon: Code2,
+    capabilities: [
+      "Business Website Development",
+      "Custom Web Applications",
+      "SaaS Platform Development",
+      "E-commerce Development (Custom, Shopify & WordPress)",
+      "Admin Dashboards",
+      "Custom Business Software",
+      "API Development & Integration",
     ],
-    bestFor: "Founders, clinics, consultants, and ambitious companies wanting a flagship custom website.",
-    flowSteps: [
-      { step: "Visitor Lands", detail: "Instant mobile load" },
-      { step: "Feels Trust", detail: "Clear offer & craft" },
-      { step: "Converts", detail: "WhatsApp or Book call" },
+    outcomeSummary:
+      "Built for organizations outgrowing rigid templates—combining sub-second performance with custom software workflows and 100% IP ownership.",
+    architectureFlow: [
+      { step: "System Spec", detail: "Data schema & UX routes" },
+      { step: "Engineering", detail: "Full-stack build & APIs" },
+      { step: "Production", detail: "Sub-second edge deploy" },
     ],
   },
   {
-    id: "wp-shopify",
+    id: "artificial-intelligence",
     num: "02",
-    category: "web",
-    name: "WordPress & Shopify Stores",
-    shortDesc: "High-converting Shopify D2C storefronts and fast custom WordPress builds.",
-    tag: "E-COMMERCE & CMS",
-    platforms: ["Shopify", "WordPress", "WooCommerce"],
-    timeline: "4–10 Days",
-    icon: ShoppingBag,
-    whatYouGet: [
-      "Custom-styled Shopify stores engineered for smooth mobile checkout",
-      "Clean, speed-tuned WordPress sites without sluggish plugin bloat",
-      "Payment gateway setup (Razorpay / Stripe / COD) & shipping rules",
-      "Easy dashboard training so your team updates products anytime",
+    tier: "primary",
+    tierBadge: "CORE PRACTICE · PRIORITY FOCUS",
+    cardTitle: "Artificial Intelligence",
+    fullTitle: "Artificial Intelligence Solutions",
+    shortDesc:
+      "Applied AI engineering—from grounded RAG knowledge assistants and autonomous multi-tool AI agents to enterprise document processing and custom AI support systems.",
+    platforms: ["Custom AI Agents", "RAG Pipelines", "Document AI", "LLM Orchestration"],
+    engagementWindow: "1–3 Weeks",
+    icon: BrainCircuit,
+    capabilities: [
+      "AI Chatbots & Virtual Assistants",
+      "Custom AI Agents",
+      "RAG-based Knowledge Assistants",
+      "AI Customer Support Systems",
+      "AI Document Processing",
+      "AI-powered Applications",
+      "Custom AI Integrations",
     ],
-    bestFor: "D2C brands, retail businesses, and founders wanting Shopify stores or self-editable WordPress.",
-    flowSteps: [
-      { step: "Browses Store", detail: "Clean product showcase" },
-      { step: "Smooth Cart", detail: "1-tap Razorpay / COD" },
-      { step: "Order Synced", detail: "WhatsApp receipt sent" },
+    outcomeSummary:
+      "Engineered with strict grounding on your business documentation—delivering reliable reasoning, deterministic guardrails, and human escalation.",
+    architectureFlow: [
+      { step: "Knowledge Ingestion", detail: "Docs, policies & CRM data" },
+      { step: "Agent Logic", detail: "RAG retrieval & tool calls" },
+      { step: "Live Ops", detail: "24/7 autonomous execution" },
     ],
   },
   {
-    id: "ai-agent",
+    id: "business-automation",
     num: "03",
-    category: "ai",
-    name: "24/7 WhatsApp & Web AI Agents",
-    shortDesc: "Replies to customer questions instantly—day or night—without manual work.",
-    tag: "AUTONOMOUS CHAT",
-    platforms: ["WhatsApp AI", "Web Chat", "Zero-API / LLM"],
-    timeline: "5–10 Days",
-    icon: MessageSquareCode,
-    whatYouGet: [
-      "Instant 24/7 replies on WhatsApp Business & your website",
-      "Strictly trained on your services, catalog rules, and FAQs",
-      "Qualifies serious buyers automatically before alerting your phone",
-      "Zero missed midnight inquiries or delayed DM follow-ups",
+    tier: "primary",
+    tierBadge: "CORE PRACTICE · PRIORITY FOCUS",
+    cardTitle: "Business Automation",
+    fullTitle: "Business Automation",
+    shortDesc:
+      "End-to-end operational orchestration connecting WhatsApp Business, CRM pipelines, email workflows, appointment scheduling, and structured data processing.",
+    platforms: ["WhatsApp Cloud API", "n8n & Custom Webhooks", "HubSpot / CRM", "Cal.com Sync"],
+    engagementWindow: "3–10 Days",
+    icon: Workflow,
+    capabilities: [
+      "Workflow Automation",
+      "CRM Automation",
+      "Lead Management Automation",
+      "WhatsApp Business Automation",
+      "Email Automation",
+      "Appointment & Booking Automation",
+      "Data Processing Automation",
+      "Third-party Integrations",
     ],
-    bestFor: "Businesses getting daily DMs or WhatsApp messages that consume hours of manual replies.",
-    flowSteps: [
-      { step: "Customer Chats", detail: "WhatsApp or Website" },
-      { step: "AI Answers", detail: "Instant accurate reply" },
-      { step: "Hot Lead Sent", detail: "Qualified brief delivered" },
-    ],
-  },
-  {
-    id: "booking-crm",
-    num: "04",
-    category: "ai",
-    name: "Auto Booking & CRM Automation",
-    shortDesc: "Turns website & WhatsApp chats directly into confirmed calendar calls.",
-    tag: "WORKFLOW SYSTEMS",
-    platforms: ["Cal.com", "HubSpot", "n8n / Zapier"],
-    timeline: "5–7 Days",
-    icon: CalendarSync,
-    whatYouGet: [
-      "Live Google Calendar / Cal.com slot selection with Meet links",
-      "Automated WhatsApp & email reminders before every scheduled call",
-      "Zero manual typing—leads save directly into Sheets, Notion, or HubSpot",
-      "Automated invoice, follow-up & team notification pipelines",
-    ],
-    bestFor: "Agencies, clinics, real estate teams, and experts booking daily client consultations.",
-    flowSteps: [
-      { step: "Picks Slot", detail: "Real-time availability" },
-      { step: "Synced to CRM", detail: "Auto row created" },
-      { step: "Meet Ready", detail: "Link + reminder dispatched" },
-    ],
-  },
-  {
-    id: "ui-ux",
-    num: "05",
-    category: "product",
-    name: "UI/UX Design & Design Systems",
-    shortDesc: "Clear product interfaces, Figma prototypes, and cohesive visual systems.",
-    tag: "PRODUCT DESIGN",
-    platforms: ["Figma", "Interactive Prototypes", "Brand UI"],
-    timeline: "4–8 Days",
-    icon: Palette,
-    whatYouGet: [
-      "Clickable mobile & desktop Figma prototypes before code begins",
-      "Reusable typography, color, and component design systems",
-      "Complete redesigns for outdated websites or SaaS dashboards",
-      "Conversion-focused layouts engineered for effortless reading",
-    ],
-    bestFor: "Founders validating new product ideas or refreshing clunky legacy interfaces.",
-    flowSteps: [
-      { step: "Audit & Flow", detail: "Map user journey" },
-      { step: "Figma UI", detail: "Interactive visual screens" },
-      { step: "Dev Handover", detail: "Pixel-accurate specs" },
+    outcomeSummary:
+      "Eliminates repetitive manual follow-ups and spreadsheet entry—so every lead is qualified, logged, and scheduled automatically.",
+    architectureFlow: [
+      { step: "Inbound Trigger", detail: "Web, WhatsApp or Email" },
+      { step: "Route & Enrich", detail: "CRM sync & qualification" },
+      { step: "Action Executed", detail: "Call booked or task fired" },
     ],
   },
   {
     id: "mobile-apps",
-    num: "06",
-    category: "product",
-    name: "Mobile Apps & Client Portals",
-    shortDesc: "Cross-platform mobile apps, installable PWAs, and private client portals.",
-    tag: "APPS & PORTALS",
-    platforms: ["React Native", "PWA", "Supabase Auth"],
-    timeline: "2–4 Weeks",
+    num: "04",
+    tier: "specialized",
+    tierBadge: "SPECIALIZED PRACTICE",
+    cardTitle: "Mobile App Development",
+    fullTitle: "Mobile App Development",
+    shortDesc:
+      "High-responsiveness Android, iOS, and cross-platform business applications seamlessly connected to your backend infrastructure and customer portals.",
+    platforms: ["React Native", "Android & iOS", "Cross-Platform", "Realtime APIs"],
+    engagementWindow: "2–5 Weeks",
     icon: Smartphone,
-    whatYouGet: [
-      "Smooth iOS & Android cross-platform apps from one shared codebase",
-      "Secure customer login, booking history, and document portals",
-      "Real-time push / WhatsApp notifications and status tracking",
-      "App Store / Play Store submission and live release support",
+    capabilities: [
+      "Android App Development",
+      "iOS App Development",
+      "Cross-platform Applications",
+      "Business Mobile Applications",
+      "API & Backend Integration",
+      "App Maintenance",
     ],
-    bestFor: "Service brands, clinics, gyms, or SaaS startups launching mobile experiences or client dashboards.",
-    flowSteps: [
-      { step: "Core Spec", detail: "Screens & auth roles" },
-      { step: "App Build", detail: "Fast native UI + API" },
-      { step: "Store Launch", detail: "Tested & shipped live" },
+    outcomeSummary:
+      "Designed for operations teams and customer-facing products requiring fast mobile ergonomics, secure authentication, and live backend sync.",
+    architectureFlow: [
+      { step: "Mobile Flows", detail: "Navigation & offline state" },
+      { step: "Cross-Platform", detail: "Shared iOS + Android core" },
+      { step: "Store & Care", detail: "Release + active upkeep" },
     ],
   },
   {
-    id: "saas-apis",
-    num: "07",
-    category: "product",
-    name: "SaaS MVPs, APIs & Integrations",
-    shortDesc: "Custom dashboards, Stripe/Razorpay billing, and backend API engineering.",
-    tag: "FULL-STACK BACKEND",
-    platforms: ["Node.js", "PostgreSQL", "Stripe / Razorpay"],
-    timeline: "2–3 Weeks",
+    id: "cloud-backend",
+    num: "05",
+    tier: "specialized",
+    tierBadge: "INFRASTRUCTURE PRACTICE",
+    cardTitle: "Cloud & Backend Engineering",
+    fullTitle: "Cloud, Backend & Infrastructure",
+    shortDesc:
+      "Resilient database architectures, scalable API infrastructure, automated CI/CD deployment pipelines, server provisioning, and long-term operational reliability.",
+    platforms: ["Node.js / Cloud Edge", "PostgreSQL / Supabase", "CI/CD Pipelines", "Server Ops"],
+    engagementWindow: "1–3 Weeks",
     icon: ServerCog,
-    whatYouGet: [
-      "End-to-end SaaS MVP development with user auth & role permissions",
-      "Subscription billing, GST invoicing & automated webhooks",
-      "Custom REST / third-party API bridges connecting your internal tools",
-      "Clean, scalable database schema with 100% repo ownership",
+    capabilities: [
+      "Backend Development",
+      "Database Architecture",
+      "Cloud Deployment",
+      "Server Configuration",
+      "API Infrastructure",
+      "CI/CD Setup",
+      "Website & Application Maintenance",
     ],
-    bestFor: "Founders launching software products or enterprises connecting internal software tools.",
-    flowSteps: [
-      { step: "Architecture", detail: "Schema & API routes" },
-      { step: "Build & Auth", detail: "Dashboard + payments" },
-      { step: "Production", detail: "Deployed on cloud edge" },
+    outcomeSummary:
+      "Provides the rock-solid foundation required for mission-critical business software, high concurrency APIs, and zero-downtime releases.",
+    architectureFlow: [
+      { step: "Data Modeling", detail: "Relational schema & auth" },
+      { step: "API & Security", detail: "Hardened endpoints" },
+      { step: "Cloud & CI/CD", detail: "Automated zero-downtime" },
     ],
   },
   {
-    id: "seo-care",
-    num: "08",
-    category: "web",
-    name: "SEO, Speed & Ongoing Maintenance",
-    shortDesc: "Technical SEO, Core Web Vitals optimization, security & monthly care.",
-    tag: "PERFORMANCE & CARE",
-    platforms: ["Technical SEO", "Core Web Vitals", "24/7 Uptime"],
-    timeline: "Ongoing / 3–5 Days Audit",
-    icon: TrendingUp,
-    whatYouGet: [
-      "Deep Lighthouse & Core Web Vitals speed overhaul on existing sites",
-      "Clean Google Search Console, Schema.org & AI search readiness (AEO)",
-      "Monthly security updates, uptime checks & instant content edits",
-      "Direct WhatsApp turnaround whenever your team needs fast changes",
+    id: "uiux-product",
+    num: "06",
+    tier: "specialized",
+    tierBadge: "PRODUCT DESIGN PRACTICE",
+    cardTitle: "UI/UX & Product Engineering",
+    fullTitle: "UI/UX & Digital Product Engineering",
+    shortDesc:
+      "Architectural interface systems, SaaS product UX, rapid clickable prototyping, full website redesigns, and technical product consulting before engineering begins.",
+    platforms: ["Figma Systems", "Interactive Prototypes", "SaaS UX", "Design Tokens"],
+    engagementWindow: "4–10 Days",
+    icon: Compass,
+    capabilities: [
+      "UI/UX Design",
+      "Website Redesign",
+      "SaaS Product Design",
+      "Prototyping",
+      "Design Systems",
+      "Product Development Consulting",
     ],
-    bestFor: "Businesses whose current site feels slow, invisible on Google, or lacks reliable tech support.",
-    flowSteps: [
-      { step: "Full Audit", detail: "Find speed & SEO leaks" },
-      { step: "Optimize", detail: "Schema, cache & vitals" },
-      { step: "Monthly Care", detail: "Fast updates on call" },
+    outcomeSummary:
+      "De-risks software builds by validating complex user journeys, reusable component tokens, and product architecture before writing a line of backend code.",
+    architectureFlow: [
+      { step: "Product Audit", detail: "Flows & architecture fit" },
+      { step: "Design System", detail: "Tokens, UI & prototypes" },
+      { step: "Dev Ready", detail: "Production engineering spec" },
     ],
   },
 ];
 
-const CATEGORY_FILTERS: { id: ServiceCategory; label: string }[] = [
-  { id: "all", label: "All Services (08)" },
-  { id: "web", label: "Web, Stores & SEO" },
-  { id: "ai", label: "AI & Automations" },
-  { id: "product", label: "UI/UX, Apps & SaaS" },
+const RECURRING_ENGINEERING_SERVICES = [
+  {
+    title: "Website Maintenance",
+    detail: "Continuous content, CMS, security patch, and uptime care.",
+  },
+  {
+    title: "Application Maintenance",
+    detail: "Dependency upgrades, bug resolution, and API compatibility.",
+  },
+  {
+    title: "AI Agent Monitoring",
+    detail: "Prompt accuracy audits, guardrails, and webhook health checks.",
+  },
+  {
+    title: "Cloud & Server Management",
+    detail: "Infrastructure scaling, backups, SSL, and environment upkeep.",
+  },
+  {
+    title: "Technical Support",
+    detail: "Direct engineering desk on WhatsApp & email with < 2 hr SLA.",
+  },
+  {
+    title: "Performance Optimization",
+    detail: "Core Web Vitals tuning, query indexing, and edge caching.",
+  },
+  {
+    title: "Feature Enhancements",
+    detail: "Monthly iteration sprints as your business workflows evolve.",
+  },
 ];
 
-const PLATFORM_STACK = [
-  "Next.js 16",
-  "Shopify & Liquid",
-  "WordPress & WooCommerce",
-  "React Native Apps",
-  "Figma UI/UX",
-  "WhatsApp Business AI",
-  "Node.js & Supabase",
-  "Technical SEO & Speed",
+const SOLUTION_BLUEPRINTS = [
+  {
+    solution: "AI Lead Intelligence",
+    targetCustomer: "Sales teams",
+    focus: "Automated inbound scoring, intent extraction, and priority routing.",
+  },
+  {
+    solution: "AI Customer Support",
+    targetCustomer: "Businesses",
+    focus: "24/7 grounded resolution across web chat and WhatsApp with escalation.",
+  },
+  {
+    solution: "Intelligent CRM",
+    targetCustomer: "Startups and SMEs",
+    focus: "Zero-manual pipeline logging, follow-up triggers, and deal visibility.",
+  },
+  {
+    solution: "Business Management System",
+    targetCustomer: "Small businesses",
+    focus: "Unified operations portal for bookings, clients, invoices, and tasks.",
+  },
+  {
+    solution: "AI Knowledge Assistant",
+    targetCustomer: "Organizations",
+    focus: "RAG-powered internal search across SOPs, PDFs, and company records.",
+  },
+  {
+    solution: "Workflow Automation Platform",
+    targetCustomer: "Growing companies",
+    focus: "Cross-tool orchestration linking forms, WhatsApp, email, and billing.",
+  },
 ];
 
-const PARTNERSHIP_PILLARS = [
-  { num: "01", title: "Live Staging Day 2", detail: "Inspect progress early on your own phone—zero months of waiting." },
-  { num: "02", title: "Direct Architect Access", detail: "Sub-2hr WhatsApp & email channel directly with Shibabrata." },
-  { num: "03", title: "Partner & Tie-Up Ready", detail: "Reliable delivery partner for growing brands & fellow agencies." },
-  { num: "04", title: "100% IP & Source Handover", detail: "Full repository, storefront, and automation keys belong to you." },
+const FOCUS_FILTERS: { id: FocusFilter; label: string }[] = [
+  { id: "all", label: "All 6 Engineering Practices" },
+  { id: "primary", label: "Primary Growth Focus (01–03)" },
+  { id: "specialized", label: "Mobile, Cloud & Design (04–06)" },
 ];
 
 export function ServicesShowcaseSection() {
-  const [category, setCategory] = useState<ServiceCategory>("all");
-  const [selectedId, setSelectedId] = useState<string>(SERVICE_PRODUCTS[0].id);
+  const [filter, setFilter] = useState<FocusFilter>("all");
+  const [selectedId, setSelectedId] = useState<string>(SERVICE_CATEGORIES[0].id);
+  const [autoPlay, setAutoPlay] = useState<boolean>(true);
+  const [isPausedByPointer, setIsPausedByPointer] = useState<boolean>(false);
+  const [dragOffset, setDragOffset] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const dragStartX = useRef<number>(0);
   const rowsRef = useRef<HTMLDivElement>(null);
 
-  const visibleServices =
-    category === "all"
-      ? SERVICE_PRODUCTS
-      : SERVICE_PRODUCTS.filter((s) => s.category === category);
+  const visibleCategories =
+    filter === "all"
+      ? SERVICE_CATEGORIES
+      : SERVICE_CATEGORIES.filter((c) => c.tier === filter);
+
+  const activeCategory =
+    visibleCategories.find((c) => c.id === selectedId) ||
+    visibleCategories[0] ||
+    SERVICE_CATEGORIES[0];
+  const activeIndex = Math.max(
+    0,
+    visibleCategories.findIndex((c) => c.id === activeCategory.id)
+  );
+  const nextCategory =
+    visibleCategories[(activeIndex + 1) % visibleCategories.length] || activeCategory;
+
+  const isRunning = autoPlay && !isPausedByPointer && !isDragging && visibleCategories.length > 1;
 
   useEffect(() => {
-    if (!visibleServices.some((s) => s.id === selectedId) && visibleServices[0]) {
-      setSelectedId(visibleServices[0].id);
+    if (!visibleCategories.some((c) => c.id === selectedId) && visibleCategories[0]) {
+      setSelectedId(visibleCategories[0].id);
     }
-  }, [category, selectedId, visibleServices]);
+  }, [filter, selectedId, visibleCategories]);
+
+  // Automatic card swap cycle with hover/drag pause
+  useEffect(() => {
+    if (!isRunning) return;
+    const timer = window.setTimeout(() => {
+      const nextIdx = (activeIndex + 1) % visibleCategories.length;
+      setSelectedId(visibleCategories[nextIdx].id);
+    }, AUTO_SWAP_MS);
+    return () => window.clearTimeout(timer);
+  }, [isRunning, activeIndex, visibleCategories]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -289,111 +357,181 @@ export function ServicesShowcaseSection() {
     return () => ctx.revert();
   }, []);
 
-  const activeService =
-    SERVICE_PRODUCTS.find((s) => s.id === selectedId) || visibleServices[0] || SERVICE_PRODUCTS[0];
-  const ActiveIcon = activeService.icon;
+  const stepCard = (delta: number) => {
+    if (visibleCategories.length <= 1) return;
+    const targetIdx =
+      (activeIndex + delta + visibleCategories.length) % visibleCategories.length;
+    setSelectedId(visibleCategories[targetIdx].id);
+  };
+
+  const handleCardPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    setIsDragging(true);
+    dragStartX.current = e.clientX;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!isDragging) return;
+    setDragOffset(e.clientX - dragStartX.current);
+  };
+
+  const handleCardPointerUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (dragOffset < -55) {
+      stepCard(1);
+    } else if (dragOffset > 55) {
+      stepCard(-1);
+    }
+    setDragOffset(0);
+  };
+
+  const ActiveIcon = activeCategory.icon;
 
   return (
     <section
       id="services"
       className="sec bg-[#0B1A24] text-[#F3EEE4] py-[clamp(88px,10vw,150px)] border-t border-[#D9B878]/20"
     >
-      <div className="wrap space-y-10 sm:space-y-12">
-        {/* Top Heading + Platform Capabilities Strip */}
+      <div className="wrap space-y-12 sm:space-y-14">
+        {/* 1. SECTION HEADER — AI & SOFTWARE ENGINEERING POSITIONING */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
+          <div className="max-w-3xl">
             <div className="eyebrow caps text-[#2DD4BF]">
-              Full-Service Catalog · What We Provide
+              Our Services · AI &amp; Software Engineering Company
             </div>
             <SplitHeadline
-              text="Every digital capability."
-              emText="Engineered under one roof."
+              text="Engineering Intelligence."
+              emText="Building What's Next."
               className="big text-[#F3EEE4] [&_em]:text-[#E8900C]"
             />
           </div>
-          <div className="space-y-4">
+
+          <div className="space-y-4 max-w-xl">
             <p className="lede text-[#C9C4B9]">
-              From bespoke Next.js, Shopify, and WordPress builds to mobile apps, UI/UX, SaaS APIs, SEO, and 24/7 AI automation—select any service below to inspect how it works cleanly.
+              We build intelligent software, AI-powered systems and digital experiences that help businesses move forward.
             </p>
-            <div className="flex flex-wrap gap-2">
-              {PLATFORM_STACK.map((tech) => (
-                <span
-                  key={tech}
-                  className="caps text-[9.5px] px-2.5 py-1 border border-[#D9B878]/30 bg-[#08131B] text-[#D9B878]"
-                >
-                  {tech}
-                </span>
-              ))}
+            <div className="flex flex-wrap items-center gap-2 text-[10px] caps">
+              <span className="px-2.5 py-1 bg-[#E8900C]/15 border border-[#E8900C]/45 text-[#E8900C]">
+                Lead Focus: AI Systems, Custom Software &amp; Automation
+              </span>
+              <span className="px-2.5 py-1 bg-[#08131B] border border-[#D9B878]/30 text-[#D9B878]">
+                Full-Lifecycle Delivery
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* 2. STRATEGIC FOCUS FILTER */}
         <div className="flex flex-wrap gap-2">
-          {CATEGORY_FILTERS.map((cat) => (
+          {FOCUS_FILTERS.map((item) => (
             <button
-              key={cat.id}
+              key={item.id}
               type="button"
-              onClick={() => setCategory(cat.id)}
+              onClick={() => setFilter(item.id)}
               className={`px-3.5 py-2 border caps text-[10px] transition-colors cursor-pointer ${
-                category === cat.id
+                filter === item.id
                   ? "bg-[#E8900C] text-[#0B1A24] border-[#E8900C] font-bold"
                   : "bg-[#08131B] text-[#C9C4B9] border-[#F3EEE4]/15 hover:border-[#D9B878]/60 hover:text-[#F3EEE4]"
               }`}
             >
-              {cat.label}
+              {item.label}
             </button>
           ))}
         </div>
 
-        {/* Interactive Split Rail: Left Compact Index Ledger | Right Smooth Live Blueprint */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
-          {/* LEFT RAIL: Compact Scannable Service Ledger */}
-          <div ref={rowsRef} className="lg:col-span-5 space-y-2">
-            {visibleServices.map((item) => {
-              const isSelected = item.id === activeService.id;
-              const ItemIcon = item.icon;
+        {/* 3. INTERACTIVE 6-CATEGORY AUTO-SWAPPING CARD DECK */}
+        <div
+          onMouseEnter={() => setIsPausedByPointer(true)}
+          onMouseLeave={() => setIsPausedByPointer(false)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start"
+        >
+          {/* LEFT RAIL: 6 Core Engineering Categories (Primary Focus emphasized) */}
+          <div ref={rowsRef} className="lg:col-span-5 space-y-2.5">
+            {visibleCategories.map((cat) => {
+              const isSelected = cat.id === activeCategory.id;
+              const ItemIcon = cat.icon;
+              const isPrimary = cat.tier === "primary";
 
               return (
                 <button
-                  key={item.id}
+                  key={cat.id}
                   type="button"
-                  onClick={() => setSelectedId(item.id)}
-                  onMouseEnter={() => setSelectedId(item.id)}
-                  className={`w-full text-left px-4 py-3.5 border-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer relative overflow-hidden ${
+                  onClick={() => setSelectedId(cat.id)}
+                  onMouseEnter={() => setSelectedId(cat.id)}
+                  className={`w-full text-left px-4 py-4 border-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer relative overflow-hidden ${
                     isSelected
                       ? "bg-[#F3EEE4] text-[#0B1A24] border-[#E8900C] shadow-[5px_5px_0px_#E8900C] lg:translate-x-1.5"
-                      : "bg-[#08131B] text-[#F3EEE4] border-[#F3EEE4]/12 hover:border-[#D9B878]/55 hover:bg-[#0E202C]"
+                      : isPrimary
+                        ? "bg-[#0E2230] text-[#F3EEE4] border-[#E8900C]/45 hover:border-[#E8900C] hover:bg-[#112939]"
+                        : "bg-[#08131B] text-[#F3EEE4] border-[#F3EEE4]/15 hover:border-[#D9B878]/55 hover:bg-[#0D1E29]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
+                  {/* Active Auto-Swap Countdown Bar on Selected Row */}
+                  {isSelected && isRunning && (
+                    <span
+                      key={`${cat.id}-${filter}-bar`}
+                      style={{ animation: `deckCountdown ${AUTO_SWAP_MS}ms linear forwards` }}
+                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#E8900C] origin-left"
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3.5 min-w-0">
                       <span
-                        className={`d text-lg sm:text-xl leading-none shrink-0 transition-colors ${
-                          isSelected ? "text-[#E8900C]" : "text-[#D9B878]/70"
+                        className={`d text-xl sm:text-2xl leading-none shrink-0 mt-0.5 transition-colors ${
+                          isSelected
+                            ? "text-[#E8900C]"
+                            : isPrimary
+                              ? "text-[#E8900C]/90"
+                              : "text-[#D9B878]/65"
                         }`}
                       >
-                        {item.num}
+                        {cat.num}
                       </span>
-                      <div className="min-w-0">
+
+                      <div className="min-w-0 space-y-1">
                         <span
                           className={`caps text-[9px] block ${
-                            isSelected ? "text-[#7A5A1E]" : "text-[#2DD4BF]"
+                            isSelected
+                              ? "text-[#7A5A1E]"
+                              : isPrimary
+                                ? "text-[#2DD4BF]"
+                                : "text-[#AEB4B8]"
                           }`}
                         >
-                          {item.tag}
+                          {isPrimary ? "Primary Focus" : "Engineering Practice"} ·{" "}
+                          {cat.capabilities.length} Capabilities
                         </span>
-                        <h3 className="d text-base sm:text-lg leading-snug">
-                          {item.name}
+
+                        <h3 className="d text-lg sm:text-xl leading-snug">
+                          {cat.cardTitle}
                         </h3>
+
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide transition-colors ${
+                            isSelected
+                              ? "text-[#0B1A24]"
+                              : isPrimary
+                                ? "text-[#D9B878]"
+                                : "text-[#AEB4B8]"
+                          }`}
+                        >
+                          <span>Explore our capabilities</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
                       </div>
                     </div>
 
                     <span
-                      className={`w-8 h-8 flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                      className={`w-9 h-9 flex items-center justify-center shrink-0 border transition-all duration-300 ${
                         isSelected
                           ? "bg-[#0B1A24] text-[#E8900C] border-[#0B1A24]"
-                          : "bg-[#0B1A24] text-[#D9B878] border-[#F3EEE4]/15"
+                          : isPrimary
+                            ? "bg-[#0B1A24] text-[#2DD4BF] border-[#2DD4BF]/35"
+                            : "bg-[#0B1A24] text-[#D9B878] border-[#F3EEE4]/15"
                       }`}
                     >
                       <ItemIcon className="w-4 h-4" />
@@ -404,170 +542,338 @@ export function ServicesShowcaseSection() {
             })}
           </div>
 
-          {/* RIGHT PANE: Sticky Flicker-Free Plain-English Service Blueprint */}
-          <div className="lg:col-span-7 lg:sticky lg:top-24">
-            <article
-              key={activeService.id}
-              className="bg-[#EAE3D5] text-[#0B1A24] border-2 border-[#D9B878] p-6 sm:p-9 shadow-[10px_10px_0px_#E8900C] space-y-6 animate-[panelSwap_0.32s_cubic-bezier(0.22,1,0.36,1)]"
-            >
-                {/* Header Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-[#0B1A24]/15">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 bg-[#0B1A24] text-[#2DD4BF] flex items-center justify-center shrink-0">
-                      <ActiveIcon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <span className="caps text-[10px] text-[#7A5A1E] block">
-                        Service {activeService.num} · {activeService.tag}
-                      </span>
-                      <h3 className="d text-2xl sm:text-4xl text-[#0B1A24] leading-none mt-1">
-                        {activeService.name}
-                      </h3>
-                    </div>
-                  </div>
+          {/* RIGHT PANE: Sticky Auto-Swapping Stacked Card Deck */}
+          <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-3.5">
+            {/* Deck Auto-Swap Controls + Progress Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#08131B] border border-[#D9B878]/30">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="caps text-[10px] px-2 py-0.5 bg-[#E8900C] text-[#0B1A24] font-bold shrink-0">
+                  CARD {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(visibleCategories.length).padStart(2, "0")}
+                </span>
+                <span className="caps text-[9.5px] text-[#AEB4B8] truncate">
+                  Next: {nextCategory.num} {nextCategory.cardTitle}
+                </span>
+              </div>
 
-                  <span className="caps text-[10px] px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4]">
-                    Build Window: {activeService.timeline}
-                  </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setAutoPlay((p) => !p)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#F3EEE4]/20 hover:border-[#2DD4BF] text-[#F3EEE4] caps text-[9.5px] cursor-pointer transition-colors"
+                  aria-label={autoPlay ? "Pause automatic card swap" : "Resume automatic card swap"}
+                >
+                  {autoPlay ? (
+                    <>
+                      <Pause className="w-3 h-3 text-[#2DD4BF]" />
+                      <span>{isPausedByPointer ? "Paused (Hover)" : "Auto-Swap"}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3 h-3 text-[#E8900C]" />
+                      <span>Paused</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => stepCard(-1)}
+                  className="w-7 h-7 flex items-center justify-center border border-[#F3EEE4]/20 hover:border-[#E8900C] text-[#F3EEE4] cursor-pointer transition-colors"
+                  aria-label="Previous service card"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepCard(1)}
+                  className="w-7 h-7 flex items-center justify-center border border-[#F3EEE4]/20 hover:border-[#E8900C] text-[#F3EEE4] cursor-pointer transition-colors"
+                  aria-label="Next service card"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* Deck Timer Fill Bar */}
+              <div className="w-full h-[2px] bg-[#F3EEE4]/10 overflow-hidden">
+                {isRunning ? (
+                  <div
+                    key={`${activeCategory.id}-${filter}-deck-progress`}
+                    style={{ animation: `deckCountdown ${AUTO_SWAP_MS}ms linear forwards` }}
+                    className="h-full bg-[#2DD4BF] origin-left"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#D9B878]/35" />
+                )}
+              </div>
+            </div>
+
+            {/* Physical Stacked Card Layers + Interactive Front Card */}
+            <div className="relative pb-4 pr-2 sm:pb-6 sm:pr-4">
+              {visibleCategories.length >= 3 && (
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute inset-x-0 top-5 bottom-1 translate-x-4 bg-[#08131B] border-2 border-[#D9B878]/30 pointer-events-none"
+                />
+              )}
+              {visibleCategories.length >= 2 && (
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute inset-x-0 top-2.5 bottom-3 translate-x-2 bg-[#122634] border-2 border-[#E8900C]/45 pointer-events-none"
+                />
+              )}
+
+              <article
+                key={activeCategory.id}
+                onPointerDown={handleCardPointerDown}
+                onPointerMove={handleCardPointerMove}
+                onPointerUp={handleCardPointerUp}
+                onPointerCancel={handleCardPointerUp}
+                style={
+                  isDragging
+                    ? {
+                        transform: `translate3d(${dragOffset}px, 0, 0) rotate(${dragOffset * 0.025}deg)`,
+                      }
+                    : undefined
+                }
+                className="relative z-10 bg-[#EAE3D5] text-[#0B1A24] border-2 border-[#D9B878] p-6 sm:p-9 shadow-[8px_8px_0px_#E8900C] space-y-6 select-none touch-pan-y cursor-grab active:cursor-grabbing animate-[cardDeckSwap_0.42s_cubic-bezier(0.22,1,0.36,1)]"
+              >
+              {/* Header Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-[#0B1A24]/15">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 bg-[#0B1A24] text-[#2DD4BF] flex items-center justify-center shrink-0">
+                    <ActiveIcon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <span className="caps text-[10px] text-[#7A5A1E] block">
+                      {activeCategory.num} · {activeCategory.tierBadge}
+                    </span>
+                    <h3 className="d text-2xl sm:text-4xl text-[#0B1A24] leading-none mt-1">
+                      {activeCategory.fullTitle}
+                    </h3>
+                  </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#3A4852] leading-relaxed">
-                  {activeService.shortDesc}
-                </p>
+                <span className="caps text-[10px] px-3 py-1.5 bg-[#0B1A24] text-[#F3EEE4]">
+                  Scope Window: {activeCategory.engagementWindow}
+                </span>
+              </div>
 
-                {/* Tech Stack Chips */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="caps text-[9.5px] text-[#7A5A1E] mr-1">
-                    Tech Stack:
+              <p className="text-sm sm:text-base text-[#3A4852] leading-relaxed">
+                {activeCategory.shortDesc}
+              </p>
+
+              {/* Engineering Stack Chips */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="caps text-[9.5px] text-[#7A5A1E] mr-1">
+                  Core Stack:
+                </span>
+                {activeCategory.platforms.map((plat) => (
+                  <span
+                    key={plat}
+                    className="caps text-[9.5px] px-2.5 py-1 bg-[#F3EEE4] border border-[#0B1A24]/20 text-[#0B1A24]"
+                  >
+                    {plat}
                   </span>
-                  {activeService.platforms.map((plat) => (
-                    <span
-                      key={plat}
-                      className="caps text-[9.5px] px-2.5 py-1 bg-[#F3EEE4] border border-[#0B1A24]/20 text-[#0B1A24]"
+                ))}
+              </div>
+
+              {/* Complete Capabilities Breakdown */}
+              <div className="space-y-3">
+                <span className="caps text-[10px] text-[#7A5A1E] block">
+                  Capabilities Included in {activeCategory.num}
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {activeCategory.capabilities.map((cap) => (
+                    <div
+                      key={cap}
+                      className="flex items-start gap-2.5 p-3 bg-[#F3EEE4]/90 border border-[#0B1A24]/15"
                     >
-                      {plat}
-                    </span>
+                      <span className="w-5 h-5 rounded-full bg-[#0B1A24] text-[#2DD4BF] flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3" />
+                      </span>
+                      <span className="text-xs sm:text-sm text-[#0B1A24] font-semibold leading-snug">
+                        {cap}
+                      </span>
+                    </div>
                   ))}
                 </div>
+              </div>
 
-                {/* Simple 3-Step Visual Flow */}
-                <div className="space-y-2.5">
-                  <span className="caps text-[10px] text-[#7A5A1E] block">
-                    How It Works (Simple 3-Step Flow)
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {activeService.flowSteps.map((st, idx) => (
-                      <div
-                        key={st.step}
-                        className="relative bg-[#F3EEE4] border border-[#0B1A24]/25 p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5"
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="caps text-[9.5px] px-2 py-0.5 bg-[#0B1A24] text-[#E8900C]">
-                            Step 0{idx + 1}
-                          </span>
-                          {idx < 2 && (
-                            <ArrowRight className="w-3.5 h-3.5 text-[#7A5A1E] hidden sm:block" />
-                          )}
-                        </div>
-                        <b className="d text-lg text-[#0B1A24] leading-tight">
-                          {st.step}
-                        </b>
-                        <span className="text-xs text-[#3A4852] mt-1">
-                          {st.detail}
+              {/* Architecture Execution Flow */}
+              <div className="space-y-2.5">
+                <span className="caps text-[10px] text-[#7A5A1E] block">
+                  Engineering Execution Pipeline
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {activeCategory.architectureFlow.map((st, idx) => (
+                    <div
+                      key={st.step}
+                      className="relative bg-[#F3EEE4] border border-[#0B1A24]/25 p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="caps text-[9.5px] px-2 py-0.5 bg-[#0B1A24] text-[#E8900C]">
+                          Stage 0{idx + 1}
                         </span>
+                        {idx < 2 && (
+                          <ArrowRight className="w-3.5 h-3.5 text-[#7A5A1E] hidden sm:block" />
+                        )}
                       </div>
-                    ))}
-                  </div>
+                      <b className="d text-lg text-[#0B1A24] leading-tight">
+                        {st.step}
+                      </b>
+                      <span className="text-xs text-[#3A4852] mt-1">
+                        {st.detail}
+                      </span>
+                    </div>
+                  ))}
                 </div>
+              </div>
 
-                {/* What Is Included */}
-                <div className="space-y-3">
-                  <span className="caps text-[10px] text-[#7A5A1E] block">
-                    What Is Included
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {activeService.whatYouGet.map((point) => (
-                      <div
-                        key={point}
-                        className="flex items-start gap-2.5 p-3 bg-[#F3EEE4]/85 border border-[#0B1A24]/15"
-                      >
-                        <span className="w-5 h-5 rounded-full bg-[#0B1A24] text-[#2DD4BF] flex items-center justify-center shrink-0 mt-0.5">
-                          <Check className="w-3 h-3" />
-                        </span>
-                        <span className="text-xs sm:text-sm text-[#0B1A24] font-medium leading-snug">
-                          {point}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              {/* Outcome + CTA Footer */}
+              <div className="pt-5 border-t-2 border-[#0B1A24]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[#3A4852] max-w-md">
+                  <strong className="text-[#0B1A24]">Engineering Impact:</strong>{" "}
+                  {activeCategory.outcomeSummary}
+                </p>
 
-                {/* Best For + CTA Footer */}
-                <div className="pt-5 border-t-2 border-[#0B1A24]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="text-xs sm:text-sm text-[#3A4852] max-w-md">
-                    <strong className="text-[#0B1A24]">Best for:</strong>{" "}
-                    {activeService.bestFor}
-                  </p>
-
-                  <a
-                    href={`https://wa.me/917432934247?text=${encodeURIComponent(
-                      `Hi Tessimo, I want to discuss: ${activeService.name}.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#E8900C] hover:text-[#0B1A24] transition-colors duration-300 caps text-[10.5px] font-bold shrink-0"
-                  >
-                    <span>Discuss This Service</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                </div>
-            </article>
+                <a
+                  href={`https://wa.me/917432934247?text=${encodeURIComponent(
+                    `Hi Tessimo Technology, I want to explore capabilities for: ${activeCategory.fullTitle}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0B1A24] text-[#F3EEE4] hover:bg-[#E8900C] hover:text-[#0B1A24] transition-colors duration-300 caps text-[10.5px] font-bold shrink-0"
+                >
+                  <span>Discuss Architecture</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+              </article>
+            </div>
           </div>
         </div>
 
-        {/* Partnership & Tie-Up Confidence Strip */}
+        {/* 4. ADDITIONAL RECURRING SERVICES (Continuous Engineering & AI Retainers) */}
         <div className="border border-[#D9B878]/30 bg-[#08131B] p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F3EEE4]/12 pb-4">
-            <div className="flex items-center gap-3">
-              <span className="w-9 h-9 bg-[#E8900C] text-[#0B1A24] flex items-center justify-center shrink-0">
-                <Handshake className="w-5 h-5" />
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F3EEE4]/12 pb-5">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <span className="w-10 h-10 bg-[#2DD4BF] text-[#0B1A24] flex items-center justify-center shrink-0">
+                <RefreshCw className="w-5 h-5" />
               </span>
               <div>
                 <span className="caps text-[9.5px] text-[#2DD4BF] block">
-                  LONG-TERM PARTNERSHIPS &amp; AGENCY TIE-UPS
+                  RECURRING ENGINEERING RETAINERS · CONTINUOUS RELIABILITY
                 </span>
-                <h4 className="d text-xl sm:text-2xl text-[#F3EEE4]">
-                  Why founders &amp; teams choose to partner with Tessimo
+                <h4 className="d text-xl sm:text-2xl text-[#F3EEE4] mt-0.5">
+                  Managed Maintenance, AI Monitoring &amp; Ongoing Support
                 </h4>
               </div>
             </div>
+
             <a
-              href="https://wa.me/917432934247?text=Hi%20Tessimo%2C%20we%27d%20like%20to%20explore%20a%20long-term%20partnership%20or%20project%20tie-up."
+              href="https://wa.me/917432934247?text=Hi%20Tessimo%20Technology%2C%20we%20are%20interested%20in%20a%20monthly%20engineering%20and%20maintenance%20retainer."
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ed btn-ivory caps text-[10.5px] !py-2.5 !px-4"
+              className="btn-ed btn-ivory caps text-[10.5px] !py-2.5 !px-4 self-start md:self-auto"
             >
-              <span>Partner With Us</span>
+              <span>Request Retainer Scope</span>
               <span className="ar">→</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PARTNERSHIP_PILLARS.map((pillar) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {RECURRING_ENGINEERING_SERVICES.map((item, idx) => (
               <div
-                key={pillar.num}
+                key={item.title}
                 className="border-t border-[#D9B878]/35 pt-3.5 space-y-1.5"
               >
-                <span className="caps text-[9.5px] text-[#E8900C] block">
-                  {pillar.num} // GUARANTEE
+                <span className="caps text-[9px] text-[#E8900C] block">
+                  0{idx + 1} // RECURRING CARE
                 </span>
-                <b className="d text-lg text-[#F3EEE4] block">{pillar.title}</b>
+                <b className="d text-base sm:text-lg text-[#F3EEE4] block">
+                  {item.title}
+                </b>
                 <p className="text-xs text-[#AEB4B8] leading-relaxed">
-                  {pillar.detail}
+                  {item.detail}
                 </p>
               </div>
             ))}
           </div>
+        </div>
+
+        {/* 5. CUSTOM SOLUTION BLUEPRINTS (Demonstrable Custom Architectures — Not Off-the-Shelf SaaS) */}
+        <div className="border border-[#D9B878]/30 bg-[#08131B] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#F3EEE4]/12 pb-5">
+            <div className="flex items-start gap-3.5">
+              <span className="w-10 h-10 bg-[#E8900C] text-[#0B1A24] flex items-center justify-center shrink-0">
+                <Layers className="w-5 h-5" />
+              </span>
+              <div>
+                <span className="caps text-[9.5px] text-[#E8900C] block">
+                  DEMONSTRABLE SOLUTION BLUEPRINTS · ENGINEERED TO ORDER
+                </span>
+                <h4 className="d text-xl sm:text-2xl text-[#F3EEE4] mt-0.5">
+                  Custom Flagship Solutions We Architect For Clients
+                </h4>
+              </div>
+            </div>
+
+            <p className="text-xs text-[#AEB4B8] max-w-md leading-relaxed">
+              Every system below is a proven architectural blueprint that we custom-engineer and deploy specifically around your team&apos;s workflows and security boundaries.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {SOLUTION_BLUEPRINTS.map((bp, idx) => (
+              <div
+                key={bp.solution}
+                className="bg-[#0B1A24] border border-[#F3EEE4]/14 hover:border-[#E8900C]/65 transition-colors p-5 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="caps text-[9px] text-[#D9B878]">
+                      Blueprint 0{idx + 1}
+                    </span>
+                    <span className="caps text-[9px] px-2 py-0.5 bg-[#E8900C]/15 text-[#E8900C] border border-[#E8900C]/35">
+                      For {bp.targetCustomer}
+                    </span>
+                  </div>
+                  <h5 className="d text-xl text-[#F3EEE4] leading-snug">
+                    {bp.solution}
+                  </h5>
+                  <p className="text-xs text-[#AEB4B8] leading-relaxed">
+                    {bp.focus}
+                  </p>
+                </div>
+
+                <a
+                  href={`https://wa.me/917432934247?text=${encodeURIComponent(
+                    `Hi Tessimo Technology, I want to discuss a custom ${bp.solution} build for ${bp.targetCustomer}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between pt-3 border-t border-[#F3EEE4]/10 text-[10px] caps text-[#2DD4BF] hover:text-[#E8900C] transition-colors"
+                >
+                  <span>Custom Build Inquiry</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 6. SIGNATURE THESIS FOOTER BAR */}
+        <div className="border-t-2 border-b-2 border-[#D9B878]/35 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#2DD4BF] shrink-0" />
+            <p className="caps text-[10.5px] sm:text-xs tracking-[0.18em] text-[#F3EEE4] font-semibold">
+              TESSIMO TECHNOLOGY · BEYOND SOFTWARE. INTO INTELLIGENCE.
+            </p>
+          </div>
+          <span className="caps text-[10px] text-[#D9B878]">
+            100% Custom IP Handover · Direct Engineering Access
+          </span>
         </div>
       </div>
     </section>

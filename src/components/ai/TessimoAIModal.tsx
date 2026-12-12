@@ -55,7 +55,7 @@ export function TessimoAIModal({ isOpen, onClose, initialQuery }: TessimoAIModal
     {
       id: "initial-welcome",
       sender: "ai",
-      text: "Hello! I am **Tessimo Bot**, our proprietary zero-API intelligence core.\n\nAsk anything about our Next.js web architecture, 24/7 WhatsApp & CRM automation, turnaround timelines, or configure your project scope below.",
+      text: "Hello! I am **Tessimo Bot**, the zero-API engineering assistant for **Tessimo Technology**.\n\nAsk anything about our 6 practices (Web & Software, AI & RAG Agents, Business Automation, Mobile Apps, Cloud/Backend, UI/UX Engineering), recurring engineering retainers, or configure your project scope below.",
       timestamp: "ONLINE",
       responseMeta: {
         id: "welcome-meta",
@@ -223,7 +223,7 @@ export function TessimoAIModal({ isOpen, onClose, initialQuery }: TessimoAIModal
                 </span>
               </div>
               <p className="hidden sm:block text-[10px] font-mono uppercase tracking-[0.16em] text-[#D9B878]/85 mt-1">
-                Autonomous Agency Intelligence • Instant Latency
+                AI &amp; Software Engineering Core • Instant Latency
               </p>
             </div>
           </div>

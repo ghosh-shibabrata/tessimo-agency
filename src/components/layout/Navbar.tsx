@@ -7,9 +7,9 @@ import { RobotBotIcon } from "@/components/brand/RobotBotIcon";
 import { NavPerimeterBots } from "@/components/layout/NavPerimeterBots";
 
 const NAV_LINKS = [
-  { name: "Services", href: "#services" },
   { name: "Architecture", href: "#architecture" },
   { name: "Why Us", href: "#why-different" },
+  { name: "Services", href: "#services" },
   { name: "Packages", href: "#packages" },
   { name: "Contact", href: "#contact" },
 ];
@@ -17,36 +17,81 @@ const NAV_LINKS = [
 const MENU_ITEMS = [
   { num: "01", title: "Our Architecture", subtitle: "Platform foundations & core stack", href: "#architecture" },
   { num: "02", title: "Why Tessimo", subtitle: "Speed, ownership & direct engineering", href: "#why-different" },
-  { num: "03", title: "Products & Services", subtitle: "Next.js, WordPress, Shopify & AI", href: "#services" },
-  { num: "04", title: "Leadership & Disciplines", subtitle: "Founder-led build methodology", href: "#disciplines" },
+  { num: "03", title: "Services & Blueprints", subtitle: "6 Practices, Recurring Care & Custom Solutions", href: "#services" },
+  { num: "04", title: "Leadership & Disciplines", subtitle: "Founder-led engineering methodology", href: "#disciplines" },
   { num: "05", title: "Packages & Industries", subtitle: "Tailored scope & target sectors", href: "#packages" },
   { num: "06", title: "Capabilities Arena", subtitle: "Interactive technical pillars", href: "#capabilities" },
   { num: "07", title: "Autonomous Pipeline", subtitle: "24/7 inbound workflow automation", href: "#pipeline" },
-  { num: "08", title: "Start a Project", subtitle: "Direct WhatsApp & project brief", href: "#contact" },
+  { num: "08", title: "Start a Project", subtitle: "Direct WhatsApp & architecture brief", href: "#contact" },
 ];
 
 export function Navbar() {
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("#architecture");
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   // Sliding saffron lamp + navbar ref for 4 perimeter colliding robots
   const navBarRef = useRef<HTMLDivElement>(null);
   const linksWrapRef = useRef<HTMLUListElement>(null);
+  const linkElsRef = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [lampStyle, setLampStyle] = useState<{ left: number; width: number; opacity: number }>({
     left: 0,
     width: 0,
     opacity: 0,
   });
 
+  const positionLampToEl = (el: HTMLAnchorElement | null) => {
+    const wrap = linksWrapRef.current;
+    if (!wrap || !el) return;
+    const linkRect = el.getBoundingClientRect();
+    const wrapRect = wrap.getBoundingClientRect();
+    setLampStyle({
+      left: linkRect.left - wrapRect.left,
+      width: linkRect.width,
+      opacity: 1,
+    });
+  };
+
   useEffect(() => {
     const onScroll = () => {
-      setSolid(window.scrollY > 60);
+      const y = window.scrollY;
+      setSolid(y > 60);
+
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0);
+
+      // Determine active section based on scroll position
+      let current = "";
+      for (const link of NAV_LINKS) {
+        const el = document.querySelector(link.href);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.42) {
+            current = link.href;
+          }
+        }
+      }
+      if (current) {
+        setActiveHref(current);
+      } else if (y < 220) {
+        setActiveHref("");
+      }
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!activeHref) {
+      setLampStyle((prev) => ({ ...prev, opacity: 0 }));
+      return;
+    }
+    const targetEl = linkElsRef.current[activeHref] || null;
+    positionLampToEl(targetEl);
+  }, [activeHref, solid]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -61,19 +106,15 @@ export function Navbar() {
   }, [menuOpen]);
 
   const handleLinkHover = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const wrap = linksWrapRef.current;
-    if (!wrap) return;
-    const linkRect = e.currentTarget.getBoundingClientRect();
-    const wrapRect = wrap.getBoundingClientRect();
-    setLampStyle({
-      left: linkRect.left - wrapRect.left,
-      width: linkRect.width,
-      opacity: 1,
-    });
+    positionLampToEl(e.currentTarget);
   };
 
   const handleLinksLeave = () => {
-    setLampStyle((prev) => ({ ...prev, opacity: 0 }));
+    if (activeHref && linkElsRef.current[activeHref]) {
+      positionLampToEl(linkElsRef.current[activeHref]);
+    } else {
+      setLampStyle((prev) => ({ ...prev, opacity: 0 }));
+    }
   };
 
   return (
@@ -89,33 +130,56 @@ export function Navbar() {
           {/* 4 Colliding Outer-Perimeter Walking Robots */}
           <NavPerimeterBots navBarRef={navBarRef} />
 
-          {/* Left: Brand Crest + Wordmark */}
+          {/* Bottom Scroll Progress Hairline Clipped Cleanly Inside Pill Border */}
+          <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none" aria-hidden="true">
+            <div
+              className="absolute bottom-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-[#E8900C] via-[#D9B878] to-[#2DD4BF] origin-left transition-transform duration-150 ease-out"
+              style={{ transform: `scaleX(${scrollProgress})` }}
+            />
+          </div>
+
+          {/* Left: Brand Crest + Wordmark + AI & Software Micro Tag */}
           <Link
             href="#top"
-            className="flex items-center gap-2 sm:gap-3 shrink-0 group focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus:outline-none"
             aria-label="Tessimo Home"
           >
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F3EEE4]/10 border border-[#D9B878]/35 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#060D12] border border-[#D9B878]/45 group-hover:border-[#2DD4BF] flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-[0_0_16px_rgba(45,212,191,0.16)] shrink-0">
               <TessimoIcon size={18} variant="teal" />
             </span>
-            <b className="d text-[16px] sm:text-[19px] text-[#F3EEE4] tracking-[-0.02em] whitespace-nowrap">
-              Tessimo
-            </b>
+            <span className="flex flex-col leading-none">
+              <b className="d text-[16px] sm:text-[18px] text-[#F3EEE4] tracking-[-0.02em] whitespace-nowrap">
+                Tessimo
+              </b>
+              <span className="hidden xl:block text-[8px] font-mono uppercase tracking-[0.22em] text-[#2DD4BF] mt-0.5 whitespace-nowrap">
+                AI &amp; Software
+              </span>
+            </span>
           </Link>
 
-          {/* Center: Links with Sliding Saffron Lamp */}
+          {/* Center: Links with Scroll-Spy Active State + Sliding Saffron Lamp */}
           <ul
             ref={linksWrapRef}
             onMouseLeave={handleLinksLeave}
             className="nav-links-wrap caps hidden lg:flex"
           >
-            {NAV_LINKS.map((link) => (
-              <li key={link.name} className="h-full flex items-center">
-                <a href={link.href} onMouseEnter={handleLinkHover}>
-                  {link.name}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.name} className="h-full flex items-center">
+                  <a
+                    ref={(el) => {
+                      linkElsRef.current[link.href] = el;
+                    }}
+                    href={link.href}
+                    onMouseEnter={handleLinkHover}
+                    className={isActive ? "on" : undefined}
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              );
+            })}
             <li
               aria-hidden="true"
               className="nav-lamp"
@@ -127,43 +191,44 @@ export function Navbar() {
             />
           </ul>
 
-          {/* Right Tools: Robot AI Button + WhatsApp + Saffron Menu */}
+          {/* Right Tools: Upgraded Cyber AI Bot + WhatsApp + Saffron Pill Menu */}
           <div className="flex items-center gap-1.5 sm:gap-2 ml-auto lg:ml-0 shrink-0">
             <button
               type="button"
               onClick={() => {
                 window.dispatchEvent(new CustomEvent("open-tessimo-ai"));
               }}
-              className="group inline-flex items-center gap-1.5 sm:gap-2 h-[36px] sm:h-[40px] px-2.5 sm:px-3.5 border border-[#D9B878]/45 bg-[#060D12]/65 text-[#F3EEE4] hover:border-[#2DD4BF] hover:bg-[#0B1A24] transition-all text-[10px] sm:text-[10.5px] font-bold tracking-[0.14em] uppercase cursor-pointer whitespace-nowrap"
+              className="group relative inline-flex items-center gap-1.5 sm:gap-2 h-[38px] sm:h-[42px] px-3 sm:px-4 rounded-full border border-[#D9B878]/45 bg-[#060D12]/80 text-[#F3EEE4] hover:border-[#2DD4BF] hover:bg-[#0E2230] transition-all text-[10px] sm:text-[10.5px] font-bold tracking-[0.14em] uppercase cursor-pointer whitespace-nowrap"
               aria-label="Open Tessimo AI Robot"
             >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse shrink-0" />
               <RobotBotIcon
-                size={20}
-                className="transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 shrink-0"
+                size={21}
+                className="transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-110 shrink-0"
               />
-              <span className="hidden sm:inline">AI Bot</span>
+              <span className="hidden sm:inline">AI Core</span>
             </button>
 
             <a
-              href="https://wa.me/917432934247?text=Hi%20Tessimo%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/917432934247?text=Hi%20Tessimo%20Technology%2C%20I%27d%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center h-[40px] px-3.5 border border-[#D9B878]/45 text-[#D9B878] hover:bg-[#D9B878] hover:text-[#0B1A24] transition-colors text-[10.5px] font-bold tracking-[0.14em] uppercase whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1.5 h-[42px] px-4 rounded-full border border-[#D9B878]/45 text-[#D9B878] hover:bg-[#D9B878] hover:text-[#0B1A24] transition-colors text-[10.5px] font-bold tracking-[0.14em] uppercase whitespace-nowrap"
             >
-              WhatsApp
+              <span>WhatsApp</span>
             </a>
 
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="h-[38px] sm:h-[44px] px-3 sm:px-4 bg-[#E8900C] text-[#0B1A24] flex items-center gap-2 sm:gap-2.5 font-bold text-[10px] sm:text-[11px] tracking-[0.18em] uppercase hover:bg-[#F3EEE4] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="group h-[38px] sm:h-[44px] px-4 sm:px-5 rounded-full bg-[#E8900C] text-[#0B1A24] flex items-center gap-2 sm:gap-2.5 font-bold text-[10px] sm:text-[11px] tracking-[0.18em] uppercase hover:bg-[#F3EEE4] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               aria-label="Open full site menu"
               aria-expanded={menuOpen}
             >
               <span>Menu</span>
               <span className="grid gap-[4px]">
-                <i className="block w-3.5 sm:w-4 h-[2px] bg-current" />
-                <i className="block w-3.5 sm:w-4 h-[2px] bg-current" />
+                <i className="block w-3.5 sm:w-4 h-[2px] bg-current transition-transform duration-300 group-hover:translate-x-0.5" />
+                <i className="block w-2.5 sm:w-3 h-[2px] bg-current justify-self-end transition-transform duration-300 group-hover:-translate-x-0.5" />
               </span>
             </button>
           </div>

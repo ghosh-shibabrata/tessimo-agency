@@ -189,17 +189,17 @@ export function HeroSection() {
         <div className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 border border-[#D9B878]/35 bg-[#0B1A24]/60 backdrop-blur-md">
           <span className="w-2 h-2 rounded-full bg-[#E8900C]" />
           <span className="caps text-[#D9B878] text-[10px] sm:text-[11.5px]">
-            Digital Architecture &amp; Systems
+            AI &amp; Software Engineering Company
           </span>
         </div>
 
         <h2 className="d text-[clamp(34px,7.1vw,104px)] text-[#F3EEE4] leading-[0.94] tracking-[-0.025em] max-w-[14ch]">
-          Premium web <em className="text-[#E8900C]">interfaces.</em>{" "}
-          Autonomous <em className="text-[#D9B878]">systems.</em>
+          Engineering <em className="text-[#E8900C]">intelligence.</em>{" "}
+          Building <em className="text-[#D9B878]">what&apos;s next.</em>
         </h2>
 
         <p className="mt-5 sm:mt-6 max-w-[56ch] text-[14px] sm:text-[18px] text-[#CFC8BB] leading-relaxed font-normal pointer-events-auto">
-          We replace repetitive manual work and slow generic themes with bespoke Next.js, Shopify, and WordPress platforms paired with 24/7 AI automation that qualify and route your customers silently.
+          We build intelligent software, custom web and SaaS platforms, AI agents, and business automation systems that help ambitious organizations scale beyond manual operations.
         </p>
 
         {/* Pointer interactive CTAs */}
@@ -233,7 +233,7 @@ export function HeroSection() {
           <div className="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr_1.1fr] items-end gap-6 pr-16 sm:pr-20 md:pr-48 lg:pr-56">
             <div>
               <h1 className="caps text-[#D9B878] mb-1.5">
-                Tessimo Technology · Web &amp; AI
+                Tessimo Technology · Beyond Software. Into Intelligence.
               </h1>
               <p className="d italic text-[clamp(20px,2.2vw,34px)] text-[#F3EEE4] leading-[1.06]">
                 Less manual. More momentum.
@@ -249,7 +249,7 @@ export function HeroSection() {
             </a>
 
             <div className="hidden md:flex flex-col gap-1.5 justify-self-end text-right caps text-[#F3EEE4]">
-              <span>NEXT.JS · SHOPIFY · WORDPRESS</span>
+              <span>AI AGENTS · CUSTOM SOFTWARE · AUTOMATION</span>
               <small className="text-[11px] tracking-[0.06em] opacity-80 font-medium normal-case">
                 hello@tessimo.in · @tessimo.ai · +91 74329 34247
               </small>

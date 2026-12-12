@@ -103,7 +103,7 @@ export function processTessimoAIQuery(
     return {
       id: "greeting",
       intent: "GREETING",
-      text: `Hello! I am **Tessimo AI**, the agency intelligence core. I can answer any question about our services, architecture packages, turnaround timelines, and how our 24/7 autonomous systems eliminate manual bottlenecks.\n\nHow can I assist your business today?`,
+      text: `Hello! I am **Tessimo AI**, the engineering intelligence core for **Tessimo Technology** (*Beyond Software. Into Intelligence.*).\n\nI can help you explore our 6 engineering practices—Web & Software Development, AI & RAG Systems, Business Automation, Mobile Apps, Cloud Infrastructure, UI/UX Product Engineering—plus ongoing maintenance retainers.\n\nWhat system would you like to build?`,
       suggestedPills: [
         "Engagement Packages",
         "AI Automation Systems",
@@ -254,7 +254,7 @@ export function processTessimoAIQuery(
     return {
       id: "packages-overview",
       intent: "PACKAGES_OVERVIEW",
-      text: `### Tessimo Technology Engagement Packages\n\nWe do not list fixed generic prices because every business has distinct goals and integrations. Instead, we quote transparently based on your exact scope:\n\n• **Essential Architecture**: Single-page high-converting landing platform *(3–5 days)*\n• **Bespoke Digital Flagship**: Multi-page editorial brand platform *(7–10 days)*\n• **Enterprise Infrastructure**: Dynamic CMS, payment rails & full funnel *(2–3 weeks)*\n• **Custom AI & Systems**: 24/7 WhatsApp/Web AI agents & CRM synchronization *(1–2 weeks)*\n\nMessage us on WhatsApp (**+91 74329 34247**) or submit the project brief to receive a tailored quote within 2 hours.`,
+      text: `### Tessimo Technology Engagement Models\n\nWe do not publish generic cheap template prices because every business requires custom engineering around its workflows, security, and integrations:\n\n• **Web & Software Flagship**: Custom web apps, SaaS platforms, dashboards & storefronts *(1–3 weeks)*\n• **AI Agents & RAG Systems**: Grounded AI assistants, document processing & support systems *(1–2 weeks)*\n• **Business & CRM Automation**: WhatsApp Business automation, CRM sync & booking workflows *(5–10 days)*\n• **Cloud, Mobile Apps & Retainers**: Cross-platform apps, backend infra, AI monitoring & ongoing care *(Ongoing)*\n\nMessage us on WhatsApp (**+91 74329 34247**) or submit the project brief to receive a tailored engineering scope within 2 hours.`,
       suggestedPills: [
         "AI Automation Details",
         "Delivery Timelines",
@@ -407,7 +407,7 @@ export function processTessimoAIQuery(
     return {
       id: "services-overview",
       intent: "SERVICES",
-      text: `### Tessimo Core Agency Disciplines\n\n1. **High-Converting Websites**\nBespoke platforms engineered on Next.js 16 that turn visitors into booked clients with sub-second performance.\n\n2. **24/7 AI Customer Support**\nAutonomous intelligent agents that answer inquiries, explain services, and capture leads 24/7.\n\n3. **Instant WhatsApp Business AI**\nAutomated instant replies, customer routing, and booking directly inside WhatsApp.\n\n4. **Automated Appointment Booking**\nZero back-and-forth friction — prospects lock slots directly into your calendar.\n\n5. **CRM & Pipeline Synchronization**\nEvery inquiry automatically routed to HubSpot, Airtable, Notion, or Google Sheets in real time.`,
+      text: `### Tessimo Technology — 6 Engineering Practices\n\n1. **Web & Software Development**: Custom web apps, SaaS platforms, business websites, e-commerce (Custom, Shopify & WordPress), admin dashboards & APIs.\n2. **Artificial Intelligence Solutions**: Custom AI agents, RAG knowledge assistants, chatbots, AI support & document processing.\n3. **Business Automation**: Workflow, CRM, lead management, WhatsApp Business, email & appointment booking automation.\n4. **Mobile App Development**: Android, iOS & cross-platform business apps with backend integration.\n5. **Cloud, Backend & Infrastructure**: Database architecture, cloud deployment, CI/CD & server ops.\n6. **UI/UX & Product Engineering**: SaaS product UX, prototyping, design systems & consulting.\n\nPlus **Recurring Engineering Retainers** (maintenance, AI agent monitoring, optimization & feature sprints).`,
       suggestedPills: [
         "Engagement Packages",
         "AI Automation Setup",
@@ -415,9 +415,9 @@ export function processTessimoAIQuery(
         "Book a 15-min Demo",
       ],
       action: {
-        label: "Explore Architecture",
+        label: "Explore 6 Practices",
         type: "scroll",
-        value: "#architecture",
+        value: "#services",
       },
     };
   }
@@ -426,7 +426,7 @@ export function processTessimoAIQuery(
   return {
     id: "fallback",
     intent: "GENERAL_KNOWLEDGE",
-    text: `I understand you are inquiring about Tessimo Technology.\n\nAt Tessimo, we build **high-converting bespoke websites** and **24/7 autonomous AI systems** tailored around your exact operational needs.\n\n• **Packages**: Essential Architecture, Bespoke Digital Flagship, Enterprise Infrastructure, & Custom AI Systems\n• **Response Guarantee**: Under 2 business hours\n• **WhatsApp Direct**: [+91 74329 34247](https://wa.me/917432934247)\n• **Support Email**: [hello@tessimo.in](mailto:hello@tessimo.in)\n• **Founder Email**: [shibabrataghosh@tessimo.in](mailto:shibabrataghosh@tessimo.in)\n• **Socials**: [@tessimo.ai](https://www.instagram.com/tessimo.ai/) (Instagram & Facebook)\n\nWhich area would you like to explore?`,
+    text: `I understand you are inquiring about **Tessimo Technology** — an AI & Software Engineering Company (*Beyond Software. Into Intelligence.*).\n\nWe engineer custom web & SaaS software, grounded AI agents & RAG systems, business workflow automations, mobile apps, and cloud infrastructure—backed by recurring maintenance & AI monitoring retainers.\n\n• **Response Guarantee**: Under 2 business hours\n• **WhatsApp Direct**: [+91 74329 34247](https://wa.me/917432934247)\n• **Support Email**: [hello@tessimo.in](mailto:hello@tessimo.in)\n• **Founder Email**: [shibabrataghosh@tessimo.in](mailto:shibabrataghosh@tessimo.in)\n• **Socials**: [@tessimo.ai](https://www.instagram.com/tessimo.ai/) (Instagram & Facebook)\n\nWhich capability would you like to explore?`,
     suggestedPills: [
       "Engagement Packages",
       "AI Automation Systems",

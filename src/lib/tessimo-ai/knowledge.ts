@@ -59,9 +59,9 @@ export interface AgencyKnowledge {
 
 export const TESSIMO_KNOWLEDGE: AgencyKnowledge = {
   name: "Tessimo Technology",
-  tagline: "Digital Architecture & Systems",
+  tagline: "Beyond software. Into intelligence.",
   mission:
-    "We replace repetitive manual work and fragmented digital experiences with clear, high-performance platforms. Our systems work quietly in the background to capture, qualify, and route your customer operations seamlessly.",
+    "We are an AI and Software Engineering Company. We build intelligent software, AI-powered systems, workflow automations, mobile apps, and scalable cloud infrastructure that help businesses move forward.",
   email: "hello@tessimo.in",
   whatsapp: "+91 74329 34247",
   whatsappUrl: "https://wa.me/917432934247",
@@ -167,69 +167,69 @@ export const TESSIMO_KNOWLEDGE: AgencyKnowledge = {
   },
   services: [
     {
-      title: "Custom Websites, WordPress & Shopify",
+      title: "01. Web & Software Development",
       description:
-        "From sub-second custom Next.js platforms to conversion-focused Shopify D2C stores and speed-tuned WordPress sites—built cleanly without sluggish bloat.",
+        "Business website development, custom web applications, SaaS platform development, e-commerce (Custom, Shopify & WordPress), admin dashboards, custom business software, and API development & integration.",
       capabilities: [
-        "Next.js 16 custom coded platforms",
-        "Shopify & WooCommerce D2C storefronts",
-        "Custom WordPress business websites",
-        "Built-in conversion funnels & WhatsApp routing",
+        "Business Website & Custom Web Applications",
+        "SaaS Platform & Custom Business Software",
+        "E-commerce Development & Admin Dashboards",
+        "API Development & Integration",
       ],
     },
     {
-      title: "24/7 AI Customer Support",
+      title: "02. Artificial Intelligence Solutions",
       description:
-        "Autonomous AI support systems that answer questions instantly, qualify inbound leads, and capture contact details around the clock.",
+        "AI chatbots & virtual assistants, custom AI agents, RAG-based knowledge assistants, AI customer support systems, AI document processing, AI-powered applications, and custom AI integrations.",
       capabilities: [
-        "Zero-latency response",
-        "Trained on your business knowledge",
-        "Lead scoring & qualification",
-        "Escalation to human team when needed",
+        "Custom AI Agents & Virtual Assistants",
+        "RAG-based Knowledge Assistants",
+        "AI Customer Support & Document Processing",
+        "AI-powered Applications & Custom Integrations",
       ],
     },
     {
-      title: "Instant WhatsApp Business AI",
+      title: "03. Business Automation",
       description:
-        "Automate your WhatsApp customer inquiries. The AI answers product queries, shares details, and collects client briefs in seconds.",
+        "End-to-end workflow automation, CRM & lead management automation, WhatsApp Business automation, email & appointment booking automation, data processing, and third-party integrations.",
       capabilities: [
-        "Instant 24/7 replies on WhatsApp",
-        "Service & scope guidance",
-        "Direct appointment booking inside chat",
-        "Auto-sync with CRM",
+        "Workflow, CRM & Lead Management Automation",
+        "WhatsApp Business & Email Automation",
+        "Appointment & Booking Automation",
+        "Data Processing & Third-party Integrations",
       ],
     },
     {
-      title: "Automatic Appointment Booking",
+      title: "04. Mobile App Development",
       description:
-        "Remove the back-and-forth friction. Inbound prospects choose available slots directly synced to your Google Calendar or Cal.com.",
+        "Android app development, iOS app development, cross-platform business applications, API & backend integration, and ongoing app maintenance.",
       capabilities: [
-        "Direct calendar integration",
-        "Timezone auto-detection",
-        "Automated email & SMS reminders",
-        "Zero scheduling conflicts",
+        "Android & iOS Mobile Apps",
+        "Cross-platform Business Applications",
+        "API & Backend Integration",
+        "Active App Maintenance & Updates",
       ],
     },
     {
-      title: "CRM & Pipeline Synchronization",
+      title: "05. Cloud, Backend & Infrastructure",
       description:
-        "Every lead captured from your website, WhatsApp, or AI chat is automatically routed to your CRM in real time.",
+        "Backend development, database architecture, cloud deployment, server configuration, API infrastructure, CI/CD setup, and recurring website & application maintenance.",
       capabilities: [
-        "HubSpot, Airtable, Notion, Google Sheets",
-        "Instant Slack / WhatsApp / Email notification",
-        "Lead enrichment & tagging",
-        "No manual data entry required",
+        "Backend & Database Architecture",
+        "Cloud Deployment & Server Configuration",
+        "API Infrastructure & CI/CD Setup",
+        "Website, Application & AI Agent Monitoring",
       ],
     },
     {
-      title: "UI/UX Design, Mobile Apps & SaaS MVPs",
+      title: "06. UI/UX & Digital Product Engineering",
       description:
-        "Figma interactive design systems, React Native cross-platform apps, client portals, custom REST APIs, and technical SEO/speed maintenance.",
+        "UI/UX design, website redesign, SaaS product design, interactive prototyping, reusable design systems, and product development consulting.",
       capabilities: [
-        "Figma clickable prototypes & UI systems",
-        "iOS & Android React Native mobile apps",
-        "SaaS MVPs, portals & Stripe/Razorpay billing",
-        "Core Web Vitals speed & ongoing care",
+        "UI/UX Design & Website Redesign",
+        "SaaS Product Design & Design Systems",
+        "Interactive Prototyping",
+        "Product Development Consulting",
       ],
     },
   ],

@@ -13,7 +13,7 @@ import {
   Check,
 } from "lucide-react";
 
-type ServiceType = "Website Platform" | "AI Automation" | "Website + AI" | "Custom Scope";
+type ServiceType = "Web & Software" | "AI & RAG Systems" | "Business Automation" | "Mobile / Cloud / Care";
 type TimelineType = "< 1 Week" | "1–3 Weeks" | "Flexible";
 
 const WHATSAPP_NUMBER = "917432934247";
@@ -24,11 +24,11 @@ const INSTAGRAM_URL = "https://www.instagram.com/tessimo.ai/";
 const FACEBOOK_URL = "https://www.facebook.com/tessimo.ai";
 
 const PACKAGE_TIERS = [
-  { id: "starter", title: "Essential Architecture", timeline: "3–5 Days" },
-  { id: "signature", title: "Bespoke Digital Flagship", timeline: "7–10 Days" },
-  { id: "premium", title: "Enterprise Infrastructure", timeline: "2–3 Weeks" },
-  { id: "automation", title: "Autonomous Systems", timeline: "1–2 Weeks" },
-  { id: "custom", title: "Custom Scope", timeline: "Milestone-based" },
+  { id: "web-software", title: "Web & Software Flagship", timeline: "1–3 Weeks" },
+  { id: "ai-rag", title: "AI Agents & RAG Systems", timeline: "1–2 Weeks" },
+  { id: "automation", title: "Business & CRM Automation", timeline: "5–10 Days" },
+  { id: "retainer", title: "Mobile, Cloud & Retainer", timeline: "Monthly / Sprint" },
+  { id: "custom", title: "Custom Engineering Scope", timeline: "Milestone-based" },
 ];
 
 const ONBOARDING_STEPS = [
@@ -71,9 +71,9 @@ export function ContactSection() {
     email: "",
     phone: "",
     company: "",
-    service: "Website + AI",
-    timeline: "< 1 Week",
-    packageTierId: "signature",
+    service: "AI & RAG Systems",
+    timeline: "1–3 Weeks",
+    packageTierId: "ai-rag",
     description: "",
   });
 
@@ -155,10 +155,10 @@ export function ContactSection() {
   };
 
   const services: ServiceType[] = [
-    "Website Platform",
-    "AI Automation",
-    "Website + AI",
-    "Custom Scope",
+    "Web & Software",
+    "AI & RAG Systems",
+    "Business Automation",
+    "Mobile / Cloud / Care",
   ];
   const timelines: TimelineType[] = ["< 1 Week", "1–3 Weeks", "Flexible"];
 
