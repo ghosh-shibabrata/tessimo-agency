@@ -255,6 +255,66 @@ export function processTessimoAIQuery(
     };
   }
 
+  // 5B. DOMESTIC & INTERNATIONAL PAYMENT METHODS
+  if (
+    tokens.some((w) =>
+      [
+        "payment",
+        "payments",
+        "pay",
+        "upi",
+        "neft",
+        "rtgs",
+        "imps",
+        "swift",
+        "wire",
+        "wise",
+        "payoneer",
+        "gst",
+        "invoice",
+        "usd",
+        "inr",
+        "eur",
+        "gbp",
+        "bank",
+        "visa",
+        "mastercard",
+        "rupay",
+        "credit",
+        "debit",
+        "billing",
+      ].includes(w)
+    )
+  ) {
+    return {
+      id: "payment-methods",
+      intent: "PAYMENT_RAILS",
+      text: `### Accepted Payment Methods (Domestic & International)\n\nTessimo Technology supports verified milestone-based billing across both India and international regions:\n\n**Domestic (India · INR):**\n• UPI & Instant QR (GPay, PhonePe, Paytm, BHIM)\n• NEFT / RTGS / IMPS Direct Bank Transfer\n• Indian Debit/Credit Cards, RuPay & NetBanking (with B2B GST Invoice)\n\n**International (USD, EUR, GBP, AED, SGD, AUD):**\n• SWIFT International Wire Transfer\n• US ACH & EU SEPA Local Bank Rails\n• Wise, Payoneer & Encrypted Corporate Card Links`,
+      highlightCard: {
+        title: "Tessimo Treasury · Global Settlement",
+        badge: "INR & Multi-FX Ready",
+        scope: "Domestic + International",
+        subtext: "Milestone billing · GST & Commercial Invoices",
+        features: [
+          "UPI, NEFT/RTGS, Indian Cards & NetBanking",
+          "SWIFT Wire, US ACH, EU SEPA, Wise & Payoneer",
+          "Multi-currency: INR, USD, EUR, GBP, AED, SGD",
+          "Encrypted corporate card payment links",
+        ],
+      },
+      suggestedPills: [
+        "View payment rails section",
+        "Request custom quote",
+        "Chat on WhatsApp",
+      ],
+      action: {
+        label: "Jump to Payment Rails",
+        type: "scroll",
+        value: "#payment-methods",
+      },
+    };
+  }
+
   // 6. GENERAL PACKAGES / QUOTATION OVERVIEW (NO PRICES)
   if (pricingScore > 0 || tokens.includes("rates") || tokens.includes("cost") || tokens.includes("package") || tokens.includes("quote")) {
     return {

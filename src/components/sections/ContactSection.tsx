@@ -19,6 +19,7 @@ import {
   FacebookLogo,
   XLogo,
 } from "@/components/brand/SocialIcons";
+import { GlobalSettlementCard } from "./GlobalSettlementCard";
 
 type ServiceType = "Web & Software" | "AI & RAG Systems" | "Business Automation" | "Mobile / Cloud / Care";
 type TimelineType = "< 1 Week" | "1–3 Weeks" | "Flexible";
@@ -59,6 +60,10 @@ const FAQS = [
   {
     q: "How does the WhatsApp contact brief work?",
     a: "Submitting the form opens WhatsApp (+91 74329 34247) directly with your formatted brief pre-filled so you can start chatting with Shibabrata immediately.",
+  },
+  {
+    q: "What domestic & international payment methods are accepted?",
+    a: "We accept all major Domestic India channels (UPI, NEFT/RTGS/IMPS, NetBanking, Indian Debit/Credit Cards & RuPay with GST tax invoice) and International channels (SWIFT Wire, US ACH, EU SEPA, Wise, Payoneer & International Cards in USD, EUR, GBP, AED, SGD).",
   },
 ];
 
@@ -594,6 +599,11 @@ export function ContactSection() {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Dedicated Domestic & International Settlement Showcase */}
+        <div id="payment-methods" className="mt-14 sm:mt-16 scroll-mt-24 sm:scroll-mt-28">
+          <GlobalSettlementCard />
         </div>
       </div>
     </section>
