@@ -14,12 +14,42 @@ interface SphereVertex {
   ox: number;
   oy: number;
   oz: number;
+  sx0: number;
+  sy0: number;
+  sz0: number;
   size: number;
   tone: "pyblue" | "teal" | "pygold" | "saffron";
   phase: number;
   isRing?: boolean;
   ringTilt?: number;
   ringAngle?: number;
+}
+
+/** Sample 3D particle coordinates forming Tessimo's sculpted Winged 'T' emblem */
+function sampleWingedTVertex(i: number, total: number): { sx0: number; sy0: number; sz0: number } {
+  const frac = i / Math.max(1, total - 1);
+  // Deterministic micro-jitter without Math.random so SSR & frames remain silky consistent
+  const jx = Math.sin(i * 19.73) * 0.045;
+  const jy = Math.cos(i * 31.17) * 0.038;
+  const jz = Math.sin(i * 11.41) * 0.14;
+
+  // 52% points sculpt sweeping top Winged crossbar, 48% points sculpt curved vertical Blade
+  if (frac < 0.52) {
+    const u = frac / 0.52; // 0 -> 1 across curved wing
+    const x = -0.82 + u * 1.66 + jx;
+    const arch = -0.58 - Math.sin(u * Math.PI) * 0.11 + u * 0.06;
+    // Wing thickens in middle and tapers at leading tip
+    const thickness = (1 - Math.abs(u - 0.45) * 0.75) * 0.16;
+    const band = (((i % 5) - 2) / 2) * thickness;
+    return { sx0: x, sy0: arch + band + jy, sz0: jz };
+  }
+
+  const v = (frac - 0.52) / 0.48; // 0 -> 1 down stem to curled heel
+  const stemCurveX = -0.14 + Math.pow(v, 2.2) * 0.24 - Math.sin(v * Math.PI) * 0.08;
+  const y = -0.44 + v * 1.18 + jy;
+  const stemWidth = (1 - v * 0.35) * 0.14;
+  const side = (((i % 5) - 2) / 2) * stemWidth;
+  return { sx0: stemCurveX + side + jx, sy0: y, sz0: jz };
 }
 
 const LIVE_FOCUS_TAGS = [
@@ -32,6 +62,8 @@ const LIVE_FOCUS_TAGS = [
 export function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const heroTextRef = useRef<HTMLDivElement>(null);
+  const heroBottomRef = useRef<HTMLDivElement>(null);
+  const veilBgRef = useRef<HTMLDivElement>(null);
   const veilWrapRef = useRef<HTMLDivElement>(null);
   const introMarkRef = useRef<HTMLDivElement>(null);
   const introStrokeRef = useRef<SVGPathElement>(null);
@@ -54,12 +86,16 @@ export function HeroSection() {
     const ctx = gsap.context(() => {
       if (prefersReduced) {
         if (veilWrapRef.current) veilWrapRef.current.style.display = "none";
+        if (veilBgRef.current) veilBgRef.current.style.display = "none";
+        if (canvasRef.current) canvasRef.current.style.zIndex = "0";
         return;
       }
 
       const tl = gsap.timeline({
         onComplete: () => {
           if (veilWrapRef.current) veilWrapRef.current.style.display = "none";
+          if (veilBgRef.current) veilBgRef.current.style.display = "none";
+          if (canvasRef.current) canvasRef.current.style.zIndex = "0";
         },
       });
 
@@ -91,58 +127,56 @@ export function HeroSection() {
         );
       }
 
-      // Stage 2: Seamless camera zoom-through & atmospheric cloud curtain dissolve straight into Hero
+      // Stage 2: Smoothly glide brand caption away & dissolve backing veil as 3D Particles morph into Sphere
       if (introMarkRef.current && veilWrapRef.current) {
         tl.to(
           introMarkRef.current,
           {
-            scale: 1.42,
+            scale: 1.15,
+            y: -18,
             opacity: 0,
-            duration: 0.46,
+            duration: 0.45,
             ease: "power3.in",
           },
-          "+=0.06"
-        ).to(
-          veilWrapRef.current,
-          {
-            opacity: 0,
-            duration: 0.52,
-            ease: "power2.inOut",
-          },
-          "-=0.36"
-        );
+          "+=0.14"
+        )
+          .to(
+            veilWrapRef.current,
+            {
+              opacity: 0,
+              duration: 0.35,
+              ease: "power2.out",
+            },
+            "-=0.25"
+          )
+          .add(() => {
+            if (canvasRef.current) canvasRef.current.style.zIndex = "0";
+          })
+          .to(
+            veilBgRef.current,
+            {
+              opacity: 0,
+              duration: 0.45,
+              ease: "power2.out",
+            },
+            "<"
+          );
       }
 
-      // Stage 3: Hero Headline + Floating Telemetry Nodes bloom out from the sphere
+      // Stage 3: Smooth stagger reveal right as Hero headline emerges behind newly formed 3D sphere
       if (heroTextRef.current) {
         tl.from(
           heroTextRef.current.children,
           {
-            y: 24,
-            scale: 0.97,
+            y: 22,
+            scale: 0.98,
             opacity: 0,
-            duration: 0.72,
-            stagger: 0.065,
-            ease: "power4.out",
+            duration: 0.65,
+            stagger: 0.06,
+            ease: "power3.out",
             clearProps: "transform,opacity",
           },
-          "-=0.44"
-        );
-      }
-
-      if (orbitPillsRef.current) {
-        tl.from(
-          orbitPillsRef.current.children,
-          {
-            scale: 0.78,
-            opacity: 0,
-            y: 16,
-            duration: 0.68,
-            stagger: 0.075,
-            ease: "back.out(1.45)",
-            clearProps: "transform,opacity",
-          },
-          "-=0.52"
+          "-=0.32"
         );
       }
     });
@@ -174,10 +208,12 @@ export function HeroSection() {
 
     setCanvasSize();
 
-    // Generate 3D Fibonacci Lattice Sphere + 2 Tilted Orbital Rings
+    // Generate 3D Fibonacci Lattice Sphere + 2 Tilted Orbital Rings + Initial T-Crest Morph Positions
     const buildVertices = (): SphereVertex[] => {
       const pts: SphereVertex[] = [];
       const sphereCount = width < 640 ? 220 : 390;
+      const ringCount = width < 640 ? 72 : 120;
+      const totalVerts = sphereCount + ringCount * 2;
       const goldenRatio = (1 + Math.sqrt(5)) / 2;
 
       for (let i = 0; i < sphereCount; i++) {
@@ -185,10 +221,14 @@ export function HeroSection() {
         const inc = Math.acos(1 - 2 * t);
         const az = (2 * Math.PI * i) / goldenRatio;
         const tonePalette: SphereVertex["tone"][] = ["pyblue", "teal", "pygold", "saffron"];
+        const tPos = sampleWingedTVertex(i, totalVerts);
         pts.push({
           ox: Math.sin(inc) * Math.cos(az),
           oy: Math.sin(inc) * Math.sin(az),
           oz: Math.cos(inc),
+          sx0: tPos.sx0,
+          sy0: tPos.sy0,
+          sz0: tPos.sz0,
           size: i % 9 === 0 ? 2.8 : i % 3 === 0 ? 2.0 : 1.4,
           tone: tonePalette[i % tonePalette.length],
           phase: i * 0.23,
@@ -196,11 +236,12 @@ export function HeroSection() {
       }
 
       // 2 Orbiting Equatorial Python Energy Rings
-      const ringCount = width < 640 ? 72 : 120;
       for (let r = 0; r < 2; r++) {
         const tilt = r === 0 ? 0.56 : -0.48;
         const radiusScale = r === 0 ? 1.24 : 1.38;
         for (let i = 0; i < ringCount; i++) {
+          const globalIdx = sphereCount + r * ringCount + i;
+          const tPos = sampleWingedTVertex(globalIdx, totalVerts);
           const a = (i / ringCount) * Math.PI * 2;
           const x = Math.cos(a) * radiusScale;
           const y0 = 0;
@@ -211,6 +252,9 @@ export function HeroSection() {
             ox: x,
             oy: y,
             oz: z,
+            sx0: tPos.sx0,
+            sy0: tPos.sy0,
+            sz0: tPos.sz0,
             size: i % 6 === 0 ? 2.4 : 1.35,
             tone: r === 0 ? (i % 2 === 0 ? "pyblue" : "teal") : i % 2 === 0 ? "pygold" : "saffron",
             phase: a * 2,
@@ -271,14 +315,38 @@ export function HeroSection() {
     canvas.addEventListener("click", onClick);
 
     let rafId = 0;
+    let isInView = true;
     let t = 0;
+    const mountMs = performance.now();
     const projected: { sx: number; sy: number; z: number; alpha: number; r: number; tone: string; isFront: boolean }[] = [];
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const wasHidden = !isInView;
+        isInView = entry.isIntersecting;
+        if (wasHidden && isInView && !prefersReduced) {
+          rafId = requestAnimationFrame(render);
+        }
+      },
+      { rootMargin: "150px" }
+    );
+    io.observe(canvas);
 
     const render = () => {
       t += prefersReduced ? 0 : 0.014;
+      const elapsedSec = (performance.now() - mountMs) / 1000;
+      // 0..0.48s: hold sculpted 3D Particle Winged 'T' emblem -> 0.48..1.28s: spiral morph into 3D Sphere!
+      const rawMorph = prefersReduced ? 1 : Math.max(0, Math.min(1, (elapsedSec - 0.48) / 0.8));
+      const sphereMorph =
+        rawMorph < 0.5
+          ? 4 * rawMorph * rawMorph * rawMorph
+          : 1 - Math.pow(-2 * rawMorph + 2, 3) / 2;
 
       rotX += (targetRotX - rotX) * 0.05;
       rotY += (targetRotY + t * 0.24 - rotY) * 0.05;
+      // During pure T emblem phase, keep slight gentle breathing rotation around facing view
+      const activeRotY = rotY * sphereMorph + Math.sin(t * 1.4) * 0.16 * (1 - sphereMorph);
+      const activeRotX = rotX * sphereMorph + 0.06 * (1 - sphereMorph);
 
       // 1. Deep Obsidian Atmosphere Base
       const bg = ctx.createLinearGradient(0, 0, 0, height);
@@ -320,36 +388,51 @@ export function HeroSection() {
         if (p.alpha < 0.015) clickPulses.splice(i, 1);
       }
 
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
+      const cosY = Math.cos(activeRotY);
+      const sinY = Math.sin(activeRotY);
+      const cosX = Math.cos(activeRotX);
+      const sinX = Math.sin(activeRotX);
 
       projected.length = 0;
 
-      // 3. Project All 3D Sphere & Gyro Ring Vertices
+      // 3. Project All 3D Particles: Winged 'T' Crest -> Morph Helix -> Sphere & Gyro Rings + Quantum Field
+      const vortexTwist = Math.sin(sphereMorph * Math.PI) * 1.1;
       for (let i = 0; i < vertices.length; i++) {
         const v = vertices[i];
-        // Harmonic liquid morph on sphere surface
         const morph = v.isRing
           ? 1 + Math.sin(t * 1.8 + v.phase) * 0.03 + activeShock * 0.65
           : 1 +
             Math.sin(v.ox * 3.4 + t * 1.6) * Math.cos(v.oy * 3.1 - t * 1.2) * 0.075 +
             activeShock;
 
-        let x = v.ox * morph;
-        let y = v.oy * morph;
-        let z = v.oz * morph;
+        let targetX = v.ox * morph;
+        let targetY = v.oy * morph;
+        let targetZ = v.oz * morph;
 
         // Extra counter-spin for orbital rings
         if (v.isRing && v.ringTilt) {
           const ra = t * 0.35 * v.ringTilt;
           const cr = Math.cos(ra);
           const sr = Math.sin(ra);
-          const rx = x * cr - z * sr;
-          const rz = x * sr + z * cr;
-          x = rx;
-          z = rz;
+          const rx = targetX * cr - targetZ * sr;
+          const rz = targetX * sr + targetZ * cr;
+          targetX = rx;
+          targetZ = rz;
+        }
+
+        // Interpolate cleanly from Sculpted 3D T Crest -> Sphere vertex with subtle spiral vortex
+        let x = v.sx0 + (targetX - v.sx0) * sphereMorph;
+        let y = v.sy0 + (targetY - v.sy0) * sphereMorph;
+        let z = v.sz0 + (targetZ - v.sz0) * sphereMorph;
+
+        if (vortexTwist > 0.01) {
+          const spinA = vortexTwist * (v.phase % 2 === 0 ? 1 : -0.8);
+          const cs = Math.cos(spinA);
+          const ss = Math.sin(spinA);
+          const vx = x * cs - z * ss;
+          const vz = x * ss + z * cs;
+          x = vx;
+          z = vz;
         }
 
         // 3D Y-axis rotation
@@ -361,74 +444,89 @@ export function HeroSection() {
 
         const wz = z2 * sphereRadius;
         const scale = fov / (fov + wz + sphereRadius * 0.6);
-        const sx = cx + x1 * sphereRadius * scale;
-        const sy = cy + y2 * sphereRadius * scale;
-        const depthAlpha = Math.max(0.14, Math.min(1, (z2 + 1.15) * 0.48));
+        let sx = cx + x1 * sphereRadius * scale;
+        let sy = cy + y2 * sphereRadius * scale;
+
+        // Subtle Quantum Cursor Repulsion Forcefield on Screen Space
+        const cursorX = (pointerNormX * 0.5 + 0.5) * width;
+        const cursorY = (pointerNormY * 0.5 + 0.5) * height;
+        const dxC = sx - cursorX;
+        const dyC = sy - cursorY;
+        const distC = Math.hypot(dxC, dyC);
+        if (sphereMorph > 0.7 && distC > 1 && distC < 120) {
+          const push = (1 - distC / 120) * 18 * sphereMorph;
+          sx += (dxC / distC) * push;
+          sy += (dyC / distC) * push;
+        }
+
+        const depthAlpha = Math.max(0.18, Math.min(1, (z2 + 1.15) * 0.52));
 
         projected.push({
           sx,
           sy,
           z: wz,
           alpha: depthAlpha,
-          r: v.size * scale,
+          r: v.size * scale * (1 + (1 - sphereMorph) * 0.25),
           tone: v.tone,
-          isFront: z2 > 0.15,
+          isFront: z2 > 0.1 || sphereMorph < 0.35,
         });
       }
 
-      // Draw Orbiting 3D Python Energy Strip Beams on Both Gyro Rings (aligned with Navbar)
+      // Draw Orbiting 3D Python Energy Strip Beams on Both Gyro Rings (fade in as sphere forms)
       const streamConfigs = [
         { tilt: 0.56, radius: 1.24, speed: 1.35, dir: 1, leadColor: [45, 212, 191], tailColor: [55, 118, 171] },
         { tilt: -0.48, radius: 1.38, speed: 1.15, dir: -1, leadColor: [255, 212, 59], tailColor: [232, 144, 12] },
       ];
       const streamSteps = 34;
       const streamArc = Math.PI * 0.52;
-      for (const sc of streamConfigs) {
-        const headAng = t * sc.speed * sc.dir;
-        ctx.save();
-        ctx.lineCap = "round";
-        for (let k = 0; k < streamSteps - 1; k++) {
-          const frac0 = k / (streamSteps - 1);
-          const frac1 = (k + 1) / (streamSteps - 1);
-          const a0 = headAng - (1 - frac0) * streamArc * sc.dir;
-          const a1 = headAng - (1 - frac1) * streamArc * sc.dir;
+      if (sphereMorph > 0.25) {
+        for (const sc of streamConfigs) {
+          const headAng = t * sc.speed * sc.dir;
+          ctx.save();
+          ctx.lineCap = "round";
+          for (let k = 0; k < streamSteps - 1; k++) {
+            const frac0 = k / (streamSteps - 1);
+            const frac1 = (k + 1) / (streamSteps - 1);
+            const a0 = headAng - (1 - frac0) * streamArc * sc.dir;
+            const a1 = headAng - (1 - frac1) * streamArc * sc.dir;
 
-          const projectRing = (ang: number) => {
-            const x0 = Math.cos(ang) * sc.radius;
-            const z0 = Math.sin(ang) * sc.radius;
-            const y0 = -z0 * Math.sin(sc.tilt);
-            const zt = z0 * Math.cos(sc.tilt);
-            const ra = t * 0.35 * sc.dir;
-            const rx = x0 * Math.cos(ra) - zt * Math.sin(ra);
-            const rz = x0 * Math.sin(ra) + zt * Math.cos(ra);
-            const x1 = rx * cosY - rz * sinY;
-            const z1 = rx * sinY + rz * cosY;
-            const y2 = y0 * cosX - z1 * sinX;
-            const z2 = y0 * sinX + z1 * cosX;
-            const wz = z2 * sphereRadius;
-            const scl = fov / (fov + wz + sphereRadius * 0.6);
-            return {
-              x: cx + x1 * sphereRadius * scl,
-              y: cy + y2 * sphereRadius * scl,
-              depth: Math.max(0.18, Math.min(1, (z2 + 1.1) * 0.5)),
+            const projectRing = (ang: number) => {
+              const x0 = Math.cos(ang) * sc.radius;
+              const z0 = Math.sin(ang) * sc.radius;
+              const y0 = -z0 * Math.sin(sc.tilt);
+              const zt = z0 * Math.cos(sc.tilt);
+              const ra = t * 0.35 * sc.dir;
+              const rx = x0 * Math.cos(ra) - zt * Math.sin(ra);
+              const rz = x0 * Math.sin(ra) + zt * Math.cos(ra);
+              const x1 = rx * cosY - rz * sinY;
+              const z1 = rx * sinY + rz * cosY;
+              const y2 = y0 * cosX - z1 * sinX;
+              const z2 = y0 * sinX + z1 * cosX;
+              const wz = z2 * sphereRadius;
+              const scl = fov / (fov + wz + sphereRadius * 0.6);
+              return {
+                x: cx + x1 * sphereRadius * scl,
+                y: cy + y2 * sphereRadius * scl,
+                depth: Math.max(0.18, Math.min(1, (z2 + 1.1) * 0.5)),
+              };
             };
-          };
 
-          const p0 = projectRing(a0);
-          const p1 = projectRing(a1);
-          const rC = Math.round(sc.tailColor[0] + (sc.leadColor[0] - sc.tailColor[0]) * frac0);
-          const gC = Math.round(sc.tailColor[1] + (sc.leadColor[1] - sc.tailColor[1]) * frac0);
-          const bC = Math.round(sc.tailColor[2] + (sc.leadColor[2] - sc.tailColor[2]) * frac0);
-          const segAlpha = Math.pow(frac0, 0.8) * p0.depth * 0.85;
+            const p0 = projectRing(a0);
+            const p1 = projectRing(a1);
+            const rC = Math.round(sc.tailColor[0] + (sc.leadColor[0] - sc.tailColor[0]) * frac0);
+            const gC = Math.round(sc.tailColor[1] + (sc.leadColor[1] - sc.tailColor[1]) * frac0);
+            const bC = Math.round(sc.tailColor[2] + (sc.leadColor[2] - sc.tailColor[2]) * frac0);
+            const segAlpha = Math.pow(frac0, 0.8) * p0.depth * 0.85 * sphereMorph;
 
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = `rgba(${rC}, ${gC}, ${bC}, ${segAlpha.toFixed(3)})`;
-          ctx.lineWidth = (1.2 + frac0 * 2.6) * p0.depth;
-          ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(${rC}, ${gC}, ${bC}, ${segAlpha.toFixed(3)})`;
+            ctx.lineWidth = (1.2 + frac0 * 2.6) * p0.depth;
+            ctx.stroke();
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
 
       // Draw geodesic bright arcs across select front surface vertices
@@ -507,7 +605,7 @@ export function HeroSection() {
         ctx.stroke();
       }
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isInView) {
         rafId = requestAnimationFrame(render);
       }
     };
@@ -516,6 +614,7 @@ export function HeroSection() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      io.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouseMove);
       canvas.removeEventListener("click", onClick);
@@ -525,36 +624,33 @@ export function HeroSection() {
   return (
     <header
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B1A24] text-[#F3EEE4]"
+      className="relative isolate min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B1A24] text-[#F3EEE4]"
     >
-      {/* Sleek Kinetic Cloud-Aura & Vector Brand Opening Reveal */}
+      {/* Solid Obsidian Backing Curtain Above Hero Text (Zero 80ms SSR Flash; Canvas Renders Above at z-[24]) */}
+      <div
+        ref={veilBgRef}
+        className="absolute inset-0 z-[22] bg-[#060E15] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Open-Canvas Brand Sub-Caption During 3D Particle Winged-T Morph */}
       <div
         ref={veilWrapRef}
-        className="fixed inset-0 z-[75] pointer-events-none bg-[#060E15] overflow-hidden"
+        className="absolute inset-0 z-[26] pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
-        {/* Atmospheric Soft Salesforce-inspired Drifting Python Cloud Blooms */}
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,720px)] h-[min(92vw,720px)] rounded-full opacity-55 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle at 38% 42%, rgba(55,118,171,0.45), transparent 56%), radial-gradient(circle at 64% 58%, rgba(45,212,191,0.34), transparent 52%), radial-gradient(circle at 50% 35%, rgba(255,212,59,0.22), transparent 48%)",
-          }}
-        />
-
-        {/* Minimal Editorial Center Lockup (Zero Clutter Pills) */}
         <div
           ref={introMarkRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center"
+          className="absolute left-1/2 bottom-[18vh] -translate-x-1/2 flex flex-col items-center text-center"
         >
-          <div className="relative flex items-center gap-4">
+          <div className="relative flex items-center gap-3">
             <svg
-              width="68"
-              height="68"
+              width="38"
+              height="38"
               viewBox="0 0 100 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-14 h-14 sm:w-[68px] sm:h-[68px] drop-shadow-[0_0_26px_rgba(45,212,191,0.6)]"
+              className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-[0_0_18px_rgba(45,212,191,0.7)]"
             >
               <defs>
                 <linearGradient id="introTGrad" x1="16" y1="20" x2="88" y2="88" gradientUnits="userSpaceOnUse">
@@ -573,10 +669,10 @@ export function HeroSection() {
               />
             </svg>
             <div ref={introWordRef} className="text-left">
-              <span className="d block text-[36px] sm:text-[48px] leading-none text-[#F3EEE4] font-semibold">
+              <span className="d block text-[28px] sm:text-[34px] leading-none text-[#F3EEE4] font-semibold">
                 Tessimo
               </span>
-              <span className="block font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.26em] uppercase text-[#FFD43B] mt-1">
+              <span className="block font-mono text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-[#FFD43B] mt-1">
                 Engineering Intelligence
               </span>
             </div>
@@ -584,15 +680,15 @@ export function HeroSection() {
 
           <div
             ref={introLineRef}
-            className="mt-5 w-44 sm:w-56 h-[2px] rounded-full bg-gradient-to-r from-[#3776AB] via-[#2DD4BF] to-[#FFD43B] shadow-[0_0_18px_rgba(45,212,191,0.7)] origin-center"
+            className="mt-3.5 w-40 sm:w-48 h-[1.5px] rounded-full bg-gradient-to-r from-[#3776AB] via-[#2DD4BF] to-[#FFD43B] shadow-[0_0_14px_rgba(45,212,191,0.75)] origin-center"
           />
         </div>
       </div>
 
-      {/* 3D Volumetric Hologram Sphere & Neural Torus Canvas */}
+      {/* 3D Volumetric Hologram Sphere & Neural Torus Canvas (Starts above veilBgRef z-[24], lowers to z-0 on reveal) */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full block"
+        className="absolute inset-0 z-[24] w-full h-full block"
         aria-hidden="true"
       />
 
@@ -732,7 +828,10 @@ export function HeroSection() {
       {/* =================================================================
           HERO BOTTOM BAR (Explicit right margin clears flush AI dock 100%)
          ================================================================= */}
-      <div className="relative z-20 px-0 pt-4 pb-8 sm:pb-10 bg-gradient-to-t from-[#060E15]/95 via-[#060E15]/55 to-transparent pointer-events-none">
+      <div
+        ref={heroBottomRef}
+        className="relative z-20 px-0 pt-4 pb-8 sm:pb-10 bg-gradient-to-t from-[#060E15]/95 via-[#060E15]/55 to-transparent pointer-events-none"
+      >
         <div className="wrap">
           <div className="grid grid-cols-1 md:grid-cols-[1.35fr_0.5fr_1.15fr] items-end gap-5 pr-16 sm:pr-24 md:pr-24">
             <div>

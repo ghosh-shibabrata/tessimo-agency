@@ -9,7 +9,7 @@ interface NavPythonSerpentProps {
 
 const STRIP_SEGMENTS = 44;
 const CYCLE_SEC = 8.4;
-const CANVAS_PAD = 20;
+const CANVAS_PAD = 11;
 
 function getPillPerimeter(W: number, H: number): number {
   const R = H / 2;
@@ -110,8 +110,13 @@ export function NavPythonSerpent({ navBarRef, crestRef }: NavPythonSerpentProps)
     let rafId = 0;
 
     const drawFrame = (now: number) => {
+      if (navBar.offsetWidth !== width || navBar.offsetHeight !== height) {
+        measure();
+      }
       const elapsedSec = prefersReduced ? 6.4 : ((now - startMs) / 1000) % CYCLE_SEC;
       const cycle = elapsedSec / CYCLE_SEC;
+      const isCompact = width < 640;
+      const edgeOut = isCompact ? -0.4 : 0.4;
 
       ctx.clearRect(-CANVAS_PAD, -CANVAS_PAD, width + CANVAS_PAD * 2, height + CANVAS_PAD * 2);
 
@@ -161,7 +166,7 @@ export function NavPythonSerpent({ navBarRef, crestRef }: NavPythonSerpentProps)
       // ------------------------------------------------------------------
       if (pillGlow > 0.015) {
         const phaseShift = elapsedSec * 0.42;
-        const out = 1.0;
+        const out = edgeOut;
         const px = -out;
         const py = -out;
         const pw = width + out * 2;
@@ -189,18 +194,18 @@ export function NavPythonSerpent({ navBarRef, crestRef }: NavPythonSerpentProps)
           return grad;
         };
 
-        // Soft diffused atmospheric halo around the closed pill capsule (zero dot seams)
+        // Soft diffused atmospheric halo around the closed pill capsule (fits safely inside mobile gutter)
         ctx.beginPath();
         ctx.roundRect(px, py, pw, ph, pr);
         ctx.strokeStyle = makePythonConic(0.24 * pillGlow);
-        ctx.lineWidth = 8.5;
+        ctx.lineWidth = isCompact ? 5.2 : 6.8;
         ctx.stroke();
 
         // Crisp continuous Python spectrum border highlight
         ctx.beginPath();
         ctx.roundRect(px, py, pw, ph, pr);
         ctx.strokeStyle = makePythonConic(0.92 * pillGlow);
-        ctx.lineWidth = 2.0;
+        ctx.lineWidth = 1.85;
         ctx.stroke();
 
         ctx.restore();
@@ -221,7 +226,7 @@ export function NavPythonSerpent({ navBarRef, crestRef }: NavPythonSerpentProps)
           if (rawDive >= 1.0) continue; // Already absorbed inside logo core
 
           const dive = clamp01(rawDive);
-          const edgePt = samplePillEdge(segS, width, height, 0.75);
+          const edgePt = samplePillEdge(segS, width, height, edgeOut);
 
           let x = edgePt.x;
           let y = edgePt.y;
@@ -278,7 +283,7 @@ export function NavPythonSerpent({ navBarRef, crestRef }: NavPythonSerpentProps)
           beamGrad.addColorStop(0.7, "rgba(55, 118, 171, 0.42)");
           beamGrad.addColorStop(1, "rgba(45, 212, 191, 0.55)");
           ctx.strokeStyle = beamGrad;
-          ctx.lineWidth = 8.5;
+          ctx.lineWidth = isCompact ? 5.2 : 6.8;
           ctx.stroke();
 
           // Sharp luminous Python color core ribbon (Gold tail -> Python Blue mid -> Teal head)
@@ -303,16 +308,17 @@ export function NavPythonSerpent({ navBarRef, crestRef }: NavPythonSerpentProps)
             ctx.stroke();
           }
 
-          // Pure glowing light-tip bead (minimal energy photon — no eyes/head)
+          // Pure glowing light-tip bead (compact radius stays safely inside mobile safe margins)
           const tip = pts[pts.length - 1];
-          const tipGlow = ctx.createRadialGradient(tip.x, tip.y, 0.5, tip.x, tip.y, 9);
+          const tipR = isCompact ? 5.8 : 7.5;
+          const tipGlow = ctx.createRadialGradient(tip.x, tip.y, 0.4, tip.x, tip.y, tipR);
           tipGlow.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * tip.alpha).toFixed(3)})`);
           tipGlow.addColorStop(0.35, `rgba(45, 212, 191, ${(0.85 * tip.alpha).toFixed(3)})`);
           tipGlow.addColorStop(0.7, `rgba(255, 212, 59, ${(0.4 * tip.alpha).toFixed(3)})`);
           tipGlow.addColorStop(1, "rgba(45, 212, 191, 0)");
           ctx.fillStyle = tipGlow;
           ctx.beginPath();
-          ctx.arc(tip.x, tip.y, 9, 0, Math.PI * 2);
+          ctx.arc(tip.x, tip.y, tipR, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.restore();

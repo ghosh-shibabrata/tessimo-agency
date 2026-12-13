@@ -187,6 +187,20 @@ export function SectionHoistStage({
     let lastTime = performance.now();
     let rafId = 0;
     let lastLeapFlag = false;
+    let isInView = false;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const wasHidden = !isInView;
+        isInView = entry.isIntersecting;
+        if (wasHidden && isInView && !prefersReduced) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      },
+      { rootMargin: "240px" }
+    );
+    io.observe(stageEl);
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -258,7 +272,7 @@ export function SectionHoistStage({
         rippleEl.style.transform = `translate3d(${(xNorm * stageW).toFixed(1)}px, ${ridgeSurfacePx.toFixed(1)}px, 0) translate(-50%, -50%) scale(${rippleScale.toFixed(2)})`;
       }
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isInView) {
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -269,10 +283,18 @@ export function SectionHoistStage({
       const ridgeSurfacePx = -68 + (ridgeY / 140) * 126;
       hopEl.style.transform = `translate3d(${(0.86 * stageW - 38).toFixed(1)}px, ${(ridgeSurfacePx - 76).toFixed(1)}px, 0)`;
     } else {
-      rafId = requestAnimationFrame(tick);
+      // Initial rest placement before intersection triggers continuous rAF
+      const stageW = stageEl.clientWidth || 1200;
+      const isDesktop = stageW >= 640;
+      const ridgeY = sampleRidgeY(shape, 0.06);
+      const ridgeSurfacePx = (isDesktop ? -68 : -46) + (ridgeY / 140) * (isDesktop ? 126 : 94);
+      hopEl.style.transform = `translate3d(${(0.06 * stageW - (isDesktop ? 38 : 30)).toFixed(1)}px, ${(ridgeSurfacePx - (isDesktop ? 76 : 62)).toFixed(1)}px, 0)`;
     }
 
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+    };
   }, [shape, delaySec]);
 
   return (

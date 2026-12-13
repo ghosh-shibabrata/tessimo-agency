@@ -290,7 +290,7 @@ body::after {
 /* Floating Glass Island Navbar */
 .nav-island {
   position: fixed;
-  top: 14px;
+  top: 16px;
   left: 0;
   right: 0;
   z-index: 60;
@@ -304,14 +304,14 @@ body::after {
   position: relative;
   margin: 0 auto;
   width: min(1260px, calc(100% - 28px));
-  height: 58px;
+  height: 54px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 8px 0 12px;
-  background: linear-gradient(180deg, rgba(11, 26, 36, 0.86) 0%, rgba(7, 17, 24, 0.82) 100%);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
+  gap: 8px;
+  padding: 0 8px 0 10px;
+  background: linear-gradient(180deg, rgba(11, 26, 36, 0.88) 0%, rgba(7, 17, 24, 0.84) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
   border-radius: 9999px;
   border: 1px solid rgba(217, 184, 120, 0.3);
   box-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(45, 212, 191, 0.06), inset 0 1px 0 rgba(243, 238, 228, 0.08);
@@ -332,11 +332,11 @@ body::after {
 }
 
 .nav-island.solid {
-  top: 10px;
+  top: 14px;
 }
 
 .nav-island.solid .nav-bar {
-  width: min(1220px, calc(100% - 24px));
+  width: min(1220px, calc(100% - 28px));
   background: linear-gradient(180deg, rgba(8, 19, 27, 0.96) 0%, rgba(5, 13, 19, 0.95) 100%);
   border-color: rgba(217, 184, 120, 0.42);
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(45, 212, 191, 0.16), inset 0 1px 0 rgba(243, 238, 228, 0.1);
@@ -874,35 +874,39 @@ body::after {
   animation: pyBorderSpin 7.6s linear infinite;
 }
 
-/* Outer Soft Python Spectrum Atmospheric Glow Aura (for unclipped cards) */
-.arch-box-a:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
-.arch-box-b:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
-.arch-panel-lg:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
-.python-pill-ring::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: inherit;
-  padding: 4px;
-  background: conic-gradient(
-    from calc(var(--py-spin) + 25deg),
-    rgba(55, 118, 171, 0.25) 0deg,
-    rgba(45, 212, 191, 0.35) 120deg,
-    rgba(255, 212, 59, 0.32) 240deg,
-    rgba(55, 118, 171, 0.72) 300deg,
-    rgba(45, 212, 191, 0.85) 338deg,
-    rgba(255, 212, 59, 0.78) 355deg,
-    rgba(55, 118, 171, 0.25) 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  filter: blur(5px);
-  pointer-events: none;
-  z-index: 14;
-  animation: pyBorderSpin 6.8s linear infinite, pyOuterPulse 3.8s ease-in-out infinite;
+/* Outer Soft Python Spectrum Atmospheric Glow Aura (Desktop GPUs only for silky mobile scroll) */
+@media (min-width: 768px) and (hover: hover) {
+  .arch-box-a:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
+  .arch-box-b:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
+  .arch-panel-lg:not(.overflow-hidden):not(.flip-face):not(.pointer-events-none)::after,
+  .python-pill-ring::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    padding: 4px;
+    background: conic-gradient(
+      from calc(var(--py-spin) + 25deg),
+      rgba(55, 118, 171, 0.25) 0deg,
+      rgba(45, 212, 191, 0.35) 120deg,
+      rgba(255, 212, 59, 0.32) 240deg,
+      rgba(55, 118, 171, 0.72) 300deg,
+      rgba(45, 212, 191, 0.85) 338deg,
+      rgba(255, 212, 59, 0.78) 355deg,
+      rgba(55, 118, 171, 0.25) 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    filter: blur(5px);
+    pointer-events: none;
+    z-index: 14;
+    animation: pyBorderSpin 6.8s linear infinite, pyOuterPulse 3.8s ease-in-out infinite;
+  }
 }
+
+
 
 /* Natural Phase Stagger Across Alternating Cards */
 .arch-box-b::before,

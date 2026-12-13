@@ -141,7 +141,7 @@ export function Navbar() {
           {/* Bottom Scroll Progress Hairline Clipped Cleanly Inside Pill Border */}
           <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none" aria-hidden="true">
             <div
-              className="absolute bottom-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-[#E8900C] via-[#D9B878] to-[#2DD4BF] origin-left transition-transform duration-150 ease-out"
+              className="absolute bottom-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-[#3776AB] via-[#2DD4BF] to-[#FFD43B] origin-left transition-transform duration-150 ease-out"
               style={{ transform: `scaleX(${scrollProgress})` }}
             />
           </div>
@@ -198,6 +198,15 @@ export function Navbar() {
                 transform: `translateX(${lampStyle.left}px)`,
                 width: `${lampStyle.width}px`,
                 opacity: lampStyle.opacity,
+              }}
+            />
+            <li
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-0 h-8 rounded-full bg-[#2DD4BF]/10 border border-[#2DD4BF]/25 transition-all duration-300 ease-out"
+              style={{
+                transform: `translate3d(${Math.max(0, lampStyle.left - 10)}px, -50%, 0)`,
+                width: `${Math.max(0, lampStyle.width + 20)}px`,
+                opacity: lampStyle.opacity * 0.9,
               }}
             />
           </ul>
