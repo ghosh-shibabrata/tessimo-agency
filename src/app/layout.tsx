@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TessimoAIWidget } from "@/components/ai/TessimoAIWidget";
@@ -109,6 +110,7 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <Footer />
         <TessimoAIWidget />
+        <Analytics />
       </body>
     </html>
   );
